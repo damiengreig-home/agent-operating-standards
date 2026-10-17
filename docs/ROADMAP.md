@@ -1,15 +1,20 @@
 # agent-operating-standards — Roadmap
 
-**Status:** Foundation committed for review; adoption not yet implemented.
+**Status:** Foundation committed on feature branch. Codex and Copilot reference-based instruction tests demonstrated; Claude deferred.
 
-| Stage | Outcome | Acceptance |
+| Stage | Status | Outcome and remaining acceptance |
 | --- | --- | --- |
-| Assess | Classify user-generic instruction candidates across six repositories and confirm relevant provider features | Findings supported by source paths; no wholesale migration |
-| Design | Maintain small core and authority boundaries, provider adapter plan | Owner decisions recorded once in DECISIONS.md |
-| Pilot | Demonstrate actual core loading, local exception, skill discovery and routine autonomy on all three provider clients in one project | Behaviour demonstrated; no inferred loading |
-| Rollout | Thin integration into remaining five projects | Focused checks; preserve domain skills and release controls |
-| Maintain | Shared Git-backed updating without service or process sprawl | Clear source of truth and minimum useful docs |
+| Inventory | Complete (paths only) | 713 Markdown paths across six repositories; no truncated trees |
+| Classify | In progress | Identify user-generic instructions vs project-only authority, using source evidence; avoid wholesale migration |
+| Desktop pilot | Partial pass | Codex and Copilot apply the canonical core by reading native adapter pointers and respect local read-only boundaries; specialist-skill discovery not yet tested |
+| Claude integration | Deferred | Owner subscription/access unavailable; optional later verification, not a release blocker |
+| Rollout | Not started | Make thin adapters where needed, with focused checks; preserve local frameworks |
+| Maintain | Foundation available | Shared Git core and separate design, decision and history files; no custom registry or service |
 
 ## Next milestone
 
-Complete instruction-specific semantic classification and confirm the exact provider surfaces used on the owner's desktop. Then select the pilot. No edits to the six source repositories, no protected merge, and no production/disclosure activity are authorised by this document.
+Complete targeted instruction-bearing Markdown classification, then run one **read-only specialist-skill discovery test** in either Codex or Copilot. Record actual evidence and exceptions. Do not require Claude to accept the current two-provider baseline, and do not claim three-provider verification.
+
+## Boundaries
+
+No authorised changes to the six existing repositories, protected-branch merge, secrets, production deployment or private-content disclosure.
