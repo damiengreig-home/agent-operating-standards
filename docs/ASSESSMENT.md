@@ -63,3 +63,9 @@ Both active desktop providers passed the **new-session read-only eleven-theme re
 Recommended next milestone: verify the same user-level reference works in **one other existing repository** without a repository-specific adapter. If successful, prefer no repository migration unless a concrete gap emerges. If an exhaustive content-by-content Markdown semantic audit is desired, scope that separately; the present targeted review must not be represented as that exhaustive audit.
 
 No changes to any of the six source repositories were authorised or made.
+
+## Cross-repository Codex verification
+
+In an owner-run read-only Codex Desktop session within `self-service-agentic-framework`, the user-level reference was present and the agent explicitly read the entry point plus all eleven themes. It also read relevant local project controls and found no operative conflict. No changes or Git operations were performed in the source repository.
+
+This confirms reference-based applicability in a second repository for Codex only; it does not establish automatic injection or Copilot cross-repository behaviour. A separate local documentation discrepancy was reported: `IMPLEMENTATION_CONTROL.md` identifies version `0.2.0` in its header but `0.1.0` in section 25. No source-repository correction is included here.
