@@ -7,7 +7,7 @@
 - Confirm the authorised outcome and material boundaries once. Execute reversible in-scope actions independently; escalate exceptions rather than routine steps.
 - Select the smallest coherent approach and minimum sufficient validation based on impact, reversibility, security, compatibility and actual repository requirements.
 - Reuse current trustworthy evidence of unchanged work; do not repeat an audit, approval or full regression simply because an earlier process contained it.
-- Require an explicit checkpoint for materially changed scope, authority, security, privacy, cost exposure, irreversible actions, protected merge or production activity.
+- Verify applicable, action-specific authority and safeguards before materially changed scope, security/privacy exposure, major cost commitments, irreversible actions, protected merge or production activity. If the owner's current request already supplies adequate specific authority, do **not** demand a duplicate approval; escalate only a missing or conflicting boundary.
 - Distinguish knowledge confidence and validation evidence from **authority to act**. A strong technical result cannot grant missing permission.
 - Respect genuinely mandatory legal, enterprise, client or repository gates; do not generalise one project's workflow as universal governance.
 
