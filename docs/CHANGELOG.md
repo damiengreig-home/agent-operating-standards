@@ -2,7 +2,8 @@
 
 | Version | Date | Change |
 | --- | --- | --- |
-| 0.1.0 | 2026-10-17 | Initial design and read-only six-repository inventory; representative instructions inspected, provider mechanisms not verified |
-| 0.2.0 | 2026-10-17 | Separated history and decisions; refined personal-versus-project instruction boundary and eight common-core themes; added provisional provider integration guidance |
+| 0.1.0 | 2026-10-17 | Initial design and six-repository Markdown path inventory; representative instructions inspected |
+| 0.2.0 | 2026-10-17 | Separated change history and decisions; clarified personal-versus-project boundary and eight core themes |
+| 0.3.0 | 2026-10-17 | Recorded Codex and Copilot reference-based tests, explicitly deferred Claude, narrowed acceptance and outstanding classification |
 
-Change history records meaningful document evolution, not every trivial edit. Owner choices belong in [DECISIONS.md](DECISIONS.md), not here.
+Changes to documents are recorded here. Owner decisions are maintained in [DECISIONS.md](DECISIONS.md).
