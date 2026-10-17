@@ -1,6 +1,6 @@
 # agent-operating-standards — Design
 
-**Version:** 0.3.0  
+**Version:** 0.3.1  
 **Status:** Proposed; Codex and Copilot reference-based integration tested, Claude deferred  
 **Date:** 2026-10-17
 
@@ -34,7 +34,7 @@ Observed Codex and Copilot behaviour demonstrates pointer delivery and subsequen
 
 ## Acceptance for initial phase
 
-Codex and Copilot reference-based reading and correct local override interpretation are demonstrated. A targeted read-only specialist-skill discovery check and remaining instruction classification are open. Claude is explicitly non-blocking and may be tested later. Future rollout must use actual provider evidence, not merely Markdown links.
+Codex and Copilot reference-based reading and correct local override interpretation are demonstrated. Copilot's read-only specialist-skill discovery check demonstrated contextual selection and selective reading, **not** automatic skill activation. Remaining instruction classification is open. Claude is explicitly non-blocking and may be tested later. Future rollout must use actual provider evidence, not merely Markdown links.
 
 ## Non-goals
 
