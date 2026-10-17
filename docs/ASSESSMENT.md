@@ -1,53 +1,54 @@
-# agent-operating-standards — Assessment
+# agent-operating-standards — Instruction Classification Assessment
 
-**Status:** Six-repository Markdown path inventory complete; representative instruction review complete; full semantic classification pending. Codex and Copilot reference-based pilot successful; Claude deferred.  
+**Status:** Targeted classification complete for active entry points and representative operative instructions; exhaustive semantic review of 713 Markdown bodies is **not** claimed.  
 **Date:** 2026-10-17
 
-## Repository inventory
+## Coverage and method
 
-| Repository | Markdown files |
-| --- | ---: |
-| signal-distilled-content | 48 |
-| signal-distilled-website | 69 |
-| self-service-agentic-framework | 54 |
-| data-platform-framework | 445 |
-| dbt-agentic-framework | 68 |
-| universal-enterprise-observability | 29 |
-| **Total** | **713** |
+Six default-branch GitHub trees were inventoried (713 Markdown files, no truncated trees): signal-distilled-content (48), signal-distilled-website (69), self-service-agentic-framework (54), data-platform-framework (445), dbt-agentic-framework (68), and universal-enterprise-observability (29).
 
-Recursive default-branch trees were not truncated. This inventory counts files; **not all 713 document bodies have been read or classified**. Documentation, historical records, examples and editorial articles must not be assumed to be active agent instructions.
+The next-level review examined the principal live agent entry points and a cross-section of implementation controls, provider instructions, generic-looking technical skills and framework routing/constraints. Editorial articles, large sets of examples, historical handovers and highly specialised skills have **not** been individually content-reviewed. This is instruction classification, not application code review.
 
-## Representative classification
+### Classification rule
 
-| Source | Assessment | Disposition |
-| --- | --- | --- |
-| signal-distilled-website/docs/governance/STANDING-GIT-AUTHORITY.md | Routine Git delegation informed the user's generic preference, but explicit website release boundaries remain | Abstract generic behaviour; keep policy local |
-| signal-distilled-website/AGENTS.md, .github/copilot-instructions.md, .github/skills/quality-gate/SKILL.md | Website routing and validation | Keep local |
-| signal-distilled-content/AGENTS.md, docs/editorial-lifecycle.md | Editorial workflow and disclosure procedure | Keep local; only preserve general authorship/disclosure principles in user core |
-| self-service-agentic-framework/IMPLEMENTATION_CONTROL.md, .github/skills/governed-change/SKILL.md | Architecture/semantic governance | Keep local |
-| data-platform-framework/core/AUTONOMY.md, core/GOVERNANCE.md, core/STAGE_GATES.md | Client and engagement autonomy and evidence | Keep local |
-| dbt-agentic-framework/.agents/framework/KERNEL.md, EXTENSION_CONTRACT.md, skills/using-dbt-agentic-framework/SKILL.md | Domain-specific deterministic routing | Keep local |
-| universal-enterprise-observability/.agents/PROJECT.md | dbt consumer extension | Keep local |
+Promote a rule only if it reflects **the owner's preference independent of any particular project, client, architecture or domain**. Duplicated wording or skills across repositories is not an inclusion criterion. Treat source-repository controls as effective in their stated scopes unless separately changed by the owner.
 
-**Include only user-generic preferences.** Repeated text, duplicated instructions and duplicated skills do not justify promotion. The eight user-generic themes are personal development standards, preferred agent behaviour, standing Git permissions, security defaults, reporting, prompt provision, content governance and process governance.
+## Findings organised by user-generic theme
 
-## Desktop integration evidence — owner-supplied session outputs
+| Theme | User-generic principle to retain | Project-specific content to exclude | Evidence examples |
+| --- | --- | --- | --- |
+| Personal development standards | Simplicity, maintainability, outcomes first, good engineering judgement, Australian English | Platform-selection, detailed architecture, SQL/dbt technical norms, domain contracts | `data-platform-framework/core/PRINCIPLES.md`; `self-service-agentic-framework/AGENTS.md` |
+| Preferred agent behaviour | Principal Engineer with Architect advisory judgement, scoped autonomy, meaningful challenge | Domain-specific role inheritance, agent orchestration and provider adapters | `dbt-agentic-framework/.agents/framework/KERNEL.md`; `universal-enterprise-observability/AGENTS.md` |
+| Standing Git permissions | Within authorised task: ordinary branch, commit, non-force push and PR work without repeated approvals | Website-specific protected-branch/release and client-specific approval gates | `signal-distilled-website/docs/governance/STANDING-GIT-AUTHORITY.md`; `docs/IMPLEMENTATION-CONTROL.md` |
+| Security defaults | Least privilege, secrets hygiene, respect private/public boundary, escalate consequential actions | Tenant isolation contracts, access-control models, platform security architecture | `self-service-agentic-framework/.github/instructions/testing.instructions.md`; `dbt-agentic-framework/.agents/constraints/access-control.md` |
+| Reporting conventions | Concise outcomes, performed checks, exceptions and owner decisions, no fictional evidence | Client evidence artefacts, mandatory schema/version reports, product release receipts | `signal-distilled-website/.github/copilot-instructions.md`; `data-platform-framework/core/EVIDENCE.md` |
+| Prompt provision conventions | Context-aware, cost-efficient prompt with task/repo/session/model guidance when material | Framework-specific prompts and deterministic dbt outcome routing | `self-service-agentic-framework/.github/prompts/plan-delivery.prompt.md`; `data-platform-framework/skills/ai/prompt_engineering/SKILL.md` |
+| Content governance | Preserve authorial meaning, avoid fabricated claims, distinguish review from release consent | Exact content-identity hashes, publication ledgers, article routes, editorial approval schemas | `signal-distilled-content/AGENTS.md`, `docs/editorial-lifecycle.md`; `signal-distilled-website/.github/skills/content-integration/SKILL.md` |
+| Process governance | Risk-proportionate checks, reuse valid evidence, avoid repeated gates and paperwork | Project contract gates, client review requirements, dbt structural-change controls | `data-platform-framework/core/STAGE_GATES.md`; `dbt-agentic-framework/.agents/constraints/change-governance.md` |
 
-| Client | Evidence | Result |
-| --- | --- | --- |
-| Codex Desktop for Windows | User-level `%USERPROFILE%\.codex\AGENTS.md` pointer supplied to new session; agent explicitly opened canonical core; recognised project Git and read-only restrictions | Reference-based reading demonstrated |
-| GitHub Copilot Desktop for Windows | User-level `%USERPROFILE%\.copilot\copilot-instructions.md` with `@C:\Repo\Home\agent-operating-standards\core\operating-principles.md` supplied as pointer; agent explicitly opened canonical core and project controls | Reference-based reading demonstrated |
-| Claude Desktop Code | Owner lacks suitable current subscription; no local test | **Deferred, not failed; non-blocking** |
+## Specific conflicts / migration recommendations
 
-A subsequent owner-run Copilot Desktop read-only specialist-discovery test on `signal-distilled-website` reported that the runtime automatically listed available skills, then the agent explicitly inspected `.github/skills` and read only `quality-gate/SKILL.md` for a hypothetical documentation-only change. It excluded `content-integration` and `design-system` and respected the personal read-only restriction. This demonstrates **skill discoverability, task-based selection and selective inspection**, not automatic skill-content loading or actual skill invocation. No files were changed.
+1. **Git permissions and process checks:** Website standing Git authority explicitly grants routine task-authorised Git steps, whereas older lifecycle or framework instructions can require multiple approvals or gates. **Recommendation:** Use the generic authorisation principle in the common core; do *not* overwrite currently active project-specific gates or interpret project controls as superseded globally. Flag an actual task-level contradiction if encountered.
+2. **Editorial approval wording:** Private content instructions distinguish editorial approval from disclosure/promotion. **Recommendation:** Generic core should demand authorial fidelity and explicit private-to-public consent, but not reproduce content descriptors, hash procedures or publication approval templates.
+3. **Framework-specific 'general' rules:** Data-platform principles about proportional autonomy and simplicity resemble owner preferences, but are explicitly embedded in an engagement architecture. **Recommendation:** Keep the framework policy intact; independently express only the owner's analogous preferences in the shared core.
+4. **Skill duplication and discoverability:** dbt and observability use purpose-built dispatch/extension rules; website Copilot's quality-gate skill was correctly selected for a hypothetical docs-only task without loading other skills. **Recommendation:** No source skills promoted or copied; `skills/` remains empty until a demonstrated *user-generic* capability exists.
+5. **Instruction mechanisms:** Project adapters differ among providers and some historical pointers are explicitly deprecated. **Recommendation:** Keep user-level adapters thin; do not equate a Markdown reference with automatic full-text injection.
 
-Neither successful test demonstrated that the complete canonical file was automatically injected. Both demonstrated that the initial context exposed the user-level adapter/pointer and the agent could read and follow it. These are **read-only recognition tests**, not demonstration of autonomous Git execution or specialist-skill selection. Future-session persistence was not independently tested.
+These are **boundary findings and areas requiring vigilance**, not verified claims that current documents directly contradict one another.
 
-## Remaining bounded assessment
+## Owner-supplied desktop pilot evidence
 
-1. Examine unreviewed Markdown for **active agent-directed rules** and distinguish them from content, reference examples and historical artefacts; produce a short finding only for actual cross-context issues.
-2. Specialist-skill discovery on Copilot has been demonstrated for a documentation-only scenario; no broader runtime activation or Codex-specific skill test is claimed.
-3. Determine whether any shared-core wording needs changes from evidence. Do not copy other frameworks' skills.
-4. Incorporate verified findings into provider notes; defer Claude integration until owner opts in.
+- **Codex Desktop (Windows):** User-level `%USERPROFILE%\.codex\AGENTS.md` adapter was present in session context; agent explicitly opened `C:\Repo\Home\agent-operating-standards\core\operating-principles.md`. User-generic and website-local controls were distinguished. Read-only restriction respected.
+- **GitHub Copilot Desktop (Windows):** User-level `%USERPROFILE%\.copilot\copilot-instructions.md` reference appeared in initial context; agent explicitly opened canonical core and website controls. Read-only restriction respected.
+- **Copilot specialist discovery:** Skills were runtime-listed; Copilot chose website `quality-gate` for a documentation-only hypothetical, opened its `SKILL.md`, and excluded `content-integration` and `design-system`. This demonstrates discoverability and contextual selection, **not automatic skill-content loading or execution**.
+- **Claude Desktop Code:** Deferred by owner because product access is unsuitable; not failed; non-blocking.
 
-No source-repository editing, migration, publication or production operations are part of this assessment.
+These are read-only task tests; no autonomous execution, enduring multi-session loading or all-project adoption is inferred.
+
+## Conclusion and next step
+
+**No immediate change to the eight-theme common core is justified solely by this source review.** Existing specialist skills and project policies should stay where they are.
+
+Recommended next milestone: owner review of the eight-theme core for *behavioural adequacy* and scope clarity, then a focused, reversible rollout plan for the remaining repositories. If an exhaustive content-by-content Markdown semantic audit is desired, scope that separately; the present targeted review must not be represented as that exhaustive audit.
+
+No changes to any of the six source repositories were authorised or made.
