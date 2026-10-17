@@ -1,6 +1,6 @@
 # agent-operating-standards — Decision Register
 
-**Status:** Owner decisions agreed; provider implementation choices pending.
+**Status:** Owner decisions agreed; implementation adaptation continues.
 
 | ID | Decision | Rationale / qualification |
 | --- | --- | --- |
@@ -17,9 +17,13 @@
 | 11 | Contextual specialist discovery and selective loading | Preserve domain frameworks |
 | 12 | Personal core plus optional reusable technical guidance | Strict inclusion threshold |
 | 13 | Verify in one representative repository before rollout | Reduce integration burden |
-| 14 | One practical demonstration across three providers | Verify applied behaviour |
+| 14 | One practical cross-provider demonstration as original target | Scope adjusted by later access decision |
 | 15 | Keep change history and decision register separate from design | Explicit owner instruction, 2026-10-17 |
 | 16 | Generic-user instructions distinct from project instructions; duplicates do not imply inclusion | Explicit owner clarification, 2026-10-17 |
 | 17 | Use eight candidate themes for common core | Personal development, agent behaviour, Git, security, reporting, prompts, content, process |
+| 18 | Use `C:\Repo\Home\agent-operating-standards` as the local checkout | Owner choice |
+| 19 | Current active clients are Codex Desktop for Windows and GitHub Copilot Desktop for Windows | Owner confirmed |
+| 20 | Defer Claude Desktop Code integration until product access becomes suitable | Explicit owner decision; non-blocking |
+| 21 | Proceed with Codex and Copilot pilot; maintain truthful evidence distinctions | Reference-based loading observed; direct content injection unproven |
 
-Pending decisions: actual provider/client environments, pilot repository, any proposed migrations after assessment. Recording a decision does not grant authority to alter source repositories.
+Open: finish instruction classification, demonstrate specialist discovery, decide any source-repository changes separately.
