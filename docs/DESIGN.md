@@ -1,6 +1,6 @@
 # agent-operating-standards — Design
 
-**Version:** 0.5.1  
+**Version:** 0.5.2  
 **Status:** Eleven-theme modular reference traversal demonstrated in Codex and Copilot Desktop; Claude deferred  
 **Date:** 2026-10-17
 
@@ -32,7 +32,7 @@ Project repositories retain specialised framework dispatch, product architecture
 
 Both active clients passed the modular reference-traversal regression (owner-supplied session outputs); they explicitly opened the index and eleven themes. The user-level references, not the themes' full contents, were initially present. Existing project/task restrictions were recognised.
 
-Next check: a single short read-only session in a **different repository** should confirm the personal reference is available outside the original tested project, without adding a local adapter. Do not infer automatic full-text injection, skill activation, or production authority. If any client omits a file, first correct the thin entry-point guidance rather than creating synchronisation tooling.
+An owner-run read-only Codex session in `self-service-agentic-framework` demonstrated that the user-level reference also works in another repository without adding a local adapter. The agent explicitly read the index and all eleven themes and respected local architecture/security controls. This does not independently establish cross-repository behaviour for Copilot or automatic content injection. Do not infer automatic full-text injection, skill activation, or production authority. If any client omits a file, first correct the thin entry-point guidance rather than creating synchronisation tooling.
 
 ## Maintenance and non-goals
 
