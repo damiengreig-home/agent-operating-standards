@@ -1,20 +1,19 @@
 # agent-operating-standards — Roadmap
 
-**Status:** Foundation committed on feature branch. Codex and Copilot reference-based instruction tests demonstrated; Claude deferred.
+**Status:** User-generic foundation defined; Codex/Copilot user-level pilots demonstrated, Claude deferred. Targeted source classification recorded.
 
-| Stage | Status | Outcome and remaining acceptance |
+| Stage | Status | Acceptance |
 | --- | --- | --- |
-| Inventory | Complete (paths only) | 713 Markdown paths across six repositories; no truncated trees |
-| Classify | In progress | Identify user-generic instructions vs project-only authority, using source evidence; avoid wholesale migration |
-| Desktop pilot | Partial pass | Codex and Copilot apply the canonical core by reading native adapter pointers and respect local read-only boundaries; Copilot specialist-skill discovery demonstrated (runtime listed skills; quality-gate file explicitly inspected); skill activation not tested |
-| Claude integration | Deferred | Owner subscription/access unavailable; optional later verification, not a release blocker |
-| Rollout | Not started | Make thin adapters where needed, with focused checks; preserve local frameworks |
-| Maintain | Foundation available | Shared Git core and separate design, decision and history files; no custom registry or service |
+| Markdown inventory | Complete | 713 Markdown paths across six source repositories |
+| Instruction classification | Targeted review complete; not an exhaustive 713-body audit | Active entry points and representative operating controls classified; no skills promoted just for duplication |
+| Shared core | Draft prepared | Eight owner-generic themes separated from project-specific contracts |
+| Desktop pilot | Reference-reading passes for Codex and Copilot; skill selection demonstrated in Copilot | Real user-level pointer discovery and correct local task boundaries; no claim of automatic full injection |
+| Claude Desktop | Deferred | No subscription requirement for this milestone; future opt-in |
+| Source-repository rollout | Not started | Focused low-risk checks only where adapters genuinely needed |
+| Maintenance | Proposed | One Git-controlled core and brief provider notes; no custom infrastructure |
 
 ## Next milestone
 
-Complete targeted instruction-bearing Markdown classification, with the completed Copilot **read-only specialist-skill discovery test** recorded. Next, finish instruction-bearing Markdown classification and check for substantive generic-versus-local conflicts. Record actual evidence and exceptions. Do not require Claude to accept the current two-provider baseline, and do not claim three-provider verification.
+Review the eight user-generic operating themes for behavioural adequacy. Then determine whether remaining repositories need *any* local changes: user-level adapters already applied in the two tested desktop clients may make repository modifications unnecessary.
 
-## Boundaries
-
-No authorised changes to the six existing repositories, protected-branch merge, secrets, production deployment or private-content disclosure.
+Do not treat domain-specific examples, duplicate skills, client gates, historic release records or product contracts as candidate generic content. Source-repository changes, merges and deployment need separate task authority.
