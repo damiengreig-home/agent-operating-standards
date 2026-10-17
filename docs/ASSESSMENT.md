@@ -39,12 +39,14 @@ Recursive default-branch trees were not truncated. This inventory counts files; 
 | GitHub Copilot Desktop for Windows | User-level `%USERPROFILE%\.copilot\copilot-instructions.md` with `@C:\Repo\Home\agent-operating-standards\core\operating-principles.md` supplied as pointer; agent explicitly opened canonical core and project controls | Reference-based reading demonstrated |
 | Claude Desktop Code | Owner lacks suitable current subscription; no local test | **Deferred, not failed; non-blocking** |
 
+A subsequent owner-run Copilot Desktop read-only specialist-discovery test on `signal-distilled-website` reported that the runtime automatically listed available skills, then the agent explicitly inspected `.github/skills` and read only `quality-gate/SKILL.md` for a hypothetical documentation-only change. It excluded `content-integration` and `design-system` and respected the personal read-only restriction. This demonstrates **skill discoverability, task-based selection and selective inspection**, not automatic skill-content loading or actual skill invocation. No files were changed.
+
 Neither successful test demonstrated that the complete canonical file was automatically injected. Both demonstrated that the initial context exposed the user-level adapter/pointer and the agent could read and follow it. These are **read-only recognition tests**, not demonstration of autonomous Git execution or specialist-skill selection. Future-session persistence was not independently tested.
 
 ## Remaining bounded assessment
 
 1. Examine unreviewed Markdown for **active agent-directed rules** and distinguish them from content, reference examples and historical artefacts; produce a short finding only for actual cross-context issues.
-2. Verify specialist-skill discovery in an appropriate existing project using a read-only task, initially on Codex or Copilot.
+2. Specialist-skill discovery on Copilot has been demonstrated for a documentation-only scenario; no broader runtime activation or Codex-specific skill test is claimed.
 3. Determine whether any shared-core wording needs changes from evidence. Do not copy other frameworks' skills.
 4. Incorporate verified findings into provider notes; defer Claude integration until owner opts in.
 
