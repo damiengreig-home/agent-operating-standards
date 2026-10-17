@@ -1,38 +1,41 @@
 # agent-operating-standards — Design
 
-**Version:** 0.4.0  
-**Status:** Proposed shared core; tested reference-based Codex and Copilot behaviour; Claude deferred  
+**Version:** 0.5.0  
+**Status:** Modular user-generic design adopted; revised loading behaviour pending pilot verification  
 **Date:** 2026-10-17
 
 ## Objective
 
-Consistently apply the owner's generic working preferences through desktop AI coding agents with minimal administration. Deduplication is not a goal.
+Provide consistent personal operating standards across desktop agents, with minimal maintenance. Deduplication of project-specific instructions is not a goal.
 
-## User-generic authority
+## Eleven canonical themes
 
-The shared core at [../core/operating-principles.md](../core/operating-principles.md) covers eight themes: personal development standards, preferred agent behaviour, standing Git permissions, security defaults, reporting conventions, prompt provision conventions, content governance and process governance.
+The approved structure is **eleven separately maintained Markdown files** in `core/`, each defining one concern: personal development, agent behaviour, standing Git permissions, security, reporting, prompting, content governance, process governance, architecture, cost efficiency and knowledge/evidence.
 
-**Inclusion test:** The principle must describe the owner's broad expectations and be valid in unrelated projects without assuming a particular architecture, company, framework or publishing workflow. Similarity or repetition across projects is irrelevant.
+`core/operating-principles.md` is a **stable compatibility entry point**, not a second normative copy of the rules. It names the eleven source files and explicitly directs agents to read them. It preserves the existing Codex and Copilot user-level adapter path during this transition. The simple links **do not themselves prove provider imports**.
 
-Local repositories retain domain contracts, project rules, publishing and production controls, client governance, framework skills and role/outcome composition. A generic preference cannot override provider constraints or authorise excluded high-risk operations. Explicitly narrower task restrictions and justified local requirements apply.
+## Authority and inclusion
 
-## Mechanism
+A common rule is in scope only when it expresses the owner's general preference independently of any one organisation, client, project, tech stack or data domain. Repeated text or skills in different projects are **not** a reason to migrate them.
 
-- Canonical Git checkout: `C:\Repo\Home\agent-operating-standards`.
-- User-level Codex adapter: `%USERPROFILE%\.codex\AGENTS.md`.
-- User-level GitHub Copilot Desktop adapter: `%USERPROFILE%\.copilot\copilot-instructions.md`.
-- Both tested clients received pointers and then explicitly read the canonical core. Neither demonstrated automatic full-text injection.
-- Claude Desktop Code remains an optional deferred integration.
-- Agents selectively read existing local guidance and use the owning framework's skill routing. No skill is copied into the common repo merely for convenience.
+Project repositories retain specialised framework dispatch, product architecture, domain semantics, release/deployment controls, project technical conventions and local constraints. Provider security restrictions and more restrictive task instructions remain in effect.
 
-## Pilot and adoption
+## Integration
 
-Codex and Copilot read-only pilot sessions correctly identified the shared Git/security/validation defaults, respected website-specific restrictions and did not perform unauthorised operations. Copilot also discovered and selected an applicable `quality-gate` skill without opening unrelated skills. Skill execution and persistent behaviour have not been proven.
+- Local checkout: `C:\Repo\Home\agent-operating-standards`.
+- Codex Desktop: user-level `%USERPROFILE%\.codex\AGENTS.md` points to `core/operating-principles.md`.
+- GitHub Copilot Desktop: user-level `%USERPROFILE%\.copilot\copilot-instructions.md` points to the same stable entry.
+- Earlier desktop tests established pointer receipt and an explicit read of the **former monolithic file**. They do **not** verify the new eleven-file traversal.
+- Claude Desktop Code: deferred pending suitable product access.
 
-User-level integration might already cover other local projects. Confirm this through a short read-only test when materially necessary; do not require six boilerplate adapters or repeated migration.
+## Pilot for modular loading
 
-## Explicit non-goals
+After pulling the updated branch, run **one new read-only session per active provider**. Ask which eleven files it actually opened, distinguishing initial context from explicit reads and applying the repository's narrower rules. This is an instruction-loading regression test, not a request for Git operations or source-project edits.
 
-Application code review, transplanting dbt or data-platform frameworks, project-specific standards in the generic core, automated synchronisation, provider-independent loader, policy registry, blanket Git/production permission.
+If the provider omits files, revise the thin entry-point instructions before introducing scripts, symlinks or replication. Do not silently fall back to multiple normative copies.
 
-See [ASSESSMENT.md](ASSESSMENT.md) for evidence; [DECISIONS.md](DECISIONS.md) for owner decisions; [CHANGELOG.md](CHANGELOG.md) for history.
+## Maintenance and non-goals
+
+Change each rule in its one owning theme, keep the index stable and amend the decision register/change history only for material changes. Avoid extra loaders, manifests, registries, content sync, broad code review, and automatic production/publication permission.
+
+See [ASSESSMENT.md](ASSESSMENT.md), [DECISIONS.md](DECISIONS.md) and [CHANGELOG.md](CHANGELOG.md).

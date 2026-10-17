@@ -26,4 +26,6 @@
 | 20 | Defer Claude Desktop Code integration until product access becomes suitable | Explicit owner decision; non-blocking |
 | 21 | Proceed with Codex and Copilot pilot; maintain truthful evidence distinctions | Reference-based loading observed; direct content injection unproven |
 
-Open: finish instruction classification, demonstrate specialist discovery, decide any source-repository changes separately.
+| 22 | Maintain eleven canonical theme files under `core/`, with a stable reference-only entry point | Owner selected revised Option B (eleven themes); improve focused maintenance without complicating provider adapters |
+
+Open: verify eleven-file traversal in Codex and Copilot and decide any source-repository changes separately.

@@ -1,19 +1,18 @@
 # agent-operating-standards — Roadmap
 
-**Status:** User-generic foundation defined; Codex/Copilot user-level pilots demonstrated, Claude deferred. Targeted source classification recorded.
+**Status:** Eleven canonical personal themes adopted; revised loading requires two-provider verification.
 
-| Stage | Status | Acceptance |
+| Stage | Status | Outcome |
 | --- | --- | --- |
-| Markdown inventory | Complete | 713 Markdown paths across six source repositories |
-| Instruction classification | Targeted review complete; not an exhaustive 713-body audit | Active entry points and representative operating controls classified; no skills promoted just for duplication |
-| Shared core | Draft prepared | Eight owner-generic themes separated from project-specific contracts |
-| Desktop pilot | Reference-reading passes for Codex and Copilot; skill selection demonstrated in Copilot | Real user-level pointer discovery and correct local task boundaries; no claim of automatic full injection |
-| Claude Desktop | Deferred | No subscription requirement for this milestone; future opt-in |
-| Source-repository rollout | Not started | Focused low-risk checks only where adapters genuinely needed |
-| Maintenance | Proposed | One Git-controlled core and brief provider notes; no custom infrastructure |
+| Source Markdown inventory | Complete (paths) | 713 paths across six repositories |
+| Instruction classification | Targeted review complete; exhaustive semantic review not claimed | Keep generic operating preferences separate from local domain authority |
+| Eleven-theme modular core | Implemented on feature branch | One source file per theme; stable compatibility entry point |
+| Codex/Copilot initial pilot | Passed for former monolithic reference | User-level pointers and explicit file reading demonstrated |
+| Modular-loading regression | Pending | One read-only new-session test on each active provider opens all eleven files |
+| Claude Desktop | Deferred | Non-blocking until suitable owner access |
+| Wider adoption | Pending | Verify user-level loading in another repo before considering local adapters |
+| Maintain | Ongoing | No duplicated standards, custom loaders or framework migration |
 
-## Next milestone
+## Next action
 
-Review the eight user-generic operating themes for behavioural adequacy. Then determine whether remaining repositories need *any* local changes: user-level adapters already applied in the two tested desktop clients may make repository modifications unnecessary.
-
-Do not treat domain-specific examples, duplicate skills, client gates, historic release records or product contracts as candidate generic content. Source-repository changes, merges and deployment need separate task authority.
+Pull the feature branch locally and test the new compatibility entry in Codex and Copilot using read-only sessions. Confirm actual opening of all eleven files; the earlier tests do not establish this. Do not modify the six source repositories to complete this check.
