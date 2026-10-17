@@ -1,7 +1,7 @@
 # agent-operating-standards — Design
 
-**Version:** 0.5.0  
-**Status:** Modular user-generic design adopted; revised loading behaviour pending pilot verification  
+**Version:** 0.5.1  
+**Status:** Eleven-theme modular reference traversal demonstrated in Codex and Copilot Desktop; Claude deferred  
 **Date:** 2026-10-17
 
 ## Objective
@@ -25,14 +25,14 @@ Project repositories retain specialised framework dispatch, product architecture
 - Local checkout: `C:\Repo\Home\agent-operating-standards`.
 - Codex Desktop: user-level `%USERPROFILE%\.codex\AGENTS.md` points to `core/operating-principles.md`.
 - GitHub Copilot Desktop: user-level `%USERPROFILE%\.copilot\copilot-instructions.md` points to the same stable entry.
-- Earlier desktop tests established pointer receipt and an explicit read of the **former monolithic file**. They do **not** verify the new eleven-file traversal.
+- New read-only desktop tests demonstrated pointer receipt, then **explicit opening of the index and all eleven theme files**, with none missing, in both Codex and Copilot. Neither demonstrated automatic full-content injection.
 - Claude Desktop Code: deferred pending suitable product access.
 
-## Pilot for modular loading
+## Pilot and rollout
 
-After pulling the updated branch, run **one new read-only session per active provider**. Ask which eleven files it actually opened, distinguishing initial context from explicit reads and applying the repository's narrower rules. This is an instruction-loading regression test, not a request for Git operations or source-project edits.
+Both active clients passed the modular reference-traversal regression (owner-supplied session outputs); they explicitly opened the index and eleven themes. The user-level references, not the themes' full contents, were initially present. Existing project/task restrictions were recognised.
 
-If the provider omits files, revise the thin entry-point instructions before introducing scripts, symlinks or replication. Do not silently fall back to multiple normative copies.
+Next check: a single short read-only session in a **different repository** should confirm the personal reference is available outside the original tested project, without adding a local adapter. Do not infer automatic full-text injection, skill activation, or production authority. If any client omits a file, first correct the thin entry-point guidance rather than creating synchronisation tooling.
 
 ## Maintenance and non-goals
 

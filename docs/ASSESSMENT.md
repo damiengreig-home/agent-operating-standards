@@ -45,10 +45,21 @@ These are **boundary findings and areas requiring vigilance**, not verified clai
 
 These are read-only task tests; no autonomous execution, enduring multi-session loading or all-project adoption is inferred.
 
+## Modular eleven-theme regression — owner-supplied evidence
+
+Both active desktop providers passed the **new-session read-only eleven-theme reference traversal** after the modular refactor:
+
+| Application | User-level reference | Explicit file reads | Unavailable | Outcome |
+| --- | --- | --- | --- | --- |
+| Codex Desktop (Windows) | Personal pointer supplied in context | `core/operating-principles.md` and all eleven referenced themes | None | PASS — explicit traversal |
+| GitHub Copilot Desktop (Windows) | `@C:\Repo\Home\agent-operating-standards\core\operating-principles.md` supplied in context | `core/operating-principles.md` and all eleven referenced themes | None | PASS — explicit traversal |
+
+**Evidence boundary:** The initial contexts exposed a reference/direction, *not* the full thematic contents. Agents explicitly opened the index and all eleven files. They reported the distinction accurately, upheld the read-only scope, and recognised that repository restrictions and provider/security controls still applied. This validates reference-based traversal in these two sessions only; it does not prove automatic full-text injection, cross-repository persistence, behavioural compliance during implementation, or Claude compatibility.
+
 ## Conclusion and next step
 
-**No immediate change to the eight-theme common core is justified solely by this source review.** Existing specialist skills and project policies should stay where they are.
+**The owner has adopted eleven separately maintained user-generic themes.** This source review does not justify importing project-specific controls or skills into those themes. Existing specialist skills and project policies should stay where they are.
 
-Recommended next milestone: owner review of the eight-theme core for *behavioural adequacy* and scope clarity, then a focused, reversible rollout plan for the remaining repositories. If an exhaustive content-by-content Markdown semantic audit is desired, scope that separately; the present targeted review must not be represented as that exhaustive audit.
+Recommended next milestone: verify the same user-level reference works in **one other existing repository** without a repository-specific adapter. If successful, prefer no repository migration unless a concrete gap emerges. If an exhaustive content-by-content Markdown semantic audit is desired, scope that separately; the present targeted review must not be represented as that exhaustive audit.
 
 No changes to any of the six source repositories were authorised or made.
