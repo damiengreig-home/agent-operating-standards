@@ -1,9 +1,7 @@
-# Claude Code integration
+# Claude Desktop Code integration
 
-**Status:** Native behaviour not yet demonstrated for the owner's desktop environment.
+**Status:** Deferred at owner request because suitable Claude product access is not currently available. This is not a failure and does not block the Codex/Copilot baseline.
 
-Claude Code supports user- and project-scoped memory/instructions through `CLAUDE.md` and related configuration. Determine the actual active user-level path and inclusion behaviour in the installed client before claiming automatic loading.
+The current candidate is a user-level `CLAUDE.md` with a reference to `core/operating-principles.md`. Its actual behaviour in the owner's Claude Desktop Code client has **not** been tested.
 
-Pilot with a lightweight user-level pointer or inclusion of [../core/operating-principles.md](../core/operating-principles.md), verify the rule really appears in task context, and ensure project-specific instructions and provider security boundaries remain effective.
-
-Do not presume provider-specific includes work in other providers.
+Retain this document for future opt-in verification. Do not ask for a subscription, provision access, replicate files or claim three-provider compliance.
