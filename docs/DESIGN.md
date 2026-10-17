@@ -1,40 +1,43 @@
 # agent-operating-standards — Design
 
-**Version:** 0.2.0  
-**Status:** Proposed; integration unverified  
+**Version:** 0.3.0  
+**Status:** Proposed; Codex and Copilot reference-based integration tested, Claude deferred  
 **Date:** 2026-10-17
 
 ## Objective
 
-Consistent user-generic agent behaviour across Codex, GitHub Copilot and Claude Code, while keeping the project footprint small. Reusability is useful where it reduces maintenance, but deduplication is not the goal.
+Apply the owner's generic operating expectations consistently across desktop AI coding agents, with minimal infrastructure or administration. Consistent behaviour is more important than deduplication.
 
-## Authority boundary
+## Scope and boundaries
 
-The common core belongs to the **user**, not to any one source repository. It covers eight themes: personal development standards, preferred agent behaviour, standing Git permissions, security defaults, reporting conventions, prompt provision conventions, content governance and process governance.
+The **user-owned** core contains eight general themes: personal development standards, agent behaviour, standing Git permissions, security defaults, reporting, prompting, content governance, process governance.
 
-Individual projects own domain models, application architecture, project release/deployment permissions, technical framework compositions, client/tenant governance and specialist skills. Similarity, repeated language or a duplicated skill is **not** a reason to promote it.
+Projects retain their own product rules, release controls, architectural conventions, client/tenant policies and specialist skills. Duplicate skills or text do **not** imply inclusion. Provider/system safety restrictions, explicit narrower task instructions and justified local controls remain effective.
 
-Provider/system controls always apply. Explicit task restrictions and justified repository exceptions constrain generic defaults. Real provider precedence must be verified rather than asserted.
+## Distribution
 
-## Structure and operation
+- Canonical Git checkout: `C:\Repo\Home\agent-operating-standards`.
+- Canonical source: `core/operating-principles.md`.
+- Codex Desktop: user-level `%USERPROFILE%\.codex\AGENTS.md` pointer; **agent explicitly read** canonical file during owner test.
+- GitHub Copilot Desktop: user-level `%USERPROFILE%\.copilot\copilot-instructions.md` pointer/import; **agent explicitly read** canonical file during owner test.
+- Claude Desktop Code: reserved provider guidance; **deferred** due to subscription availability.
 
-1. One private Git repository stores common rules and optional truly generic guidance.
-2. Provider-native user-level configuration is preferred; small project entry-point adapters are an acceptable fallback where necessary.
-3. Latest locally available shared rules are the default; specialist framework dependencies may remain pinned for compatibility.
-4. Agents discover project-specific instructions and specialist skills based on task and repo context. Do not preload all content.
-5. Agents autonomously carry out routine authorised work through feature branches and PRs, reporting concisely and validating proportionately.
-6. No custom loader, server, registry, dedicated CI service or additional approval workflow without proven need.
+Observed Codex and Copilot behaviour demonstrates pointer delivery and subsequent reading, **not** automatic full-content injection. Do not overstate persistence, skill loading or autonomous execution based on read-only tests.
 
-## Assessment and migration rules
+## Operating model
 
-Inventory all Markdown in six source repositories, but classify **instruction-bearing content** rather than treating every Markdown document as a live instruction. Separate active authority from examples, templates and history. Preserve current project contracts; propose changes to overbearing practices explicitly rather than silently stripping their safeguards.
+1. Maintain a concise shared core, with optional general skills only after a justified need.
+2. Load relevant repository-specific context and existing specialist skills selectively.
+3. Act independently within authorised outcomes; apply least privilege and respect release, disclosure and destructive-action limits.
+4. Choose minimum sufficient validation and concise, evidence-aware reporting.
+5. Use native provider capabilities; avoid custom loaders, synchronisers, registries or duplicated framework authority unless empirically necessary.
 
-## Provider test
+## Acceptance for initial phase
 
-One representative project must demonstrate on each provider: common core applied, relevant local exception respected, an appropriate specialist skill found, and concise low-friction execution. Focused adoption checks follow elsewhere. An untested adapter is not working integration.
+Codex and Copilot reference-based reading and correct local override interpretation are demonstrated. A targeted read-only specialist-skill discovery check and remaining instruction classification are open. Claude is explicitly non-blocking and may be tested later. Future rollout must use actual provider evidence, not merely Markdown links.
 
-## Explicit non-goals
+## Non-goals
 
-Code review, generic policy engine, wholesale copying of skills, replacing data-platform/dbt agent frameworks, or automatic production/publication permission.
+Application code review; wholesale domain framework migration; custom policy engine; automatic publication, protected merges or deployment permissions.
 
-See [DECISIONS.md](DECISIONS.md) for choices and [CHANGELOG.md](CHANGELOG.md) for document change history. Keep this document free of embedded registers.
+See [DECISIONS.md](DECISIONS.md) for owner choices and [CHANGELOG.md](CHANGELOG.md) for history.
