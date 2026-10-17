@@ -1,18 +1,23 @@
 # agent-operating-standards — Roadmap
 
-**Status:** Eleven canonical personal themes adopted; modular reference traversal verified in Codex and Copilot Desktop; Claude deferred.
+**Status:** Foundation merged to `main`; Personal Standards Consolidation in progress on a separate feature branch.
 
-| Stage | Status | Outcome |
+| Stage | Status | Outcome / acceptance |
 | --- | --- | --- |
-| Source Markdown inventory | Complete (paths) | 713 paths across six repositories |
-| Instruction classification | Targeted review complete; exhaustive semantic review not claimed | Keep generic operating preferences separate from local domain authority |
-| Eleven-theme modular core | Implemented on feature branch | One source file per theme; stable compatibility entry point |
-| Codex/Copilot initial pilot | Passed for former monolithic reference | User-level pointers and explicit file reading demonstrated |
-| Modular-loading regression | Passed — Codex and Copilot | In new read-only sessions, both followed their user-level pointers, explicitly read index plus eleven theme files; no missing files. Not automatic full-text injection |
-| Claude Desktop | Deferred | Non-blocking until suitable owner access |
-| Cross-repository applicability | Codex read-only test passed | Personal pointer and all eleven themes read in self-service-agentic-framework; local restrictions respected |\n| Wider adoption | No blanket migration recommended | Add local adapters only where a demonstrated need exists |
-| Maintain | Ongoing | No duplicated standards, custom loaders or framework migration |
+| Source Markdown inventory | Completed (paths) | 713 Markdown paths inventoried across six repositories; not an exhaustive body-by-body review |
+| Targeted classification | Completed | Separate personal operating preferences from project-specific contracts and skills |
+| Foundation design and integration | Merged to `main` via PR #1 | Eleven themes and stable entry point; Codex/Copilot reference traversal demonstrated |
+| Personal Standards Consolidation | **In progress** | Substantive and actionable guidance in all eleven themes; source-boundary review and minimal duplication |
+| Enriched-content validation | Pending | Read-only Codex/Copilot scenario check for personal versus project authority and new content |
+| Wider adoption | Conditional | Adjust repositories only for demonstrated missing instruction coverage; no compulsory six-repo migration |
+| Claude Desktop integration | Deferred | No current product access requirement |
+| Maintenance | Ongoing | One canonical definition per rule, concise evidence-led updates, no custom infrastructure |
 
-## Next action
+## Sequence
 
-Cross-repository Codex verification is complete. Review the shared repository feature branch for PR and eventual owner-approved merge. Keep source repositories unchanged unless a specific integration gap is established. Claude remains deferred.
+1. Enrich the eleven theme files with instructions specifying context, desired behaviour, and meaningful escalation limits.
+2. Assess consistency, links and overlap without transplanting project policies or specialist skills.
+3. Present the substantive changes for owner review, then test on Codex and Copilot without modifying source repositories.
+4. Raise a dedicated PR for the consolidation once it is accepted. Preserve `core/operating-principles.md` as the proven entry point.
+
+The already merged foundation is **not** proof that substantive consolidation was complete. Publication, protected merges and source-repository modifications require their own authority.

@@ -1,41 +1,32 @@
 # agent-operating-standards — Design
 
-**Version:** 0.5.2  
-**Status:** Eleven-theme modular reference traversal demonstrated in Codex and Copilot Desktop; Claude deferred  
+**Version:** 0.6.0  
+**Status:** Foundation merged; enriched personal standards proposed for review  
 **Date:** 2026-10-17
 
-## Objective
+## Purpose and boundary
 
-Provide consistent personal operating standards across desktop agents, with minimal maintenance. Deduplication of project-specific instructions is not a goal.
+This repository owns **user-generic operating expectations** across otherwise unrelated software, data, analytics, publishing and AI projects. Consistent agent behaviour and low maintenance are the objective; deduplication is not.
 
-## Eleven canonical themes
+The eleven theme documents under `core/` specify actual operating behaviour. A rule qualifies only if it represents the owner's cross-project preference independently of any project, client, cloud platform, application domain or specialist framework. Matching wording in several source files is not enough.
 
-The approved structure is **eleven separately maintained Markdown files** in `core/`, each defining one concern: personal development, agent behaviour, standing Git permissions, security, reporting, prompting, content governance, process governance, architecture, cost efficiency and knowledge/evidence.
+## Canonical content model
 
-`core/operating-principles.md` is a **stable compatibility entry point**, not a second normative copy of the rules. It names the eleven source files and explicitly directs agents to read them. It preserves the existing Codex and Copilot user-level adapter path during this transition. The simple links **do not themselves prove provider imports**.
+- `core/operating-principles.md` is the stable index/adapter target; it must not repeat normative rules.
+- Each of the eleven canonical theme files owns one concern. Keep instructions focused on what to do, when they apply, and when to stop or escalate.
+- Existing project architectures, domain governance, editorial approval schemas, client policies, security contracts, deployment limits and specialist skills **stay local**.
+- Provider constraints, organisational controls, explicit narrower task instructions and justified local project requirements remain effective.
 
-## Authority and inclusion
+## Desktop integrations
 
-A common rule is in scope only when it expresses the owner's general preference independently of any one organisation, client, project, tech stack or data domain. Repeated text or skills in different projects are **not** a reason to migrate them.
+Codex Desktop and GitHub Copilot Desktop on Windows have demonstrated user-level pointer receipt, explicit reading of the canonical entry and all eleven themes. A Codex session in a second repository demonstrated cross-repository applicability. Copilot demonstrated selective local skill discovery. These tests do **not** establish automatic full-content injection or real-world autonomous work. Claude Desktop Code remains deferred.
 
-Project repositories retain specialised framework dispatch, product architecture, domain semantics, release/deployment controls, project technical conventions and local constraints. Provider security restrictions and more restrictive task instructions remain in effect.
+The canonical working checkout is `C:\Repo\Home\agent-operating-standards`. Maintain the current adapter target rather than changing installations during content consolidation.
 
-## Integration
+## Consolidation and verification
 
-- Local checkout: `C:\Repo\Home\agent-operating-standards`.
-- Codex Desktop: user-level `%USERPROFILE%\.codex\AGENTS.md` points to `core/operating-principles.md`.
-- GitHub Copilot Desktop: user-level `%USERPROFILE%\.copilot\copilot-instructions.md` points to the same stable entry.
-- New read-only desktop tests demonstrated pointer receipt, then **explicit opening of the index and all eleven theme files**, with none missing, in both Codex and Copilot. Neither demonstrated automatic full-content injection.
-- Claude Desktop Code: deferred pending suitable product access.
+Consolidate user-generic preferences into substantive rules without copying and imposing project-specific controls. Compare concerns across files to avoid contradictory or needlessly duplicate directives. Run a targeted read-only behavioural recognition check in the two active desktop clients, exercising one routine Git case, one restricted action and one project-local exception. Do not trigger any of those actions during validation.
 
-## Pilot and rollout
+Do not introduce a provider-neutral loader, custom sync tooling, mandatory per-repo adapters, bespoke policy engine or new skill registry without demonstrated need.
 
-Both active clients passed the modular reference-traversal regression (owner-supplied session outputs); they explicitly opened the index and eleven themes. The user-level references, not the themes' full contents, were initially present. Existing project/task restrictions were recognised.
-
-An owner-run read-only Codex session in `self-service-agentic-framework` demonstrated that the user-level reference also works in another repository without adding a local adapter. The agent explicitly read the index and all eleven themes and respected local architecture/security controls. This does not independently establish cross-repository behaviour for Copilot or automatic content injection. Do not infer automatic full-text injection, skill activation, or production authority. If any client omits a file, first correct the thin entry-point guidance rather than creating synchronisation tooling.
-
-## Maintenance and non-goals
-
-Change each rule in its one owning theme, keep the index stable and amend the decision register/change history only for material changes. Avoid extra loaders, manifests, registries, content sync, broad code review, and automatic production/publication permission.
-
-See [ASSESSMENT.md](ASSESSMENT.md), [DECISIONS.md](DECISIONS.md) and [CHANGELOG.md](CHANGELOG.md).
+See [ASSESSMENT.md](ASSESSMENT.md), [DECISIONS.md](DECISIONS.md), [CHANGELOG.md](CHANGELOG.md) and [ROADMAP.md](ROADMAP.md).

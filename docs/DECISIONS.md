@@ -28,4 +28,7 @@
 
 | 22 | Maintain eleven canonical theme files under `core/`, with a stable reference-only entry point | Owner selected revised Option B (eleven themes); improve focused maintenance without complicating provider adapters |
 
-Open: verify eleven-file traversal in Codex and Copilot and decide any source-repository changes separately.
+| 23 | Accept and merge the structural foundation as PR #1 | Owner approval; merged to main as b0da32d |
+| 24 | Consolidate substantive personal operating guidance before broader adoption | Owner identified insufficient depth in eight original core themes; no need to wait for consuming repositories |
+
+Open: owner review of enriched content, focused behavioural validation, and any individually justified source-repository changes.
