@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.tmp
+*.bak
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
