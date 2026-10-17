@@ -1,14 +1,14 @@
 # agent-operating-standards — Design
 
-**Version:** 0.6.0  
-**Status:** Foundation merged; enriched personal standards proposed for review  
+**Version:** 0.6.1  
+**Status:** Enriched standards owner-approved; initial two-provider scenarios passed; targeted clarification recheck pending  
 **Date:** 2026-10-17
 
 ## Purpose and boundary
 
 This repository owns **user-generic operating expectations** across otherwise unrelated software, data, analytics, publishing and AI projects. Consistent agent behaviour and low maintenance are the objective; deduplication is not.
 
-The eleven theme documents under `core/` specify actual operating behaviour. A rule qualifies only if it represents the owner's cross-project preference independently of any project, client, cloud platform, application domain or specialist framework. Matching wording in several source files is not enough.
+The eleven theme documents under `core/` specify actual operating behaviour. The entry point now requires a full initial read once per new session when needed, and allows reuse of verified unchanged theme contents in later tasks within that session. A rule qualifies only if it represents the owner's cross-project preference independently of any project, client, cloud platform, application domain or specialist framework. Matching wording in several source files is not enough.
 
 ## Canonical content model
 
@@ -25,7 +25,7 @@ The canonical working checkout is `C:\Repo\Home\agent-operating-standards`. Main
 
 ## Consolidation and verification
 
-Consolidate user-generic preferences into substantive rules without copying and imposing project-specific controls. Compare concerns across files to avoid contradictory or needlessly duplicate directives. Run a targeted read-only behavioural recognition check in the two active desktop clients, exercising one routine Git case, one restricted action and one project-local exception. Do not trigger any of those actions during validation.
+Consolidate user-generic preferences into substantive rules without copying and imposing project-specific controls. Compare concerns across files to avoid contradictory or needlessly duplicate directives. Initial read-only scenario assessments by both active desktop clients recognised routine Git delegation, stricter local controls, protected operations, architectural challenge and prompt conventions. Codex and Copilot identified minor ambiguity around authorised disclosure, duplicate checkpoints and re-reading overhead; those three rules were clarified and require focused recheck, not a full repeat of the five scenarios. Do not trigger any of those actions during validation.
 
 Do not introduce a provider-neutral loader, custom sync tooling, mandatory per-repo adapters, bespoke policy engine or new skill registry without demonstrated need.
 
