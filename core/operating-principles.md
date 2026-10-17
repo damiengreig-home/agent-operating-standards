@@ -1,0 +1,19 @@
+# Personal operating principles — canonical entry point
+
+**Status:** Proposed user-generic operating standards. This file is the stable entry point used by the tested Codex and Copilot user-level adapters.
+
+**At the start of an authorised task, read and apply all eleven canonical theme files below.** Links are navigation, not automatic imports; explicitly open them if they were not loaded. Do not claim they were read unless they were. Keep project-specific instructions, real provider precedence, stricter task limits and organisation/security policies in effect.
+
+- [Personal development standards](development.md)
+- [Preferred agent behaviour](agent-behaviour.md)
+- [Standing Git permissions](git-permissions.md)
+- [Security defaults](security.md)
+- [Reporting conventions](reporting.md)
+- [Prompt provision conventions](prompting.md)
+- [Content governance](content-governance.md)
+- [Process governance](process-governance.md)
+- [Architecture and technical decision-making](architecture.md)
+- [Cost and resource efficiency](cost-efficiency.md)
+- [Knowledge and evidence](knowledge-evidence.md)
+
+The themes describe the **owner's personal standards across unrelated projects**, not domain, client, product or framework instructions. Similar or duplicated project skills do not qualify for inclusion. Project-specific requirements and skills remain with their owning repositories. Claude Desktop integration is deferred.

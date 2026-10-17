@@ -1,0 +1,31 @@
+# agent-operating-standards — Decision Register
+
+**Status:** Owner decisions agreed; implementation adaptation continues.
+
+| ID | Decision | Rationale / qualification |
+| --- | --- | --- |
+| 01 | Prioritise consistent agent behaviour | Reuse where useful; deduplication is not a goal |
+| 02 | Automatically apply small core, discover specialists when needed | Efficient context |
+| 03 | Shared operating authority, with task/repository restrictions | One scope authorisation; safe exceptions |
+| 04 | Private Git repository plus native provider configuration | No new service |
+| 05 | Latest locally available default; selective dependency pinning | Low maintenance |
+| 06 | Outcome-based autonomy | Routine Git/implementation without repeated prompts |
+| 07 | Risk-based minimum sufficient validation | Reuse established evidence |
+| 08 | Principal Engineer with Architect advisory judgement | Challenge constructively |
+| 09 | Concise context-aware task configuration | Avoid boilerplate |
+| 10 | Shared defaults with justified local exceptions | Real precedence matters |
+| 11 | Contextual specialist discovery and selective loading | Preserve domain frameworks |
+| 12 | Personal core plus optional reusable technical guidance | Strict inclusion threshold |
+| 13 | Verify in one representative repository before rollout | Reduce integration burden |
+| 14 | One practical cross-provider demonstration as original target | Scope adjusted by later access decision |
+| 15 | Keep change history and decision register separate from design | Explicit owner instruction, 2026-10-17 |
+| 16 | Generic-user instructions distinct from project instructions; duplicates do not imply inclusion | Explicit owner clarification, 2026-10-17 |
+| 17 | Use eight candidate themes for common core | Personal development, agent behaviour, Git, security, reporting, prompts, content, process |
+| 18 | Use `C:\Repo\Home\agent-operating-standards` as the local checkout | Owner choice |
+| 19 | Current active clients are Codex Desktop for Windows and GitHub Copilot Desktop for Windows | Owner confirmed |
+| 20 | Defer Claude Desktop Code integration until product access becomes suitable | Explicit owner decision; non-blocking |
+| 21 | Proceed with Codex and Copilot pilot; maintain truthful evidence distinctions | Reference-based loading observed; direct content injection unproven |
+
+| 22 | Maintain eleven canonical theme files under `core/`, with a stable reference-only entry point | Owner selected revised Option B (eleven themes); improve focused maintenance without complicating provider adapters |
+
+Open: verify eleven-file traversal in Codex and Copilot and decide any source-repository changes separately.
