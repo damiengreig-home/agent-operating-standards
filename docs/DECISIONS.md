@@ -25,7 +25,10 @@
 | 19 | Current active clients are Codex Desktop for Windows and GitHub Copilot Desktop for Windows | Owner confirmed |
 | 20 | Defer Claude Desktop Code integration until product access becomes suitable | Explicit owner decision; non-blocking |
 | 21 | Proceed with Codex and Copilot pilot; maintain truthful evidence distinctions | Reference-based loading observed; direct content injection unproven |
-
 | 22 | Maintain eleven canonical theme files under `core/`, with a stable reference-only entry point | Owner selected revised Option B (eleven themes); improve focused maintenance without complicating provider adapters |
+| 23 | Accept and merge the structural foundation as PR #1 | Owner approval; merged to main as b0da32d |
+| 24 | Consolidate substantive personal operating guidance before broader adoption | Owner identified insufficient depth in eight original core themes; no need to wait for consuming repositories |
+| 25 | Approve the substantive eleven-theme consolidation content for review and continuation | Owner confirmation on 2026-10-17; desktop behavioural validation and merge remain separate |
+| 26 | Clarify session-level loading and action-specific approval checks | Codex and Copilot scenario findings: reuse reliably read unchanged themes within a session; do not seek duplicate approval; prohibit unauthorised disclosure without blocking explicitly authorised sharing |
 
-Open: verify eleven-file traversal in Codex and Copilot and decide any source-repository changes separately.
+Open: focused recheck of clarified wording, review of PR #2 and any individually justified source-repository changes.

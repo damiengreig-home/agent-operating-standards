@@ -7,6 +7,10 @@
 | 0.3.0 | 2026-10-17 | Recorded Codex and Copilot user-level pointer tests; Claude deferred |
 | 0.3.1 | 2026-10-17 | Recorded Copilot contextual specialist-skill discovery |
 | 0.4.0 | 2026-10-17 | Source-backed targeted instruction classification; excluded project-specific skills and controls |
-| 0.5.2 | 2026-10-17 | Recorded successful Codex cross-repository read-only verification; updated adoption guidance |\n| 0.5.1 | 2026-10-17 | Recorded successful eleven-theme explicit reference traversal in Codex and Copilot Desktop; updated next acceptance check |\n| 0.5.0 | 2026-10-17 | Adopted eleven separately maintained canonical themes, retained stable entry point and specified new loading regression test |
+| 0.5.0 | 2026-10-17 | Adopted eleven separately maintained canonical themes, retained stable entry point and specified new loading regression test |
+| 0.5.1 | 2026-10-17 | Recorded successful eleven-theme explicit reference traversal in Codex and Copilot Desktop; updated next acceptance check |
+| 0.5.2 | 2026-10-17 | Recorded successful Codex cross-repository read-only verification; updated adoption guidance |
+| 0.6.0 | 2026-10-17 | Deepened eleven canonical personal operating themes; foundation merge recorded; added consolidation and behavioural-validation phase |
+| 0.6.1 | 2026-10-17 | Recorded Codex and Copilot scenario validation; clarified authorised disclosure, duplicate approvals and session-level theme re-reading |
 
 Record meaningful evolution here; owner decisions are maintained in [DECISIONS.md](DECISIONS.md).

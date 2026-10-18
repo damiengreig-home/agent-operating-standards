@@ -2,7 +2,7 @@
 
 **Status:** Proposed user-generic operating standards. This file is the stable entry point used by the tested Codex and Copilot user-level adapters.
 
-**At the start of an authorised task, read and apply all eleven canonical theme files below.** Links are navigation, not automatic imports; explicitly open them if they were not loaded. Do not claim they were read unless they were. Keep project-specific instructions, real provider precedence, stricter task limits and organisation/security policies in effect.
+**At the start of a new session, open this index and read the eleven canonical theme files below once unless their full, current contents are already reliably available in that session.** For subsequent tasks in the same session, reuse unchanged, verified contents and revisit only relevant or changed themes. A pointer alone is not the contents: explicitly open files when needed and do not claim they were read unless they were. Links are navigation, not automatic imports. Keep project-specific instructions, real provider precedence, stricter task limits and organisation/security policies in effect.
 
 - [Personal development standards](development.md)
 - [Preferred agent behaviour](agent-behaviour.md)
