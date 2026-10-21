@@ -13,4 +13,6 @@
 | 0.6.0 | 2026-10-17 | Deepened eleven canonical personal operating themes; foundation merge recorded; added consolidation and behavioural-validation phase |
 | 0.6.1 | 2026-10-17 | Recorded Codex and Copilot scenario validation; clarified authorised disclosure, duplicate approvals and session-level theme re-reading |
 
+| 0.6.2 | 2026-10-21 | Clarified universal design-to-delivery documentation purposes, evidence separation and proportionate traceability |
+
 Record meaningful evolution here; owner decisions are maintained in [DECISIONS.md](DECISIONS.md).
