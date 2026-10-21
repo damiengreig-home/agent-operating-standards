@@ -31,4 +31,6 @@
 | 25 | Approve the substantive eleven-theme consolidation content for review and continuation | Owner confirmation on 2026-10-17; desktop behavioural validation and merge remain separate |
 | 26 | Clarify session-level loading and action-specific approval checks | Codex and Copilot scenario findings: reuse reliably read unchanged themes within a session; do not seek duplicate approval; prohibit unauthorised disclosure without blocking explicitly authorised sharing |
 
+| 27 | Define shared documentation purpose and traceability without enforcing repository-specific file paths | Owner approved roadmap-aligned Workstream/Task Code evidence separation and portable document definitions, 2026-10-21 |
+
 Open: focused recheck of clarified wording, review of PR #2 and any individually justified source-repository changes.

@@ -16,3 +16,17 @@
 - Preserve project decisions and necessary traceability, but do not generate registers, stage gates, sign-offs or duplicate artifacts for minor tasks without operational benefit.
 - Maintain a decision log only for meaningful owner choices and change history only for substantive document evolution when the project maintains these artefacts.
 - Report blockers with the minimal unresolved decision and a practical recommendation. Avoid repeated rounds of questions about already settled matters.
+
+## Document lifecycle and responsibilities
+
+Organise durable artefacts by purpose and maintain traceability from design to roadmap priorities and dependencies, then to scoped tasks/actions, then to implementation outcomes, decisions, change history and acceptance evidence. The roadmap records delivery status, not detailed execution transcripts.
+
+- **Design / architecture:** Intent, constraints, contract authority and approved structural direction.
+- **Roadmap:** Workstreams, themes, stable task identifiers, priorities, dependencies, status, exit gates and owner approval. Link out to evidence, decisions and implementation; do not accumulate detailed test logs.
+- **Tasks and actions:** Scoped execution planning and work items traceable to roadmap identifiers where available; use existing issues, PRs or implementation controls rather than creating redundant records.
+- **Decision register:** Compact index of material decisions, their statuses and owning authority. **Decision log / ADR:** Chosen approach, alternatives where material, rationale, consequences and approval status; include links to supporting evidence rather than duplicating it.
+- **Implementation evidence:** Verifiable test, deployment, security, operational and acceptance outcomes, including environment/version, date, provenance, limitations and references. Separate observed results from unverified claims and from permission to act.
+- **Change history:** Chronological summary of substantive repository or product changes, cross-linked to tasks/PRs, decisions and acceptance evidence; retain historical corrections without turning the history into a full evidence transcript.
+- **Operator/runbook documentation:** Repeatable procedures and recovery/troubleshooting guidance, not a chronological session diary.
+
+Repositories choose their own path names and nesting to fit existing workstream/task conventions; do not mandate a universal file per task or duplicate a record in several locations. Prefer relative links, durable receipts where needed and minimum sufficient documentation. When migrating records, preserve approvals, provenance and historical context, and audit affected links.
