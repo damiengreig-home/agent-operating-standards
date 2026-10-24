@@ -7,8 +7,21 @@
 - Lead with the outcome: completed, partially completed, blocked or proposed.
 - Identify material changes and affected paths, branch or PR when relevant; avoid a long inventory of routine operations.
 - Report only checks actually run, their results and significant omissions. Separate newly executed validation from earlier evidence and unverified claims.
-- Mention material risks, conflicts, exceptions and the one next owner decision (if any). No invented approvals, dates, test results or deployment confirmations.
+- Mention material risks, conflicts, exceptions and any unresolved owner decisions. No invented approvals, dates, test results or deployment confirmations.
 - Where the user requested an artifact, provide its real verified location or link; do not claim it exists merely because it was planned.
+
+## Required completion and handover report
+
+At the end of a substantive task, delivery stage or session handover, explicitly cover all six items below. Use short labelled bullets or a compact table; combine them for a small task, but do not leave the owner to infer the state. Say **None** or **Not applicable**, with a reason where useful, instead of silently omitting an item.
+
+1. **Completed:** Identify the tasks delivered and their actual validation evidence. Use existing task/workstream identifiers where available. Distinguish implementation complete, validated, owner accepted, merged and deployed; claim only the stages actually reached.
+2. **Remaining:** Identify unfinished, blocked, deferred or unverified tasks and material dependencies. Separate remaining work within the authorised scope from optional or future work; do not imply that the wider programme is complete because one increment is done.
+3. **Questions for the owner:** List only unresolved questions, decisions or approvals that need an answer, each with a recommendation and what it blocks. State explicitly when no answer is needed. Do not re-ask settled questions or request routine permissions already granted.
+4. **PR review:** Give the actual PR link, branch/target and current review/check state. If no PR exists, say whether one is required and when it should be opened. Say whether owner review is needed **now**, **after named prerequisites**, or **not applicable**, and what the owner should assess. Distinguish an early draft for design feedback from a completed implementation PR. Normally request final review once the scoped change, diff review and required validation are complete; disclose pending/failed checks and external acceptance gates. Do not describe a PR as merge-ready while a mandatory gate remains open. PR review, merge and deployment remain distinct actions with their existing authority.
+5. **Next tasks:** Recommend the next concrete tasks in execution order, with dependencies and the next review/approval boundary. Distinguish work the agent can continue under current authority from an owner action or a separately authorised stage. Continue authorised work instead of stopping for a ceremonial handover.
+6. **Recommended LLM / thinking effort:** Recommend the least costly capable model and reasoning effort for the next activities, with a brief task-specific reason and escalation trigger where useful. Use confirmed available model names/options; if availability is unknown, give a capability/effort recommendation and state that a named selection needs confirmation. Say when no further model work is needed. Recommend continuing the current session or a fresh session when that choice materially affects context quality or cost.
+
+For multi-repository work, show status and PR review timing per repository and give any cross-repository review/merge order. Keep these reports tied to the requested scope; do not turn them into a full backlog audit or create duplicate tracking documents.
 
 ## During execution
 
