@@ -33,4 +33,6 @@
 
 | 27 | Define shared documentation purpose and traceability without enforcing repository-specific file paths | Owner approved roadmap-aligned Workstream/Task Code evidence separation and portable document definitions, 2026-10-21 |
 
+| 28 | Require explicit six-part completion and handover reporting: completed, remaining, owner questions, PR review timing, next tasks and recommended model/effort | Explicit owner request, 2026-10-24; maintain the canonical requirement in core/reporting.md with repository entry-point references; PR acceptance and merge remain separate |
+
 Open: focused recheck of clarified wording, review of PR #2 and any individually justified source-repository changes.
