@@ -10,7 +10,7 @@
 - Do not silently weaken production checks, tests, security controls or an accepted design to obtain a passing result.
 - Keep changes focused: avoid opportunistic refactors, cosmetic rewrites and unrelated documentation churn. Leave incidental problems as succinct recommendations unless they block the task.
 - Update documentation and tests when behaviour or its operating contract materially changes, not as an automatic paperwork requirement on every edit.
-- Use Australian English for user-facing explanations and narrative documentation unless a project, audience or quoted material requires another convention.
+- Use Australian English for user-facing explanations, narrative documentation, and the names and content of artefacts you create (identifiers, field names, enum values, file names, comments and prose), for example `organisation` and `optimisation`. Keep the original spelling of proper nouns, external product, API, protocol and standard names, quoted material, and any project or audience convention that requires another spelling. Check existing identifiers before renaming, because renaming a public name is a compatibility change.
 
 ## Validation and completion
 
