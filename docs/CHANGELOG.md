@@ -17,4 +17,6 @@
 
 | 0.6.3 | 2026-10-24 | Added explicit completion/handover reporting, PR review readiness and next-activity model/effort guidance in core/reporting.md |
 
+| 0.6.4 | 2026-11-01 | Clarified PowerShell 5.1, structured CLI payloads, encoding/byte integrity, safe subprocess execution and evidence-aware validation in core/development.md |
+
 Record meaningful evolution here; owner decisions are maintained in [DECISIONS.md](DECISIONS.md).
