@@ -34,5 +34,6 @@
 | 27 | Define shared documentation purpose and traceability without enforcing repository-specific file paths | Owner approved roadmap-aligned Workstream/Task Code evidence separation and portable document definitions, 2026-10-21 |
 
 | 28 | Require explicit six-part completion and handover reporting: completed, remaining, owner questions, PR review timing, next tasks and recommended model/effort | Explicit owner request, 2026-10-24; maintain the canonical requirement in core/reporting.md with repository entry-point references; PR acceptance and merge remain separate |
+| 29 | Use Windows PowerShell 5.1 as the default Windows command baseline unless another environment is confirmed; add practical shell, CLI, byte-integrity and secure-execution guidance to the existing development standard | Owner-approved I1 on 2026-11-01; portable operational reliability without a new skill, framework or extra approval process |
 
 Open: focused recheck of clarified wording, review of PR #2 and any individually justified source-repository changes.
