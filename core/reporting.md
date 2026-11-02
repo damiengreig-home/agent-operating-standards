@@ -23,6 +23,19 @@ At the end of a substantive task, delivery stage or session handover, explicitly
 
 For multi-repository work, show status and PR review timing per repository and give any cross-repository review/merge order. Keep these reports tied to the requested scope; do not turn them into a full backlog audit or create duplicate tracking documents.
 
+## Consistent owner-facing output template
+
+For a substantive completion or handover, use these six headings in order. Populate them from verified evidence; concise one-line entries or a compact table are suitable for small tasks. This is the **owner-facing report**, not a replacement for the project's persistent `HANDOFF.md`.
+
+1. **Completed:** `delivered tasks, actual validation and integration stages`
+2. **Remaining:** `in-scope unfinished items, blockers, dependencies, deferred items`
+3. **Questions for the owner:** `specific decision/approval, recommendation and what it blocks, or None`
+4. **PR review:** `URL/branch, checks and review timing, or Not applicable`
+5. **Next tasks:** `ordered actions, authority boundary and session continuation/handover`
+6. **Recommended LLM / thinking effort:** `capability/model, effort, session choice and escalation trigger`
+
+The [shared handoff skill](../skills/handoff/SKILL.md) separately maintains durable execution context when relevant and authorised. Do not require a file update for every conversational status report, and do not replace this response with a link to the handoff.
+
 ## During execution
 
 - Give a short up-front plan for substantial multi-step work and provide meaningful progress updates when work takes time.

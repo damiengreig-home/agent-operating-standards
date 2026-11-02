@@ -1,8 +1,8 @@
 # agent-operating-standards — Design
 
-**Version:** 0.6.1  
-**Status:** Enriched standards owner-approved; initial two-provider scenarios passed; targeted clarification recheck pending  
-**Date:** 2026-10-17
+**Version:** 0.7.0 candidate  
+**Status:** Shared standards active; universal handoff and reporting-template enhancement proposed for review, with provider pilot pending  
+**Date:** 2026-11-02
 
 ## Purpose and boundary
 
@@ -29,4 +29,18 @@ Consolidate user-generic preferences into substantive rules without copying and 
 
 Do not introduce a provider-neutral loader, custom sync tooling, mandatory per-repo adapters, bespoke policy engine or new skill registry without demonstrated need.
 
-See [ASSESSMENT.md](ASSESSMENT.md), [DECISIONS.md](DECISIONS.md), [CHANGELOG.md](CHANGELOG.md) and [ROADMAP.md](ROADMAP.md).
+## Durable project state and handoff skill
+
+The owner-facing six-part completion report remains in [`core/reporting.md`](../core/reporting.md). Its compact output template supports consistent communication; it is not a persistent session store. The project-owned, source-controlled `HANDOFF.md` instead holds a **current execution checkpoint** for safe resumption across sessions and providers, with the [shared `handoff` skill](../skills/handoff/SKILL.md) supplying the detailed reconciliation and update procedure and a [versioned template](../skills/handoff/references/HANDOFF.template.md). Short core rules require discovery and meaningful checkpointing; the full skill is loaded only when relevant. Provider instruction loading and skill discovery are separate mechanisms, to be validated in real clients.
+
+For agent-maintained consuming repositories, the expected set of five project artefacts is `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md`, `CHANGELOG.md`, and `HANDOFF.md`. Co-locate all five canonical project artefacts at repository root for consistent discovery. Adopt this convention in scoped feature-branch migrations by finding existing equivalent documents, preserving their history and repairing inbound links and automated references. Do not create duplicate live registers, silently override framework-owned contracts or introduce new review gates. Where binding local constraints prevent co-location, document the conflict and obtain a narrow exception. `ROADMAP.md` owns sequenced work, `DECISIONS.md` settled choices, `CHANGELOG.md` material history, `AGENTS.md` agent bootstrap, and `HANDOFF.md` current work state.
+
+A handoff is **context-rich but not comprehensive**: a new agent should be able to understand the project and resume its last/current authorised execution using `AGENTS.md` and `HANDOFF.md`, after verifying mutable facts. The handoff summarises the resulting project capabilities, consequential architecture/decisions, actual execution state and safe next action; it is not a second changelog or replacement for authoritative design. A small, optional set of past checkpoints is retained only when its context still materially affects resumption. Do not fabricate historical sessions or duplicate merged-PR inventories.
+
+**Selective bootstrap:** always-applicable [agent behaviour](../core/agent-behaviour.md) requires reading `AGENTS.md` and `HANDOFF.md` when present, followed by the minimum current Git/PR reconciliation. The detailed [handoff skill](../skills/handoff/SKILL.md) specifies when to consult particular roadmap, design, decision or history sections instead of rereading them all. This never overrides mandatory project or provider loading requirements.
+
+**Terminal workstreams:** retain `HANDOFF.md` when all authorised work is completed. Use `no-active-work` and state the final verified outcome, any still-pending acceptance explicitly, and `Next authorised action: None`; do not invent work or discard project context. Distinguish blocked, paused, awaiting-owner-review and no-active-work states. A later work package reopens an active handoff under its own authority.
+
+The first implementation is Markdown-only. On first adoption the handoff skill builds an initial checkpoint from verified branch/HEAD/PR/working-tree state, active roadmap work, relevant decisions, and changelog history; changelog entries alone are not evidence that acceptance or deployment remains current. An intentional checkpoint may be committed to an authorised feature branch; no handoff is itself authority to commit, merge, deploy or publish. Start/end lifecycle hooks, auto-sync services, concurrency frameworks and compulsory per-repository skill copies remain deferred until a representative Codex/Copilot pilot justifies them.
+
+See [ASSESSMENT.md](ASSESSMENT.md), [DECISIONS.md](../DECISIONS.md), [CHANGELOG.md](../CHANGELOG.md) and [ROADMAP.md](../ROADMAP.md).
