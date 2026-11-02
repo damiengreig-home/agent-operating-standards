@@ -6,10 +6,11 @@ Provider-neutral **personal operating instructions** for AI development agents. 
 
 - [Canonical entry point](core/operating-principles.md) — stable user-level adapter target and index of eleven canonical themes.
 - [Design](docs/DESIGN.md) — scope, architecture and loading approach.
-- [Decision register](docs/DECISIONS.md) — owner decisions.
-- [Change history](docs/CHANGELOG.md) — project evolution.
+- [Current execution handoff](HANDOFF.md) — source-controlled project checkpoint for resuming work.
+- [Decision register](DECISIONS.md) — owner decisions.
+- [Change history](CHANGELOG.md) — project evolution.
 - [Assessment](docs/ASSESSMENT.md) — source findings and evidence limits.
-- [Roadmap](docs/ROADMAP.md) — rollout and verification.
+- [Roadmap](ROADMAP.md) — rollout and verification.
 - [Provider notes](providers/) — `codex.md`, `copilot.md`, `claude.md`.
 - [Guidance](guidance/README.md), [skills](skills/README.md) — optional reusable procedures; [handoff skill](skills/handoff/SKILL.md) maintains source-controlled project execution checkpoints.
 

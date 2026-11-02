@@ -23,6 +23,6 @@ Use capability tiers, then map them to the models actually available. Do not ass
 - Use the maximum effort setting only when the owner asks for it.
 - **Raise** the model or effort when the same fix fails twice, failures are unexplained after one investigation, two sources contradict without an obvious cause, the work changes a core contract, decision record, governance, security or confidentiality text, or the output is a recommendation the owner will decide on.
 - **Lower** it when a decision is recorded and the remaining work is mechanical, or once the contract or decision text is settled.
-- **Start a fresh session** at a work-package boundary, when moving between design and mechanical work, or when context is heavily used. Carry state through the roadmap, decision records and PR description rather than memory.
+- **Start a fresh session** at a work-package boundary, when moving between design and mechanical work, or when context is heavily used. Carry durable **current execution state** through the project `HANDOFF.md`, with roadmap, decision records, changelog and PRs remaining authoritative for their own purposes rather than relying on session memory.
 - For core contract or decision-record changes, prefer an independent review in a separate session at high effort.
 - Handover prompts state the tier, model and effort per work package, with the escalation trigger, in line with the reporting item on recommended model and effort.
