@@ -37,4 +37,6 @@
 | 31 | Expect five distinct artefacts in agent-maintained projects (`AGENTS.md`, `ROADMAP.md`, `DECISIONS.md`, `CHANGELOG.md`, `HANDOFF.md`); instruction-driven handoffs precede optional provider lifecycle hooks | Owner-approved 2026-11-02; preserve local governance and avoid mandatory bulk migration or added infrastructure |
 | 32 | Co-locate five canonical project artefacts at repository root and initialise HANDOFF from verified Git/PR state, roadmap, decisions and change history; safely migrate equivalent files with reference repair | Owner clarification 2026-11-02; durable state is readily discoverable, historical changelog claims require fresh verification, and project-specific exceptions remain possible |
 
-Open: implement and review the scoped handoff enhancement, then verify discovery and safe cross-provider resumption in one consuming repository. No provider-wide or consuming-repository rollout is implied.
+| 33 | Keep the handoff's current-state snapshot first, followed by up to five substantive checkpoint entries and an optional clearly labelled historical milestone index | Owner feedback on PR #8, 2026-11-02; multiple entries improve handover traceability, but a per-commit or per-change log would duplicate CHANGELOG.md and degrade context efficiency |
+
+Open: review PR #8, then verify discovery and safe cross-provider resumption in one consuming repository. No provider-wide or consuming-repository rollout is implied.

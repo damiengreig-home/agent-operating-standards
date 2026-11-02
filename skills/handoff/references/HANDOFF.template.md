@@ -1,6 +1,6 @@
 # Project handoff
 
-> Template version: 1.0
+> Template version: 1.1
 > Purpose: Current source-controlled execution checkpoint. Not a substitute for project governance records, owner-facing reporting or live repository checks.
 > Replace the placeholders and delete this guidance line before use.
 
@@ -60,3 +60,22 @@
 - **DECISIONS:** `path or link`
 - **CHANGELOG:** `path or link`
 - **Additional task / PR / evidence:** `relevant references or None`
+
+## Recent execution checkpoints (newest first, maximum five)
+
+### `YYYY-MM-DD — meaningful milestone or session transfer`
+
+- **Work package / agent:** `identifier and provider or Unknown`
+- **Completed at checkpoint:** `observed outcome and actual integration stage`
+- **Still remaining at checkpoint:** `next action, dependency or None`
+- **Evidence:** `PR, commit, test receipt or Not verified`
+
+> Keep only substantive checkpoints here, not one entry per file edit or commit. Git and CHANGELOG retain historical detail.
+
+## Historical delivery milestones (reconstructed, optional)
+
+These are verified references to earlier delivered work, **not retroactively invented handoff sessions**. Include only when first-time initialisation would aid resumption. Keep entries brief and linked.
+
+| Date | Delivered milestone | Verified status | Evidence |
+| --- | --- | --- | --- |
+| `YYYY-MM-DD` | `meaningful change` | `observed integration stage` | `PR/commit link` |
