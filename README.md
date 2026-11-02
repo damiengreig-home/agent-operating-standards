@@ -11,8 +11,8 @@ Provider-neutral **personal operating instructions** for AI development agents. 
 - [Assessment](docs/ASSESSMENT.md) — source findings and evidence limits.
 - [Roadmap](docs/ROADMAP.md) — rollout and verification.
 - [Provider notes](providers/) — `codex.md`, `copilot.md`, `claude.md`.
-- [Guidance](guidance/README.md), [skills](skills/README.md) — optional; no duplicated project skills.
+- [Guidance](guidance/README.md), [skills](skills/README.md) — optional reusable procedures; [handoff skill](skills/handoff/SKILL.md) maintains source-controlled project execution checkpoints.
 
 **Authority:** These rules express user-generic preferences. Projects retain their architecture, product rules, specialist skills, release controls and justified local restrictions. Duplication alone never justifies inclusion.
 
-**Status:** Codex and Copilot successfully read the earlier single-file core. The new eleven-file traversal is not verified until both desktop clients have completed the read-only regression test. No source-project modifications have been authorised.
+**Status:** Owner-supplied Codex and Copilot desktop checks verified explicit traversal of the eleven canonical themes; this is not evidence of automatic full-content injection. The handoff skill is a proposed new cross-provider capability: native skill discovery, start-of-session resumption and write-back remain to be verified in one consuming repository. No consuming-repository rollout or production change is part of this feature.

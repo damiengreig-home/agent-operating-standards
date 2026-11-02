@@ -19,8 +19,12 @@
 
 ## Document lifecycle and responsibilities
 
+**Expected project artefacts for agent-maintained repositories:** `AGENTS.md` (project entry point and local instructions), `ROADMAP.md` (sequenced delivery plan), `DECISIONS.md` (accepted substantive decisions), `CHANGELOG.md` (material change history), and `HANDOFF.md` (current cross-session execution checkpoint). Prefer root `AGENTS.md` and `HANDOFF.md` for discoverability; established `docs/` paths for the other records may remain. Each consuming repository declares its actual paths through its entry point. Adopt the convention through scoped repository work, not by creating empty files or introducing an approval gate during unrelated tasks. Project/client governance retains ownership of its documents.
+
 Organise durable artefacts by purpose and maintain traceability from design to roadmap priorities and dependencies, then to scoped tasks/actions, then to implementation outcomes, decisions, change history and acceptance evidence. The roadmap records delivery status, not detailed execution transcripts.
 
+- **Agent instructions (`AGENTS.md`):** Repository bootstrap, local constraints and navigation to its authoritative project records; not a duplicate of the personal core.
+- **Handoff (`HANDOFF.md`):** Source-controlled, concise snapshot of active execution, verified completion, remaining work, owner questions, integration state and safe resumption. Refresh at meaningful checkpoints using the shared `handoff` skill when available; link to decisions, roadmap, change history and evidence rather than copying them. A handoff neither confers permissions nor replaces owner-facing reporting.
 - **Design / architecture:** Intent, constraints, contract authority and approved structural direction.
 - **Roadmap:** Workstreams, themes, stable task identifiers, priorities, dependencies, status, exit gates and owner approval. Link out to evidence, decisions and implementation; do not accumulate detailed test logs.
 - **Tasks and actions:** Scoped execution planning and work items traceable to roadmap identifiers where available; use existing issues, PRs or implementation controls rather than creating redundant records.
