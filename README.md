@@ -6,7 +6,7 @@ Provider-neutral **personal operating instructions** for AI development agents. 
 
 - [Canonical entry point](core/operating-principles.md) — stable user-level adapter target and index of eleven canonical themes.
 - [Design](docs/DESIGN.md) — scope, architecture and loading approach.
-- [Current execution handoff](HANDOFF.md) — source-controlled project checkpoint for resuming work.
+- [Current execution handoff](HANDOFF.md) — context-rich project state and safe resumption instructions, including when no work is active.
 - [Decision register](DECISIONS.md) — owner decisions.
 - [Change history](CHANGELOG.md) — project evolution.
 - [Assessment](docs/ASSESSMENT.md) — source findings and evidence limits.

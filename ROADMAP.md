@@ -13,7 +13,7 @@
 | Claude Desktop integration | Deferred | No current product access requirement |
 | Maintenance | Ongoing | One canonical definition per rule, concise evidence-led updates, no custom infrastructure |
 | Universal handoff, reporting and co-location | PR #8 open | Five root artefacts, initialised HANDOFF, distinct reporting template; owner review pending |
-| Cross-provider handoff pilot | Not started | Verify discovery and resumption through Codex and Copilot in one separately scoped consuming project |
+| Cross-provider handoff pilot | Not started | Verify discovery and resumption through Codex and Copilot, selective use of other records, and a completed no-active-work checkpoint in one separately scoped consuming project |
 
 ## Sequence
 

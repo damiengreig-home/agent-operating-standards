@@ -1,99 +1,70 @@
 # Project handoff
 
-> Template version: 1.1
-> Current source-controlled execution checkpoint, not an authority source. Reconcile with the live repository before resuming.
+> Template version: 2.0
+> Durable project execution context, **not** an instruction, authority grant or substitute for live repository checks.
 
-## Execution context
+## Project context
+
+- **Purpose / current capabilities:** `agent-operating-standards` maintains provider-neutral **personal** development-agent operating expectations. The canonical [`core/operating-principles.md`](core/operating-principles.md) indexes eleven modular themes for behaviour, development, Git, security, reporting, prompting, governance, architecture, cost and evidence. Shared rules are user-generic; project architectures, specialist skills, client restrictions and release controls remain project-owned.
+- **Architecture / operating model:** Native user-level provider configuration points to the canonical entry; agents explicitly read the themes when required rather than assuming Markdown links auto-import contents. [`AGENTS.md`](AGENTS.md) is this repository's bootstrap. The optional [`handoff` skill](skills/handoff/SKILL.md) holds the detailed resumption and checkpoint procedure. The five canonical root artefacts have separate roles: `AGENTS.md` (instructions), `ROADMAP.md` (delivery sequence), `DECISIONS.md` (accepted choices), `CHANGELOG.md` (material history), and `HANDOFF.md` (curated operational state). The owner-facing six-part output contract remains in [`core/reporting.md`](core/reporting.md).
+- **Current maturity / consequential constraints:** Foundation and eleven-theme standards were merged and tested through selected read-only Codex/Copilot scenarios. Windows PowerShell 5.1 reliability guidance is integrated. **Native discovery and cross-session behaviour of the new handoff skill are not yet demonstrated.** Provider and project instruction precedence, actual Git permissions, privacy boundaries, owner-controlled merges and the prohibition on unapproved production or cross-repository promotion remain in force.
+- **Source of context:** [`docs/DESIGN.md`](docs/DESIGN.md), [`DECISIONS.md`](DECISIONS.md), [`CHANGELOG.md`](CHANGELOG.md), and verified merged work represented by [PRs #1–#7](https://github.com/damiengreig-home/agent-operating-standards/pulls?q=is%3Apr+is%3Amerged). This summary describes **resulting capabilities**, not a transcript of previous PRs.
+
+## Current execution state
 
 - **Repository:** `damiengreig-home/agent-operating-standards`
-- **Updated:** 2026-11-02 (Australia/Perth; exact update time not recorded)
-- **Current workstream / task ID:** Universal handoff and reporting templates ([ROADMAP.md](ROADMAP.md))
-- **Observed branch:** `feature/universal-handoff-and-reporting-templates`
-- **Observed implementation HEAD:** `0157b2f38182cb90634890f92a66ce2036b767f8` verified on PR #8 before this checkpoint-history update; later handoff/documentation commits advance HEAD without changing the underlying PR scope
-- **Last contributing session/provider:** ChatGPT with connected GitHub
-- **Execution state:** Implementation complete on feature branch; awaiting owner review of PR #8
-- **Checkpoint origin:** Initialised from repository state, roadmap, decisions and changelog
-
-## Objective and scope
-
-- **Outcome:** Introduce a reusable provider-neutral handoff skill with templated, source-controlled project state while preserving distinct owner-facing reporting.
-- **Scope and exclusions:** Shared standards repository only. No consuming-repository edits, automated hooks, protected merge, publication or production actions.
+- **Observed at:** 2026-11-02, Australia/Perth (exact update time not recorded)
+- **Branch / observed implementation revision:** `feature/universal-handoff-and-reporting-templates` at `bfa2764a1a230b2fbdbb8b0208d5327163d7d481` **before this handoff/documentation commit**. Reconcile with the live PR head before taking action.
+- **Current or last completed work package:** Universal handoff, reporting templates and five-root-artefact adoption (PR #8).
+- **Status:** `awaiting-owner-review` after this feature-branch documentation revision is validated. **Not** merged or owner accepted.
+- **Last contributing agent/session:** ChatGPT using connected GitHub.
+- **Scope and exclusions:** Changes to this repository's feature branch, skill, documentation and templates only. No consuming-repository migration, production operation or protected-branch merge authorised.
 
 ## Completed and verified
 
-- Earlier standards foundation and Windows guidance merged through [PR #2](https://github.com/damiengreig-home/agent-operating-standards/pull/2) and [PR #7](https://github.com/damiengreig-home/agent-operating-standards/pull/7); these are historical GitHub outcomes, not newly run regression tests.
-- The feature branch includes the universal [handoff skill](skills/handoff/SKILL.md), [versioned template](skills/handoff/references/HANDOFF.template.md), core session guidance, and the separate reporting template. Feature-branch commits were acknowledged by GitHub.
-- Initial handoff committed and existing ROADMAP, DECISIONS and CHANGELOG migrated to root without duplicate files. Targeted relative-link validation across nine relevant files passed; required handoff/template headings and skill frontmatter were checked. Decision and changelog Markdown tables were regularised.
+- **Delivered outcome:** [PR #8](https://github.com/damiengreig-home/agent-operating-standards/pull/8) introduces a provider-neutral handoff skill, a versioned project template, separate six-part owner reporting, mandatory bootstrap guidance and root co-location of the five project documents. The roadmap move is recognised by GitHub as a rename. The revised handoff model synthesises *consequential project context* instead of duplicating historical PR/CHANGELOG entries.
+- **Validation and acceptance:** Earlier targeted checks confirmed root co-location, roadmap rename similarity, relevant Markdown links, template headings and Markdown integrity. These results apply to the preceding branch state; **revalidate the new contract, links and changed files** before claiming final readiness. Prior standards PRs were merged; PR #8 remains in review, with no Codex/Copilot handoff runtime pilot.
 
-## Remaining, blocked and deferred
+## Remaining work and dependencies
 
-- **Remaining in authorised scope:** Complete focused validation of the updated handoff/skill/template and confirm PR #8 displays the roadmap as a rename; then owner review and decision on [PR #8](https://github.com/damiengreig-home/agent-operating-standards/pull/8).
-- **Blocked:** None identified.
-- **Deferred / future:** Verify Codex/Copilot discovery and cross-session resumption in one separately scoped consuming repository; defer provider lifecycle hooks until justified.
+- **Remaining in authorised scope:** Review this latest feature-branch diff and run proportional Markdown/contract checks; update the existing PR description and present PR #8 for owner review. Do not merge.
+- **Blockers / waiting conditions:** Owner review and merge required before adoption beyond this PR. No other known implementation blocker.
+- **Other roadmap work:** One representative cross-provider pilot, **not** authorised as part of the present repository changes.
+- **Deferred work:** Lifecycle hooks, automated sync/orchestration and wider consuming-repository migrations unless justified by subsequent pilot evidence and separately scoped.
 
-## Decisions, owner questions and authority
+## Consequential decisions and authority
 
-- **Decisions to preserve:** [DECISIONS.md](DECISIONS.md), decisions 30–32 (distinct reporting and handoff, five co-located records, source-backed first checkpoint).
-- **Owner questions / approvals:** Review [PR #8](https://github.com/damiengreig-home/agent-operating-standards/pull/8) now; merge remains an owner action if accepted. No other current clarification is required.
-- **Current authority / prohibitions:** Owner authorised feature-branch changes; no authority to merge, deploy or alter consuming repositories. This file cannot grant permission.
+- **Constraints and rationale affecting resumption:** [Decisions 30–34](DECISIONS.md) separate owner-facing reporting from handoff state; require five co-located project records; support first-use initialisation; and prefer a self-contained *operational context* with selective authoritative-document reading and no-active-work closure. Handoffs summarise relevant decisions but do not replace the actual decision register.
+- **Owner questions / approvals:** Owner to review [PR #8](https://github.com/damiengreig-home/agent-operating-standards/pull/8); owner controls merge. No further requirement questions currently open.
+- **Current permission boundaries:** Scoped feature-branch edits and PR preparation are authorised. No merge, deployment, publication or consuming-project work is authorised by this file.
 
-## Git, PR and integration state
+## Git, PR and acceptance state
 
-- **Working tree / outstanding edits:** Remote branch edited via GitHub connector. Local working tree not inspected.
-- **Feature branch / PR:** [PR #8](https://github.com/damiengreig-home/agent-operating-standards/pull/8), open, base `main`, branch `feature/universal-handoff-and-reporting-templates`; GitHub reported mergeable on its preceding head. No status checks or workflow runs were reported at that observation; recheck latest PR head after this checkpoint commit.
-- **Integration / deployment:** Not merged or deployed.
-- **Evidence limitations:** No local Windows runtime, complete desktop skill-discovery or cross-provider resumption test performed. Targeted Markdown link/heading checks are not evidence of runtime integration.
+- **Working tree and branch visibility:** GitHub connector updated the feature branch. Owner's Windows working tree was not inspected. This checkpoint is feature-branch-local until accepted and merged; it is not yet on `main`.
+- **PR / CI / review:** [PR #8](https://github.com/damiengreig-home/agent-operating-standards/pull/8), base `main`, open; check latest mergeability and required CI after the final commit. Prior observation showed no statuses/workflow runs, not a passed CI suite.
+- **Merge / deployment:** Not performed for PR #8.
+- **Evidence limitations:** No Codex/Copilot skill-discovery, autonomous session-exit, cross-provider resumption or local Windows execution test was performed in this task.
 
-## Resumption plan
+## Resumption instructions
 
-1. Review [PR #8](https://github.com/damiengreig-home/agent-operating-standards/pull/8) and latest checks; owner controls merge.
-2. After owner approval and merge, scope a small consuming-repository migration and verify first-time handoff generation and cross-provider resumption.
+- **Next authorised action:** Inspect the latest branch/PR state and validate the specific handoff/contract diff; then request owner review of PR #8. Do not merge.
+- **Minimum verification:** Confirm PR #8 head/base/check state, root artefacts, roadmap rename classification, Markdown links, meaningful project-summary accuracy and that `no-active-work` cannot trigger unauthorised new tasks. Reuse previous checks when unchanged.
+- **When to consult deeper sources:** Read [`DECISIONS.md`](DECISIONS.md) decisions 30–34 for disputed governance; [`docs/DESIGN.md`](docs/DESIGN.md) if the skill/authority boundary is changed; [`ROADMAP.md`](ROADMAP.md) to select a separately authorised new workstream. Do not open every record merely to bootstrap.
+- **Session and model:** Continue this session for bounded PR refinement; a fresh GPT-6 Medium session is appropriate for the later cross-provider pilot, escalating to High only for authority, portability or governance conflicts.
+- **Closure condition if no active work:** After verified completion and any required owner acceptance/integration, keep this file as `no-active-work` with the last delivered outcome and `Next authorised action: None`. Never infer a new work package from an unstarted roadmap item.
 
-- **Evidence to reuse:** Current feature branch and PR #8, plus confirmed merged history from PRs #1–#7; do not rerun earlier tests merely to rebuild context.
-- **Next session / provider:** A new session is appropriate for the consuming-repository pilot after approval.
-- **Recommended model / thinking effort:** GPT-6 Medium for deterministic pilot; escalate to High for instruction precedence or governance conflicts.
+## Execution checkpoints (optional, newest first)
+
+### 2026-11-02 — Handoff architecture refined for safe resumption
+
+- **Observed outcome:** Owner approved context-rich operational handoffs. The design shifted away from a historical PR inventory toward a concise project summary, selective document reading and a terminal no-active-work state; reporting remains separately owner-facing.
+- **Impact on future execution:** Avoid assuming that a longer history is more complete context, and never invent future work after closure.
+- **Evidence / limitation:** [PR #8](https://github.com/damiengreig-home/agent-operating-standards/pull/8), [DECISIONS.md](DECISIONS.md). Cross-provider runtime acceptance remains pending.
 
 ## Authoritative references
 
-- **AGENTS:** [AGENTS.md](AGENTS.md)
-- **ROADMAP:** [ROADMAP.md](ROADMAP.md)
-- **DECISIONS:** [DECISIONS.md](DECISIONS.md)
-- **CHANGELOG:** [CHANGELOG.md](CHANGELOG.md)
-- **Additional task / PR / evidence:** [docs/DESIGN.md](docs/DESIGN.md), [core/reporting.md](core/reporting.md), [skills/handoff/SKILL.md](skills/handoff/SKILL.md)
-
-## Recent execution checkpoints (newest first, maximum five)
-
-### 2026-11-02 — PR #8 owner-review refinement
-
-- **Work package / agent:** Universal handoff refinement; ChatGPT with GitHub connector.
-- **Completed at checkpoint:** Adjusted root `ROADMAP.md` to preserve enough original content for GitHub's comparison to recognise a **rename** from `docs/ROADMAP.md`. Added a bounded checkpoint-history format and a retrospective milestone index rather than an entry per edit.
-- **Still remaining at checkpoint:** Verify the refreshed PR comparison and links; owner review/merge remains separate.
-- **Evidence:** [PR #8](https://github.com/damiengreig-home/agent-operating-standards/pull/8); [roadmap rename change](https://github.com/damiengreig-home/agent-operating-standards/commit/0157b2f38182cb90634890f92a66ce2036b767f8). Historical status as at this update.
-
-### 2026-11-02 — PR #8 initial handoff and canonical co-location
-
-- **Work package / agent:** Universal project handoff; ChatGPT with GitHub connector.
-- **Completed at checkpoint:** Created the source-backed initial handoff, moved the existing roadmap, decisions and changelog to root, and reconciled links/navigation. Added structured owner reporting without replacing `core/reporting.md`.
-- **Still remaining at checkpoint:** Initial owner review of PR #8 and a separately authorised Codex/Copilot pilot.
-- **Evidence:** [PR #8](https://github.com/damiengreig-home/agent-operating-standards/pull/8); [initial migration commit](https://github.com/damiengreig-home/agent-operating-standards/commit/530dc321a2d1a1505754c0e80bd7237810ac3ccb).
-
-### 2026-11-02 — PR #8 universal skill foundation
-
-- **Work package / agent:** Universal handoff skill; ChatGPT with GitHub connector.
-- **Completed at checkpoint:** Added provider-neutral `skills/handoff/SKILL.md` and versioned template with current-state reconciliation, checkpoint write-back and permission boundaries.
-- **Still remaining at checkpoint:** Adopt the five-file root convention, create an initial checkpoint and obtain owner PR review.
-- **Evidence:** [skill foundation commit](https://github.com/damiengreig-home/agent-operating-standards/commit/87f329f8ea59d23db3907439d96b6b24cbba2454).
-
-## Historical delivery milestones (reconstructed at initialisation)
-
-The following seven items are **historical merged changes**, verified against GitHub PR records on 2026-11-02. They are not original session handoffs; past unfinished tasks or agent state cannot be reliably reconstructed from the merge record alone. See [CHANGELOG.md](CHANGELOG.md) for version history.
-
-| Merged date (UTC) | Delivered milestone | Verified status | Evidence |
-| --- | --- | --- | --- |
-| 2026-10-17 | Shared standards foundation and desktop integration baseline | Merged | [PR #1](https://github.com/damiengreig-home/agent-operating-standards/pull/1) |
-| 2026-10-18 | Consolidated personal operating standards across eleven themes | Merged | [PR #2](https://github.com/damiengreig-home/agent-operating-standards/pull/2) |
-| 2026-10-21 | Standardised delivery artefact purpose and traceability | Merged | [PR #3](https://github.com/damiengreig-home/agent-operating-standards/pull/3) |
-| 2026-10-24 | Clarified completion reporting and next-task guidance | Merged | [PR #4](https://github.com/damiengreig-home/agent-operating-standards/pull/4) |
-| 2026-10-30 | Owner-question references and Australian English identifiers | Merged | [PR #5](https://github.com/damiengreig-home/agent-operating-standards/pull/5) |
-| 2026-10-30 | Model and effort selection guidance | Merged | [PR #6](https://github.com/damiengreig-home/agent-operating-standards/pull/6) |
-| 2026-11-01 | Windows PowerShell 5.1 command reliability guidance | Merged | [PR #7](https://github.com/damiengreig-home/agent-operating-standards/pull/7) |
+- **AGENTS:** [`AGENTS.md`](AGENTS.md)
+- **ROADMAP:** [`ROADMAP.md`](ROADMAP.md)
+- **DECISIONS:** [`DECISIONS.md`](DECISIONS.md)
+- **CHANGELOG:** [`CHANGELOG.md`](CHANGELOG.md)
+- **Design / specifications / evidence:** [`docs/DESIGN.md`](docs/DESIGN.md), [`core/reporting.md`](core/reporting.md), [`skills/handoff/SKILL.md`](skills/handoff/SKILL.md), [PR #8](https://github.com/damiengreig-home/agent-operating-standards/pull/8).
