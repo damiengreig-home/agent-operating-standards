@@ -13,6 +13,7 @@
 - **Observed implementation HEAD:** <SHA and verification context, or Not verified>
 - **Last contributing session/provider:** <provider or Unknown>
 - **Execution state:** <active, blocked, awaiting-owner-review, complete, or no active work>
+- **Checkpoint origin:** <initialised from verified repository history / refreshed from prior handoff>
 
 ## Objective and scope
 
@@ -21,7 +22,7 @@
 
 ## Completed and verified
 
-- <task ID: actual stage reached, evidence/commit/PR reference, validation date or limitation>
+- <task ID: actual stage reached, evidence/commit/PR reference, validation date or limitation; for first creation draw on relevant CHANGELOG/PR history without treating history alone as verification>
 - <use None when there has been no completed work>
 
 ## Remaining, blocked and deferred
