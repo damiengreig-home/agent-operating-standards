@@ -9,9 +9,9 @@
 - **Updated:** 2026-11-02 (Australia/Perth; exact update time not recorded)
 - **Current workstream / task ID:** Universal handoff and reporting templates ([ROADMAP.md](ROADMAP.md))
 - **Observed branch:** `feature/universal-handoff-and-reporting-templates`
-- **Observed implementation HEAD:** `15bf86ee54c3e780aa78331a6850bc21aee353cf` before this checkpoint/rename commit; inspect newer commits before resuming
+- **Observed implementation HEAD:** `d32b886ed643ea92816c7a05c850361e7b565624` before this final checkpoint refresh; inspect newer commits before resuming
 - **Last contributing session/provider:** ChatGPT with connected GitHub
-- **Execution state:** Active, pending final validation and owner PR review
+- **Execution state:** Implementation complete on feature branch; awaiting owner review of PR #8
 - **Checkpoint origin:** Initialised from repository state, roadmap, decisions and changelog
 
 ## Objective and scope
@@ -23,31 +23,31 @@
 
 - Earlier standards foundation and Windows guidance merged through [PR #2](https://github.com/damiengreig-home/agent-operating-standards/pull/2) and [PR #7](https://github.com/damiengreig-home/agent-operating-standards/pull/7); these are historical GitHub outcomes, not newly run regression tests.
 - The feature branch includes the universal [handoff skill](skills/handoff/SKILL.md), [versioned template](skills/handoff/references/HANDOFF.template.md), core session guidance, and the separate reporting template. Feature-branch commits were acknowledged by GitHub.
-- This initial handoff and co-location of the existing ROADMAP, DECISIONS and CHANGELOG at root are being committed; link and full diff validation remain pending.
+- Initial handoff committed and existing ROADMAP, DECISIONS and CHANGELOG migrated to root without duplicate files. Targeted relative-link validation across nine relevant files passed; required handoff/template headings and skill frontmatter were checked. Decision and changelog Markdown tables were regularised.
 
 ## Remaining, blocked and deferred
 
-- **Remaining in authorised scope:** Reconcile all internal links and references after co-location, verify the full feature diff, open PR for review, update this checkpoint with actual PR and CI state.
+- **Remaining in authorised scope:** Owner review and decision on [PR #8](https://github.com/damiengreig-home/agent-operating-standards/pull/8). No further scoped implementation is currently identified.
 - **Blocked:** None identified.
 - **Deferred / future:** Verify Codex/Copilot discovery and cross-session resumption in one separately scoped consuming repository; defer provider lifecycle hooks until justified.
 
 ## Decisions, owner questions and authority
 
 - **Decisions to preserve:** [DECISIONS.md](DECISIONS.md), decisions 30–32 (distinct reporting and handoff, five co-located records, source-backed first checkpoint).
-- **Owner questions / approvals:** Review and merge the eventual PR; no other open decision established.
+- **Owner questions / approvals:** Review [PR #8](https://github.com/damiengreig-home/agent-operating-standards/pull/8) now; merge remains an owner action if accepted. No other current clarification is required.
 - **Current authority / prohibitions:** Owner authorised feature-branch changes; no authority to merge, deploy or alter consuming repositories. This file cannot grant permission.
 
 ## Git, PR and integration state
 
 - **Working tree / outstanding edits:** Remote branch edited via GitHub connector. Local working tree not inspected.
-- **Feature branch / PR:** `feature/universal-handoff-and-reporting-templates` against `main`; PR not yet opened at this observation.
+- **Feature branch / PR:** [PR #8](https://github.com/damiengreig-home/agent-operating-standards/pull/8), open, base `main`, branch `feature/universal-handoff-and-reporting-templates`; GitHub reported mergeable on its preceding head. No status checks or workflow runs were reported at that observation; recheck latest PR head after this checkpoint commit.
 - **Integration / deployment:** Not merged or deployed.
-- **Evidence limitations:** No Windows runtime, desktop skill discovery or cross-provider resumption test performed.
+- **Evidence limitations:** No local Windows runtime, complete desktop skill-discovery or cross-provider resumption test performed. Targeted Markdown link/heading checks are not evidence of runtime integration.
 
 ## Resumption plan
 
-1. Verify current branch/HEAD and PR state, check Markdown links and the focused moved-file diff, reconcile any stale handoff observations.
-2. Submit the PR for owner review, do not merge. After owner merge, arrange a separate small cross-provider adoption pilot.
+1. Review [PR #8](https://github.com/damiengreig-home/agent-operating-standards/pull/8) and latest checks; owner controls merge.
+2. After owner approval and merge, scope a small consuming-repository migration and verify first-time handoff generation and cross-provider resumption.
 
 - **Evidence to reuse:** Committed source files, the current diff, prior PRs #2 and #7.
 - **Next session / provider:** A new session is appropriate for the consuming-repository pilot after approval.
