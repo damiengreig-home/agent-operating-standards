@@ -1,8 +1,8 @@
 # agent-operating-standards — Design
 
-**Version:** 0.6.1  
-**Status:** Enriched standards owner-approved; initial two-provider scenarios passed; targeted clarification recheck pending  
-**Date:** 2026-10-17
+**Version:** 0.7.0 candidate  
+**Status:** Shared standards active; universal handoff and reporting-template enhancement proposed for review, with provider pilot pending  
+**Date:** 2026-11-02
 
 ## Purpose and boundary
 
@@ -28,5 +28,13 @@ The canonical working checkout is `C:\Repo\Home\agent-operating-standards`. Main
 Consolidate user-generic preferences into substantive rules without copying and imposing project-specific controls. Compare concerns across files to avoid contradictory or needlessly duplicate directives. Initial read-only scenario assessments by both active desktop clients recognised routine Git delegation, stricter local controls, protected operations, architectural challenge and prompt conventions. Codex and Copilot identified minor ambiguity around authorised disclosure, duplicate checkpoints and re-reading overhead; those three rules were clarified and require focused recheck, not a full repeat of the five scenarios. Do not trigger any of those actions during validation.
 
 Do not introduce a provider-neutral loader, custom sync tooling, mandatory per-repo adapters, bespoke policy engine or new skill registry without demonstrated need.
+
+## Durable project state and handoff skill
+
+The owner-facing six-part completion report remains in [`core/reporting.md`](../core/reporting.md). Its compact output template supports consistent communication; it is not a persistent session store. The project-owned, source-controlled `HANDOFF.md` instead holds a **current execution checkpoint** for safe resumption across sessions and providers, with the [shared `handoff` skill](../skills/handoff/SKILL.md) supplying the detailed reconciliation and update procedure and a [versioned template](../skills/handoff/references/HANDOFF.template.md). Short core rules require discovery and meaningful checkpointing; the full skill is loaded only when relevant. Provider instruction loading and skill discovery are separate mechanisms, to be validated in real clients.
+
+For agent-maintained consuming repositories, the expected set of five project artefacts is `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md`, `CHANGELOG.md`, and `HANDOFF.md`. Existing local paths and higher-authority governance remain effective. Prefer root `AGENTS.md` and `HANDOFF.md` for reliable discovery; avoid mandatory folder migrations, new task registers or re-approvals. `ROADMAP.md` owns sequenced work, `DECISIONS.md` settled choices, `CHANGELOG.md` material history, `AGENTS.md` agent bootstrap, and `HANDOFF.md` current work state.
+
+The first implementation is Markdown-only. An intentional checkpoint may be committed to an authorised feature branch; no handoff is itself authority to commit, merge, deploy or publish. Start/end lifecycle hooks, auto-sync services, concurrency frameworks and compulsory per-repository skill copies remain deferred until a representative Codex/Copilot pilot justifies them.
 
 See [ASSESSMENT.md](ASSESSMENT.md), [DECISIONS.md](DECISIONS.md), [CHANGELOG.md](CHANGELOG.md) and [ROADMAP.md](ROADMAP.md).

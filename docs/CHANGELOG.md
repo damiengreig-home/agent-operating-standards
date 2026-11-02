@@ -19,4 +19,6 @@
 
 | 0.6.4 | 2026-11-01 | Clarified PowerShell 5.1, structured CLI payloads, encoding/byte integrity, safe subprocess execution and evidence-aware validation in core/development.md |
 
+| 0.7.0 (candidate) | 2026-11-02 | Added reusable provider-neutral handoff skill and source-controlled checkpoint template; formalised five project artefacts; supplied compact owner-facing reporting template and bootstrap guidance; provider pilot pending |
+
 Record meaningful evolution here; owner decisions are maintained in [DECISIONS.md](DECISIONS.md).
