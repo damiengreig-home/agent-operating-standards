@@ -1,8 +1,8 @@
 # agent-operating-standards — Design
 
-**Version:** 0.7.0 candidate  
-**Status:** Shared standards active; universal handoff and reporting-template enhancement proposed for review, with provider pilot pending  
-**Date:** 2026-11-02
+**Version:** 0.7.1 candidate  
+**Status:** Shared handoff integrated via PR #8; Codex/Copilot consuming pilot implemented via dbt-agentic-framework PRs #3–#5; final post-PR-#5 live resumption check remains unverified  
+**Date:** 2026-11-03
 
 ## Purpose and boundary
 
@@ -39,7 +39,9 @@ A handoff is **context-rich but not comprehensive**: a new agent should be able 
 
 **Selective bootstrap:** always-applicable [agent behaviour](../core/agent-behaviour.md) requires reading `AGENTS.md` and `HANDOFF.md` when present, followed by the minimum current Git/PR reconciliation. The detailed [handoff skill](../skills/handoff/SKILL.md) specifies when to consult particular roadmap, design, decision or history sections instead of rereading them all. This never overrides mandatory project or provider loading requirements.
 
-**Terminal workstreams:** retain `HANDOFF.md` when all authorised work is completed. Use `no-active-work` and state the final verified outcome, any still-pending acceptance explicitly, and `Next authorised action: None`; do not invent work or discard project context. Distinguish blocked, paused, awaiting-owner-review and no-active-work states. A later work package reopens an active handoff under its own authority.
+**Terminal workstreams:** retain `HANDOFF.md` when all authorised implementation work is completed. Use `no-active-work`, the last verified delivered outcome and `Next authorised implementation action: None`; do not invent work or discard project context. Distinguish blocked, paused, awaiting-owner-review and no-active-work states. A later work package reopens an active handoff under its own authority.
+
+**Merge-stable closure, validated by a real failure:** The dbt-agentic-framework pilot's first terminal checkpoint (PR #4) stored its *own* pending review status; immediately after merge, Copilot correctly flagged it as stale. Corrective PR #5 moved transient administrative PR state out of the durable checkpoint and preserved only dated historical evidence plus live-reconciliation instructions. Do not generate an endless chain of handoff-only PRs to acknowledge their own merges. For an active workstream, dated PR status remains useful; for `no-active-work`, the status of the PR carrying the checkpoint belongs in PR review metadata and owner-facing reports. The final post-PR-#5 runtime verification has not yet been observed.
 
 The first implementation is Markdown-only. On first adoption the handoff skill builds an initial checkpoint from verified branch/HEAD/PR/working-tree state, active roadmap work, relevant decisions, and changelog history; changelog entries alone are not evidence that acceptance or deployment remains current. An intentional checkpoint may be committed to an authorised feature branch; no handoff is itself authority to commit, merge, deploy or publish. Start/end lifecycle hooks, auto-sync services, concurrency frameworks and compulsory per-repository skill copies remain deferred until a representative Codex/Copilot pilot justifies them.
 
