@@ -7,10 +7,10 @@
 ## Project context
 
 - **Purpose / current capabilities:** `agent-operating-standards` maintains provider-neutral, user-generic operating preferences for AI development agents. [`core/operating-principles.md`](core/operating-principles.md) indexes eleven canonical themes. Project architectures, specialist skills, client governance, privacy controls and deployment authorities remain project-owned.
-- **Architecture / operating model:** Native provider configuration references the shared operating entry point; linked instructions must be explicitly accessed as supported by the client. The optional [handoff skill](skills/handoff/SKILL.md) and [template](skills/handoff/references/HANDOFF.template.md) supply a context-rich, source-controlled execution checkpoint. Five distinct canonical root artefacts remain: `AGENTS.md` (project instructions), `ROADMAP.md` (delivery), `DECISIONS.md` (accepted decisions), `CHANGELOG.md` (material history), and `HANDOFF.md` (current or last execution context). The owner-facing six-part report remains in [`core/reporting.md`](core/reporting.md).
+- **Architecture / operating model:** Native provider configuration references the shared operating entry point; linked instructions must be explicitly accessed as supported by the client. The optional [handoff skill](skills/handoff/SKILL.md) and [template](skills/handoff/references/HANDOFF.template.md) supply a context-rich, source-controlled execution checkpoint. The canonical layout keeps `AGENTS.md`, `HANDOFF.md`, and `README.md` at root; `docs/ROADMAP.md`, `docs/DECISIONS.md`, and `docs/CHANGELOG.md` own planning, decisions and material history respectively. The owner-facing six-part report remains in [`core/reporting.md`](core/reporting.md).
 - **Consequential constraints:** Actual provider and project instruction precedence, Git permissions, owner-controlled merges, sensitive information rules and release boundaries remain binding. The skill does not grant permissions, import files automatically or replace authoritative design and governance. Selective source reading reduces unnecessary context, but not mandatory checks.
 - **Maturity and provider evidence:** Standards [PR #8](https://github.com/damiengreig-home/agent-operating-standards/pull/8) merged. The first consuming-repository pilot in `dbt-agentic-framework` merged [PR #3](https://github.com/damiengreig-home/dbt-agentic-framework/pull/3), [PR #4](https://github.com/damiengreig-home/dbt-agentic-framework/pull/4) and [PR #5](https://github.com/damiengreig-home/dbt-agentic-framework/pull/5). Codex and Copilot independently demonstrated contextual resumption, stale-state reconciliation and correct terminal reasoning in read-only sessions. Automatic skill discovery and same-context transfer were not demonstrated; the final independent test of the **merged PR #5** checkpoint remains unobserved.
-- **Sources:** [`docs/DESIGN.md`](docs/DESIGN.md), [`DECISIONS.md`](DECISIONS.md), [`ROADMAP.md`](ROADMAP.md), and linked verified PRs. This is a curated operational summary, not a duplicate change history.
+- **Sources:** [`docs/DESIGN.md`](docs/DESIGN.md), [`DECISIONS.md`](docs/DECISIONS.md), [`ROADMAP.md`](docs/ROADMAP.md), and linked verified PRs. This is a curated operational summary, not a duplicate change history.
 
 ## Current execution state
 
@@ -35,7 +35,7 @@
 
 ## Consequential decisions and authority
 
-- **Decisions to preserve:** [Decisions 30–35](DECISIONS.md) keep owner reporting separate, adopt context-rich operational continuity, preserve project-specific exceptions and require merge-stable terminal checkpoints. Reconstructed history must not pretend historical agent handoffs existed.
+- **Decisions to preserve:** [Decisions 30–35](docs/DECISIONS.md) keep owner reporting separate, adopt context-rich operational continuity, preserve project-specific exceptions and require merge-stable terminal checkpoints. Reconstructed history must not pretend historical agent handoffs existed.
 - **Owner questions for completed implementation scope:** None.
 - **Authority:** This is contextual evidence, not a permission source. Owner controls protected merges, external changes and any subsequent scoped work.
 
@@ -49,7 +49,7 @@
 
 - **Next authorised implementation action:** **None.**
 - **Minimum safe verification:** On a newly authorised task, read [AGENTS.md](AGENTS.md) and this checkpoint, then verify only mutable state relevant to the task. Do not create another handoff PR merely because this document's own PR merged or because historical baseline HEAD differs from live HEAD.
-- **When deeper sources are required:** Consult [`DECISIONS.md`](DECISIONS.md) for disputed authority and lifecycle choices, [`docs/DESIGN.md`](docs/DESIGN.md) for architecture changes, and [`ROADMAP.md`](ROADMAP.md) for a newly authorised delivery workstream. Otherwise avoid rereading all sources by default.
+- **When deeper sources are required:** Consult [`DECISIONS.md`](docs/DECISIONS.md) for disputed authority and lifecycle choices, [`docs/DESIGN.md`](docs/DESIGN.md) for architecture changes, and [`ROADMAP.md`](docs/ROADMAP.md) for a newly authorised delivery workstream. Otherwise avoid rereading all sources by default.
 - **Session and model:** No continuing implementation session required. A low-cost default client can perform the outstanding read-only acceptance check when initiated; use GPT-6 Medium for any separately authorised standards changes, escalating on real governance conflicts.
 - **Closure condition:** Keep `no-active-work` until the owner authorises a real new work package; administrative PR review and the act of merging this checkpoint do not reopen implementation scope.
 
@@ -60,7 +60,7 @@
 ## Authoritative references
 
 - **AGENTS:** [AGENTS.md](AGENTS.md)
-- **ROADMAP:** [ROADMAP.md](ROADMAP.md)
-- **DECISIONS:** [DECISIONS.md](DECISIONS.md)
-- **CHANGELOG:** [CHANGELOG.md](CHANGELOG.md)
+- **ROADMAP:** [ROADMAP.md](docs/ROADMAP.md)
+- **DECISIONS:** [DECISIONS.md](docs/DECISIONS.md)
+- **CHANGELOG:** [CHANGELOG.md](docs/CHANGELOG.md)
 - **Design / specifications / evidence:** [`docs/DESIGN.md`](docs/DESIGN.md), [`core/reporting.md`](core/reporting.md), [`skills/handoff/SKILL.md`](skills/handoff/SKILL.md).

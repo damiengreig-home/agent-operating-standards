@@ -12,7 +12,7 @@
 | Wider adoption | Conditional | Adjust repositories only for demonstrated missing instruction coverage; no compulsory six-repo migration |
 | Claude Desktop integration | Deferred | No current product access requirement |
 | Maintenance | Ongoing | One canonical definition per rule, concise evidence-led updates, no custom infrastructure |
-| Universal handoff, reporting and co-location | Merged via PR #8 | Five root artefacts, context-rich HANDOFF, distinct owner reporting and selective bootstrap |
+| Universal handoff, reporting and co-location | Merged via PR #8 | Root entry documents plus docs planning/decisions/history, context-rich HANDOFF, distinct owner reporting and selective bootstrap |
 | Cross-provider handoff pilot | Implemented; final acceptance check pending | dbt-agentic-framework PRs #3–#5 merged; Codex/Copilot read-only resumption and terminal reasoning observed. Merge-stable checkpoint corrected; final fresh-session check on merged PR #5 not yet observed. Automatic native skill discovery remains unverified and is not a required acceptance gate |
 
 ## Sequence
