@@ -68,7 +68,7 @@
 ## Authoritative references
 
 - **AGENTS:** `./AGENTS.md or approved exception`
-- **ROADMAP:** `./docs/ROADMAP.md or project's existing roadmap path; do not create a fictitious plan`
-- **DECISIONS:** `./docs/DECISIONS.md or established docs decision register; retain original source authority`
-- **CHANGELOG:** `./docs/CHANGELOG.md or established project-managed change history; generated Changie `.agents/meta/CHANGELOG.md` is a supported exception`
+- **ROADMAP:** `./docs/ROADMAP.md` or the project's established roadmap; do not invent a fictitious plan
+- **DECISIONS:** `./docs/DECISIONS.md` or an established decision register under `docs/`; preserve its original authority
+- **CHANGELOG:** `./docs/CHANGELOG.md` or established project-managed change history; generated Changie `.agents/meta/CHANGELOG.md` is an approved exception
 - **Design / specifications / evidence:** `relevant links; open selectively as required`
