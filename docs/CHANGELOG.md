@@ -17,7 +17,6 @@
 | 0.6.4 | 2026-11-01 | Clarified PowerShell 5.1, structured CLI payloads, encoding/byte integrity, safe subprocess execution and evidence-aware validation in core/development.md |
 | 0.7.0 (candidate) | 2026-11-02 | Added reusable provider-neutral handoff skill and source-controlled checkpoint template; formalised five co-located root project artefacts with first-use initialisation from verified project state; refined to a context-rich operational snapshot with selective document reading and explicit no-active-work closure, avoiding historical PR duplication; preserved roadmap rename similarity and separate owner-facing reporting; provider pilot pending |
 | 0.7.1 (candidate) | 2026-11-03 | Codified merge-stable terminal checkpoints after Codex/Copilot pilot exposed self-referential PR review state; refreshed central project handoff, design, decisions and roadmap with merged evidence and pending final read-only acceptance check |
-
 | 0.7.2 (candidate) | 2026-11-03 | Revised documentation layout: retain root contributor entry, handoff and README; move canonical roadmap, decisions and change history to `docs/`; preserve existing project-owned registers, generated-file exceptions, Git history and repaired references without adding approval gates. |
 
 Record meaningful evolution here; owner decisions are maintained in [DECISIONS.md](DECISIONS.md).
