@@ -1,6 +1,6 @@
 # Project handoff
 
-> Template version: 2.1
+> Template version: 2.2
 > Purpose: Context-rich, source-controlled **operational checkpoint** for initial resumption, not a substitute for authoritative design, roadmap, decisions, changelog or live verification.
 > Replace template guidance and example placeholders before committing.
 > Terminal checkpoints must survive their own PR merge: retain historical evidence, not permanent claims about live HEAD or the carrying PR's pending review.
@@ -68,7 +68,7 @@
 ## Authoritative references
 
 - **AGENTS:** `./AGENTS.md or approved exception`
-- **ROADMAP:** `./ROADMAP.md or approved exception`
-- **DECISIONS:** `./DECISIONS.md or approved exception`
-- **CHANGELOG:** `./CHANGELOG.md or approved exception`
+- **ROADMAP:** `./docs/ROADMAP.md` or the project's established roadmap; do not invent a fictitious plan
+- **DECISIONS:** `./docs/DECISIONS.md` or an established decision register under `docs/`; preserve its original authority
+- **CHANGELOG:** `./docs/CHANGELOG.md` or established project-managed change history; generated Changie `.agents/meta/CHANGELOG.md` is an approved exception
 - **Design / specifications / evidence:** `relevant links; open selectively as required`
