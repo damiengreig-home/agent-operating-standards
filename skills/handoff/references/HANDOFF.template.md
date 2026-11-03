@@ -1,8 +1,9 @@
 # Project handoff
 
-> Template version: 2.0
+> Template version: 2.1
 > Purpose: Context-rich, source-controlled **operational checkpoint** for initial resumption, not a substitute for authoritative design, roadmap, decisions, changelog or live verification.
 > Replace template guidance and example placeholders before committing.
+> Terminal checkpoints must survive their own PR merge: retain historical evidence, not permanent claims about live HEAD or the carrying PR's pending review.
 
 ## Project context
 
@@ -15,7 +16,7 @@
 
 - **Repository:** `owner/repo`
 - **Observed at:** `timestamp with timezone or date when time unavailable`
-- **Branch / observed implementation revision:** `name and SHA, or Not verified`
+- **Branch / observed implementation revision:** `for active work, dated observation; for terminal work, dated verified baseline clearly labelled as historical, not current HEAD`
 - **Current or last completed work package:** `identifier and objective or None`
 - **Status:** `active | blocked | paused | awaiting-owner-review | no-active-work`
 - **Last contributing agent/session:** `provider or Unknown`
@@ -42,17 +43,17 @@
 ## Git, PR and acceptance state
 
 - **Working tree and branch visibility:** `observed state, or Not verified; note branch-only checkpoints`
-- **PR / CI / review:** `live observed refs and checks, or Not applicable`
+- **PR / CI / review:** `historically verified merged outcomes and dated check evidence; mutable/current PR and CI status must be rechecked live. For terminal records, do not freeze the carrying PR's pending state here`
 - **Merge / deployment:** `observed integration stage, or Not performed`
 - **Evidence limitations:** `not run or stale validations, or None known`
 
 ## Resumption instructions
 
-- **Next authorised action:** `first concrete safe action; use None if no active work`
+- **Next authorised action:** `first concrete safe action, or None for a closed implementation scope. Administrative review of the PR carrying this checkpoint belongs in its PR description/owner report, not as a permanent implementation action`
 - **Minimum verification:** `mutable facts to recheck before action; no unnecessary full audits`
 - **When to consult deeper sources:** `specific roadmap/design/decision sections when required by task or mandatory controls`
 - **Session and model:** `reuse or new session; least-cost capable model and effort, or Not applicable when idle`
-- **Closure condition if no active work:** `what was completed and what event/new authorisation would reopen active execution`
+- **Closure condition if no active work:** `what was completed and what actual new authorisation would reopen execution; do not reopen solely to acknowledge this checkpoint's merge`
 
 ## Execution checkpoints (optional, newest first)
 
