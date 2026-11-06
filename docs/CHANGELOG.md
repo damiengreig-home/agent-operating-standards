@@ -21,4 +21,6 @@
 
 | 0.7.3 (candidate) | 2026-11-06 | Clarified Windows PowerShell 5.1 command examples for trusted downloaded scripts: explicit process-scoped execution-policy bypass, conditional `-WhatIf`, immediate exit-code checks, and firm trust, signing, Group Policy and non-administrator boundaries. |
 
+| 0.7.5 (candidate) | 2026-11-06 | AOS-GOV-001: Introduced repository-scoped `REPO-STREAM-NNN` identifiers, monotonic repository-wide allocation, immutable and grandfathered references, and clear outcome titles across governance, reports and handoffs. Version 0.7.4 is reserved in open draft PR #12; integration remains separately reviewed. |
+
 Record meaningful evolution here; owner decisions are maintained in [DECISIONS.md](DECISIONS.md).
