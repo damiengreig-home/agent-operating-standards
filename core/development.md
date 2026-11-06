@@ -49,8 +49,36 @@ if ($exitCode -ne 0) {
 
 - Preserve each repository's `.gitattributes`, line-ending and byte-integrity contracts. Windows Git may translate LF/CRLF between committed blobs and working-tree files; do not silently rewrite entire files or normalise evidence files when making a focused edit.
 - Distinguish **working-tree bytes** from **committed Git blob bytes**. For byte-exact SHA-256, hash the raw bytes of the specified source (for example, using `Get-FileHash -Algorithm SHA256` on a working-tree file or a raw binary extraction of the committed blob). A Git object ID or a text-decoded pipeline is not a substitute for an explicitly scoped byte SHA-256 check. Record which representation was verified.
-- Honour Windows execution policy and script signing. Do not silently bypass, lower or disable enforcement to run an unsigned `.ps1` file; use directly executable commands or seek the authorised, compliant route.
+- Honour Windows execution policy, script signing and enforced organisational controls. For downloaded `.ps1` files, apply the explicit, trust-checked, process-scoped invocation procedure below. Do not silently bypass a control or weaken permanent execution-policy settings.
 - Separate **read-only diagnostics** from mutations; use noninteractive modes where supported, fail promptly on errors, constrain process duration and output volume, and redact credentials, tokens and sensitive responses. Do not presume a successful diagnostic grants authority for a subsequent write.
+
+### Downloaded PowerShell scripts and execution policy
+
+- When providing **execution commands for a downloaded Windows PowerShell `.ps1`** (including scripts extracted from a ZIP), do **not** present a bare `.\Script.ps1` invocation as the only runnable instruction. For a **trusted, inspected, owner-authorised** script, provide the explicit, **process-scoped** Windows PowerShell 5.1 form `powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\Script.ps1'`. Include this form consistently in both preview and actual execution statements. Keep the full working directory, script path and required arguments visible.
+- Before recommending that invocation, identify the script's origin and trust boundary. Advise inspection of the script and comparison of a supplied trusted SHA-256 checksum where available. The policy override does **not** validate the script, make it safe, or authorise any action. Do not silently execute it, use this path for untrusted code, or propose permanent `Set-ExecutionPolicy` changes merely to make an example work.
+- Explain that `-ExecutionPolicy Bypass` affects the **new PowerShell process only** and does not grant administrator privileges. Do not recommend `Run as administrator`, `Start-Process -Verb RunAs` or elevation unless the script's required filesystem or system operations actually need it and the user has authorised the escalation.
+- Provide `-WhatIf` as a preview **only if the particular script supports it** (for example, `[CmdletBinding(SupportsShouldProcess = $true)]`). Show preview and write commands separately, with explicit confirmation required by the actual task's authority boundary. Check `$LASTEXITCODE` immediately after invoking `powershell.exe` in Windows PowerShell 5.1.
+- If an organisational `MachinePolicy` or `UserPolicy` enforces signing or otherwise prevents the process-scoped option, **do not attempt to defeat it**. Use a properly signed script or the administrator-approved compliant execution route. Prefer explicit, narrow scope over persistent policy changes.
+
+Example for an already verified, downloaded import script. Replace the example directory and script name with the actual local values; use the first block only when the script implements `-WhatIf`:
+
+```powershell
+# Preview only, for a script with SupportsShouldProcess.
+Set-Location -LiteralPath 'C:\Path\To\Verified\Download'
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\Trusted-Import.ps1' -WhatIf
+$exitCode = $LASTEXITCODE
+if ($exitCode -ne 0) { throw "PowerShell preview failed (exit $exitCode)." }
+```
+
+```powershell
+# Execute only after reviewing the script and preview and confirming authorisation.
+Set-Location -LiteralPath 'C:\Path\To\Verified\Download'
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\Trusted-Import.ps1'
+$exitCode = $LASTEXITCODE
+if ($exitCode -ne 0) { throw "PowerShell script failed (exit $exitCode)." }
+```
+
+**Why this is generic:** Many Windows environments block unsigned downloaded `.ps1` scripts by default. The example must make the execution-policy requirement visible while retaining least privilege and respecting higher-priority enterprise policy. This is an **invocation guideline**, not a requirement to sign every personal script, a security-policy waiver, or permission to run scripts without inspection.
 
 ## Validation and completion
 

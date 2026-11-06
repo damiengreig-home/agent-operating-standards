@@ -19,4 +19,6 @@
 | 0.7.1 (candidate) | 2026-11-03 | Codified merge-stable terminal checkpoints after Codex/Copilot pilot exposed self-referential PR review state; refreshed central project handoff, design, decisions and roadmap with merged evidence and pending final read-only acceptance check |
 | 0.7.2 (candidate) | 2026-11-03 | Revised documentation layout: retain root contributor entry, handoff and README; move canonical roadmap, decisions and change history to `docs/`; preserve existing project-owned registers, generated-file exceptions, Git history and repaired references without adding approval gates. |
 
+| 0.7.3 (candidate) | 2026-11-06 | Clarified Windows PowerShell 5.1 command examples for trusted downloaded scripts: explicit process-scoped execution-policy bypass, conditional `-WhatIf`, immediate exit-code checks, and firm trust, signing, Group Policy and non-administrator boundaries. |
+
 Record meaningful evolution here; owner decisions are maintained in [DECISIONS.md](DECISIONS.md).
