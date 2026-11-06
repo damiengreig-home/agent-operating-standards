@@ -73,4 +73,6 @@
 - **CHANGELOG:** `./docs/CHANGELOG.md` or established project-managed change history; generated Changie `.agents/meta/CHANGELOG.md` is an approved exception
 - **Design / specifications / evidence:** `relevant links; open selectively as required`
 
+> **Restricted-scope check:** If this package's approved file inventory excludes `HANDOFF.md`, do not change it solely for this template. Report the actual outcome in the separate six-part owner report; refresh the checkpoint only in a later appropriately authorised scope. The handoff requirement never widens an immutable content transfer or a deliberately restricted PR.
+>
 > **Final checkpoint check:** Read this as if the PR containing it has already merged. Remove statements that would then be stale, including indirectly describing the current implementation as awaiting its own integration. Keep those details in PR metadata and the six-part owner-facing report. A separate programme handback is optional, not a default extra document; it should add only unrecorded cross-repository dependencies or decisions. Do not claim a genuinely independent cold-start test from a manual simulation.
