@@ -23,6 +23,8 @@ At the end of a substantive task, delivery stage or session handover, explicitly
 
 For multi-repository work, show status and PR review timing per repository and give any cross-repository review/merge order. Keep these reports tied to the requested scope; do not turn them into a full backlog audit or create duplicate tracking documents.
 
+**Avoid a second handback by default:** The six-part owner-facing report is already the completion/handover notice. If the repository's current `HANDOFF.md`, PR/CI evidence and this report cover the facts, do not require an additional standalone master-session handback document. For a separate orchestrator, relay only material cross-repository dependencies, unresolved owner decisions and the next review gate; let it verify mutable merge/CI facts itself. A specifically requested child-session execution prompt remains a distinct deliverable.
+
 ## Consistent owner-facing output template
 
 For a substantive completion or handover, use these six headings in order. Populate them from verified evidence; concise one-line entries or a compact table are suitable for small tasks. This is the **owner-facing report**, not a replacement for the project's persistent `HANDOFF.md`.
