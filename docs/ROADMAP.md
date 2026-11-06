@@ -15,6 +15,14 @@
 | Universal handoff, reporting and co-location | Merged via PR #8 | Root entry documents plus docs planning/decisions/history, context-rich HANDOFF, distinct owner reporting and selective bootstrap |
 | Cross-provider handoff pilot | Accepted and complete | dbt-agentic-framework PRs #3–#5 merged; Codex/Copilot read-only resumption and terminal reasoning observed; owner-supplied final fresh-session check on merged PR #5 PASS. Automatic native skill discovery remains unverified and is not a required acceptance gate |
 
+## Work-package allocations
+
+This roadmap is the existing authoritative allocation surface for this repository; recording an ID is **not** authority to implement or merge. New package identifiers follow [the shared convention](../core/process-governance.md#work-package-naming-and-allocation). Use the live linked PR for mutable review/merge status rather than permanently embedding that state here.
+
+| Identifier | Workstream | Intended outcome |
+| --- | --- | --- |
+| `AOS-GOV-001` | GOV, governance | Standardise repository-scoped work-package identification and reporting across shared operating guidance |
+
 ## Sequence
 
 1. Enrich the eleven theme files with instructions specifying context, desired behaviour, and meaningful escalation limits.
