@@ -10,6 +10,8 @@
 - Mention material risks, conflicts, exceptions and any unresolved owner decisions. No invented approvals, dates, test results or deployment confirmations.
 - Where the user requested an artifact, provide its real verified location or link; do not claim it exists merely because it was planned.
 
+For a work package with an allocated identifier, use its immutable `REPO-STREAM-NNN` code alongside an outcome-oriented title and keep that reference consistent across reports, PRs and handoffs. Use [the work-package allocation rules](process-governance.md#work-package-naming-and-allocation) rather than inventing a number while reporting; preserve established historical IDs without retroactive conversion.
+
 ## Required completion and handover report
 
 At the end of a substantive task, delivery stage or session handover, explicitly cover all six items below. Use short labelled bullets or a compact table; combine them for a small task, but do not leave the owner to infer the state. Say **None** or **Not applicable**, with a reason where useful, instead of silently omitting an item.
