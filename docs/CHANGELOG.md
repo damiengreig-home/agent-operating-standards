@@ -21,4 +21,6 @@
 
 | 0.7.3 (candidate) | 2026-11-06 | Clarified Windows PowerShell 5.1 command examples for trusted downloaded scripts: explicit process-scoped execution-policy bypass, conditional `-WhatIf`, immediate exit-code checks, and firm trust, signing, Group Policy and non-administrator boundaries. |
 
+| 0.7.4 (candidate) | 2026-11-06 | Clarified handoff versus six-part reporting and optional cross-repository relay; strengthened terminal merge-stability against indirect pending-PR wording, distinguished native skill discovery from manual lookup and simulation, and revised the handoff template to v2.3. |
+
 Record meaningful evolution here; owner decisions are maintained in [DECISIONS.md](DECISIONS.md).
