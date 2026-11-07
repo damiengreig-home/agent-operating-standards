@@ -22,4 +22,6 @@
 | 0.7.4 (candidate) | 2026-11-06 | Clarified handoff versus six-part reporting and optional cross-repository relay; strengthened terminal merge-stability against indirect pending-PR wording, distinguished native skill discovery from manual lookup and simulation, and revised the handoff template to v2.3. |
 | 0.7.5 (candidate) | 2026-11-06 | AOS-GOV-001: Introduced repository-scoped `REPO-STREAM-NNN` identifiers, monotonic repository-wide allocation, immutable and grandfathered references, and clear outcome titles across governance, reports and handoffs. Version 0.7.4 is assigned to the separate handoff refinement in PR #12; integration and acceptance are independently controlled. |
 
+| 0.7.6 (candidate) | 2026-11-07 | AOS-OPS-002: Documented authority-first bounded operator invocation, minimal provenance-aware evidence envelopes, conditional evidence-and-authority PR consolidation, and interrupted-operation stop semantics. No consuming contracts, release controllers, schemas or external authorities changed. |
+
 Record meaningful evolution here; owner decisions are maintained in [DECISIONS.md](DECISIONS.md).

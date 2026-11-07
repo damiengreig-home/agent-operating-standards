@@ -22,6 +22,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | Identifier | Workstream | Intended outcome |
 | --- | --- | --- |
 | `AOS-GOV-001` | GOV, governance | Standardise repository-scoped work-package identification and reporting across shared operating guidance |
+| `AOS-OPS-002` | OPS, operator workflows | Define reusable authority-first operator execution, provenance-aware evidence handback and safe PR consolidation without replacing consuming-repository contracts |
 
 ## Sequence
 
@@ -32,3 +33,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 5. [PR #8](https://github.com/damiengreig-home/agent-operating-standards/pull/8) merged. The separately scoped dbt-agentic-framework pilot merged [PRs #3–#5](https://github.com/damiengreig-home/dbt-agentic-framework/pulls?q=is%3Apr+is%3Amerged), exposing and correcting a terminal-checkpoint self-reference defect. Final read-only resumption check against merged PR #5 completed with PASS, without creating an additional administrative handoff PR.
 
 Initial handoff discovery by repository link, safe reconciliation, selective reading and terminal-state reasoning have been observed across Codex and Copilot; automatic skill discovery and same-context provider transfer are not demonstrated. The final independent post-PR-#5 check was reported PASS on 2026-11-03. Publication, protected merges and source-repository modifications require their own authority.
+
+## OPS-001 consumption sequence
+
+`AOS-OPS-002` defines documentation guidance in AOS only. After owner review and merge, independently authorise and implement `SDC-OPS-001` in `signal-distilled-content`, then `SDW-OPS-001` in `signal-distilled-website`, followed by read-only integrated OPS-001 acceptance. A later, separate website work package may optimise six-stage GitHub Actions validation duration. Each repository retains its own work-package allocation, permissions, owner decisions, immutable evidence and release controls.
