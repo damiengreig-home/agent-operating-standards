@@ -12,6 +12,12 @@
 
 For a work package with an allocated identifier, use its immutable `REPO-STREAM-NNN` code alongside an outcome-oriented title and keep that reference consistent across reports, PRs and handoffs. Use [the work-package allocation rules](process-governance.md#work-package-naming-and-allocation) rather than inventing a number while reporting; preserve established historical IDs without retroactive conversion.
 
+## Operator evidence handback
+
+When a substantive operation produces a structured evidence result, link or summarise its [minimum evidence envelope and provenance categories](process-governance.md#minimal-structured-evidence-handback) in the normal completion report. Report the actual observation and operation status, confidential evidence location and material limitations; do not paste sensitive private records into a public PR or duplicate a project-owned schema. Historical or owner-attested evidence is not newly executed validation, and a successful verification is not a separate permission to transfer, merge, publish, deploy or recover.
+
+Use the same evidence result to populate the six-part owner-facing report, without adding another compulsory handover document. If a genuinely later operation creates new evidence, record that subsequent outcome under its own authorised scope rather than revising a prior immutable plan or claiming the earlier PR observed future results.
+
 ## Required completion and handover report
 
 At the end of a substantive task, delivery stage or session handover, explicitly cover all six items below. Use short labelled bullets or a compact table; combine them for a small task, but do not leave the owner to infer the state. Say **None** or **Not applicable**, with a reason where useful, instead of silently omitting an item.
