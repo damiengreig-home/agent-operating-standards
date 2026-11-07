@@ -15,15 +15,15 @@
 ## Current execution state
 
 - **Repository:** `damiengreig-home/agent-operating-standards`
-- **Observed baseline:** 2026-11-06, Australia/Perth, `main@9a91c13a8fa399d43dd07e78cf1997be2ad0f63e` observed as the base of AOS-GOV-001. **Historical baseline only**, not a permanent current HEAD claim.
-- **Last completed work package:** `AOS-GOV-001 | Standardise repository-scoped work-package identifiers`, the documentation implementation of the owner-approved naming convention. Earlier completed work includes the context-rich handoff and consuming-repository pilot.
-- **Status:** `no-active-work` for the completed AOS-GOV-001 documentation implementation scope. Other independently authorised or pending work must be assessed from live evidence.
-- **Scope and exclusions:** AOS-GOV-001 covers only shared naming, allocation, reporting and handoff guidance in this repository. No consuming-repository edits, historical ID renaming, new allocation infrastructure, protected merge, publication or provider configuration change are included. This checkpoint grants no further authority.
+- **Observed baseline:** 2026-11-07, Australia/Perth, `main@ace7df6a4ca50e065b7e61807ac5d12440a4e925` verified before the AOS-OPS-002 documentation branch was created. **Historical baseline only**, not a permanent current HEAD claim.
+- **Last completed technical scope:** `AOS-OPS-002 | Shared Operator Execution and Evidence Consolidation`, a bounded documentation-only shared guidance change. Earlier completed work includes AOS-GOV-001 and the context-rich handoff pilot.
+- **Status:** `no-active-work` for the completed AOS-OPS-002 documentation implementation scope. Owner acceptance and the live integration state of the carrying change must be checked separately, not inferred from this terminal checkpoint.
+- **Scope and exclusions:** AOS-OPS-002 covers only cross-project operator and evidence guidance, allocation, material change history and this handoff in AOS. No consuming-repository modifications, executable, new evidence schema, extra approval ceremony, release, protected merge, production, archive, recovery or provider configuration change is included. This checkpoint grants no further authority.
 
 ## Completed and verified
 
-- **Delivered outcome:** On 2026-11-06, the owner approved `REPO-STREAM-NNN` with one repository-wide increasing sequence, immutable identifiers and grandfathered legacy codes. AOS-GOV-001 documented the rule in [process governance](core/process-governance.md#work-package-naming-and-allocation), carried it into [reporting](core/reporting.md) and [handoff guidance](skills/handoff/SKILL.md), and recorded the allocation in the [roadmap](docs/ROADMAP.md), [decision 39](docs/DECISIONS.md) and [change history](docs/CHANGELOG.md). Historical shared handoff PR #8 and consuming pilot PRs #3–#5 were verified merged on earlier dates; their acceptance remains distinct from this work package.
-- **Validation and acceptance:** AOS-GOV-001 passed the scoped GitHub main-versus-feature diff inventory, static content checks, link-target checks and trailing-whitespace checks on 2026-11-06. No runtime/agent-loading test or consuming-repository adoption was performed. The earlier consuming pilot's independent post-PR-#5 read-only acceptance check was owner-reported PASS on 2026-11-03. Owner review/merge for later work is not asserted by this checkpoint.
+- **Delivered outcome:** AOS-OPS-002 added a bounded authority-first operator and evidence-handback model to [process governance](core/process-governance.md#evidence-backed-operator-execution), connected the existing [six-part owner report](core/reporting.md#operator-evidence-handback), and allocated the workstream in [roadmap](docs/ROADMAP.md). The change applies established owner principles without asserting a newly granted owner decision. Earlier AOS-GOV-001 naming guidance, historical handoff PR #8 and consuming pilot PRs #3–#5 remain in effect.
+- **Validation and acceptance:** AOS-OPS-002 underwent source-based static review and synthetic scenario checks against the SC-05/SC-06 contracts; branch diff and links require live verification. This does not establish runtime operator execution, provider auto-discovery, production acceptance or owner approval. The earlier consuming pilot's independent post-PR-#5 read-only acceptance check was owner-reported PASS on 2026-11-03.
 - **Not demonstrated:** Automatic native discovery of the shared handoff skill, reliable autonomous session-exit hooks, and live same-context provider switching. No deployment or release is implied.
 
 ## Remaining work and dependencies
@@ -31,11 +31,11 @@
 - **Remaining in completed implementation scope:** None.
 - **Blocked / waiting:** None for completed code and documentation work.
 - **Acceptance evidence:** Independent post-PR-#5 pilot check was owner-reported PASS on 2026-11-03. Future acceptance and integration decisions must be verified from the relevant live PR and tests, not inferred from this handoff.
-- **Other roadmap work / deferrals:** Further provider integrations, automation, lifecycle hooks and consuming-repository migrations are not authorised by the presence of potential future work.
+- **Other roadmap work / deferrals:** The separately gated OPS-001 consumption sequence is SDC-OPS-001, then SDW-OPS-001, then read-only integrated acceptance. Six-stage validation optimisation remains later and separate. Further provider integrations, automation or consuming-repository migrations are not authorised by this checkpoint.
 
 ## Consequential decisions and authority
 
-- **Decisions to preserve:** [Decisions 30–37 and 39](docs/DECISIONS.md) cover distinct owner reporting, context-rich continuity, the docs layout, merge-stable terminal checkpoints, Windows safety and the AOS-GOV-001 convention. Decision 38 is allocated to separately scoped PR #12, whose live state requires verification. Historical handoffs must not be fabricated; legacy package IDs remain valid.
+- **Decisions to preserve:** [Decisions 30–39](docs/DECISIONS.md) cover owner reporting, context-rich continuity, documentation layout, terminal merge stability, Windows safety, handoff refinement and naming. PR #12 was verified merged on 2026-11-07 before AOS-OPS-002 began. No new substantive owner decision is fabricated by this documentation package; consuming repositories retain their own source, privacy and release authority.
 - **Owner questions for completed implementation scope:** None.
 - **Authority:** This is contextual evidence, not a permission source. Owner controls protected merges, external changes and any subsequent scoped work.
 
@@ -47,11 +47,11 @@
 
 ## Resumption instructions
 
-- **Next authorised implementation action:** **None.**
-- **Minimum safe verification:** On a newly authorised task, read [AGENTS.md](AGENTS.md) and this checkpoint, then verify only mutable state relevant to the task. Do not create another handoff PR merely because this document's own PR merged or because historical baseline HEAD differs from live HEAD.
+- **Next authorised implementation action in AOS-OPS-002:** **None.** After owner-reviewed AOS integration, SDC-OPS-001 may commence only under its own repository-specific instruction and authority.
+- **Minimum safe verification:** On a newly authorised task, read [AGENTS.md](AGENTS.md) and this checkpoint, then verify mutable state relevant to that task. In particular, independently check AOS-OPS-002 owner review, merge and checks; do not assume them from this checkpoint or create a follow-up handoff-only PR when its carrying change merges.
 - **When deeper sources are required:** Consult [`DECISIONS.md`](docs/DECISIONS.md) for disputed authority and lifecycle choices, [`docs/DESIGN.md`](docs/DESIGN.md) for architecture changes, and [`ROADMAP.md`](docs/ROADMAP.md) for a newly authorised delivery workstream. Otherwise avoid rereading all sources by default.
-- **Session and model:** No continuing implementation action for the completed AOS-GOV-001 scope. Use GPT-6 Medium for future independently authorised standards changes and cross-branch integration review; escalate to High only for material governance conflicts.
-- **Closure condition:** Keep `no-active-work` until the owner authorises a real new work package; administrative PR review and the act of merging this checkpoint do not reopen implementation scope.
+- **Session and model:** No continuing implementation action for the completed AOS-OPS-002 scope. Use GPT-6 Medium for SDC-OPS-001 bounded implementation after independent authorisation; escalate to High for material evidence-contract or trust-boundary conflicts.
+- **Closure condition:** Retain `no-active-work` after technical scope completion; administrative PR review and merge do not reopen AOS implementation. Any new AOS scope requires its own authorisation and work-package allocation.
 
 ## Execution checkpoints (optional, newest first)
 
