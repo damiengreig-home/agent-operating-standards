@@ -1,9 +1,9 @@
 # Project handoff
 
-> Template version: 2.2
+> Template version: 2.3
 > Purpose: Context-rich, source-controlled **operational checkpoint** for initial resumption, not a substitute for authoritative design, roadmap, decisions, changelog or live verification.
 > Replace template guidance and example placeholders before committing.
-> Terminal checkpoints must survive their own PR merge: retain historical evidence, not permanent claims about live HEAD or the carrying PR's pending review.
+> Terminal checkpoints must survive their own PR merge: retain historical evidence, not claims about live HEAD or the carrying PR's pending integration, including indirect wording such as 'feature-branch implementation pending owner merge'.
 
 ## Project context
 
@@ -17,21 +17,21 @@
 - **Repository:** `owner/repo`
 - **Observed at:** `timestamp with timezone or date when time unavailable`
 - **Branch / observed implementation revision:** `for active work, dated observation; for terminal work, dated verified baseline clearly labelled as historical, not current HEAD`
-- **Current or last completed work package:** `identifier and objective or None`
+- **Current or last completed work package:** `identifier and outcome or None; a completed technical scope can be no-active-work even while the carrying PR awaits integration`
 - **Status:** `active | blocked | paused | awaiting-owner-review | no-active-work`
 - **Last contributing agent/session:** `provider or Unknown`
 - **Scope and exclusions:** `authorised boundary or Not verified`
 
 ## Completed and verified
 
-- **Delivered outcome:** `meaningful result(s), actual completion stage and source/evidence references`
+- **Delivered outcome:** `meaningful result(s), technically verified completion stage and sources; do not call the carrying PR owner accepted or merged before verification`
 - **Validation and acceptance:** `what was checked, accepted, merged or deployed, and what remains unverified`
 
 ## Remaining work and dependencies
 
 - **Remaining in authorised scope:** `specific next work, or None in completed scope`
 - **Blockers / waiting conditions:** `outstanding issues or None`
-- **Other roadmap work:** `optional reference, explicitly not an instruction to start it`
+- **Other roadmap work:** `optional reference and cross-repository dependency when material; neither is authorisation to start it`
 - **Deferred work:** `only material future dependencies, or None`
 
 ## Consequential decisions and authority
@@ -43,7 +43,7 @@
 ## Git, PR and acceptance state
 
 - **Working tree and branch visibility:** `observed state, or Not verified; note branch-only checkpoints`
-- **PR / CI / review:** `historically verified merged outcomes and dated check evidence; mutable/current PR and CI status must be rechecked live. For terminal records, do not freeze the carrying PR's pending state here`
+- **PR / CI / review:** `historically verified merged outcomes and dated check evidence; live status must be rechecked. For terminal records, neither direct nor implied pending integration of the carrying PR belongs here`
 - **Merge / deployment:** `observed integration stage, or Not performed`
 - **Evidence limitations:** `not run or stale validations, or None known`
 
@@ -72,3 +72,7 @@
 - **DECISIONS:** `./docs/DECISIONS.md` or an established decision register under `docs/`; preserve its original authority
 - **CHANGELOG:** `./docs/CHANGELOG.md` or established project-managed change history; generated Changie `.agents/meta/CHANGELOG.md` is an approved exception
 - **Design / specifications / evidence:** `relevant links; open selectively as required`
+
+> **Restricted-scope check:** If this package's approved file inventory excludes `HANDOFF.md`, do not change it solely for this template. Report the actual outcome in the separate six-part owner report; refresh the checkpoint only in a later appropriately authorised scope. The handoff requirement never widens an immutable content transfer or a deliberately restricted PR.
+>
+> **Final checkpoint check:** Read this as if the PR containing it has already merged. Remove statements that would then be stale, including indirectly describing the current implementation as awaiting its own integration. Keep those details in PR metadata and the six-part owner-facing report. A separate programme handback is optional, not a default extra document; it should add only unrecorded cross-repository dependencies or decisions. Do not claim a genuinely independent cold-start test from a manual simulation.
