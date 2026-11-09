@@ -24,4 +24,6 @@
 
 | 0.7.6 (candidate) | 2026-11-07 | AOS-OPS-002: Documented authority-first bounded operator invocation, minimal provenance-aware evidence envelopes, conditional evidence-and-authority PR consolidation, and interrupted-operation stop semantics. No consuming contracts, release controllers, schemas or external authorities changed. |
 
+| 0.7.7 (candidate) | 2026-11-09 | AOS-OPS-003: Added PowerShell 5.1 guidance for reliable multiline Python execution using collision-safe BOM-free temporary scripts, source-fidelity and failure handling. Windows runtime acceptance remains distinct from source review. |
+
 Record meaningful evolution here; owner decisions are maintained in [DECISIONS.md](DECISIONS.md).

@@ -55,6 +55,8 @@
 
 ## Execution checkpoints (optional, newest first)
 
+- **2026-11-09, AOS-OPS-003:** The shared PowerShell 5.1 multiline Python operating guidance is proposed in `core/development.md`, with roadmap allocation and change history. Source review only at preparation time; Windows PowerShell 5.1 execution acceptance requires owner-observed testing or CI on a verified Windows 5.1 runtime. This is bounded AOS-only work, not authority to modify MKE, merge the PR or deploy. Follow the live PR for review status, and do not create a post-merge handoff-only PR. The historical AOS-OPS-002 terminal checkpoint above remains historical rather than describing this new work.
+
 - None. Current capabilities, historical verified outcomes and live-state reconciliation instructions are sufficient without a repeated PR chronology.
 
 ## Authoritative references

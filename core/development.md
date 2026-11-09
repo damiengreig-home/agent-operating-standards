@@ -39,6 +39,130 @@ if ($exitCode -ne 0) {
 }
 ```
 
+### Multiline Python from Windows PowerShell 5.1
+
+- For **substantial multiline Python**, especially source containing quotes, nested strings, replacement templates or generated code, **prefer a temporary BOM-free UTF-8 `.py` file executed by path**. Do not forward such text via `python -c $variable` unless that exact form has been verified in the supported environment. Simple one-line `-c` commands remain acceptable when reliably quoted. In MKE-QA-007, multiline `-c` lost embedded quotation marks and produced a Python `SyntaxError`; the temporary-file correction succeeded. This is an observed case, not proof that every `-c` invocation fails.
+- Use a **single-quoted PowerShell here-string** for literal source; avoid additional escaping or interpolation. Preserve backslashes, single/double quotes, nested Python triple quotes, indentation and Unicode. Choose the Python interpreter explicitly, and never depend on an earlier command block's variables.
+- Use a uniquely named temporary file with **exclusive creation** so another file cannot be silently overwritten. Write UTF-8 **without BOM**, invoke the interpreter using `&`, capture `$LASTEXITCODE` immediately, propagate failure, and delete the temporary file in `finally` for success and failure. Do not report success after a Python syntax, patch or test failure. Use a repository script instead of a temporary file when the script is a maintained project artefact.
+
+Copy this complete Windows PowerShell 5.1 pattern, replacing `C:\Path\To\Repository` and `python` with the verified directory and interpreter (for example an explicit virtual-environment executable). The example creates only a temporary file, prints one value and deletes the file.
+
+```powershell
+& {
+    $ErrorActionPreference = 'Stop'
+    Set-Location -LiteralPath 'C:\Path\To\Repository'
+    $python = 'python'
+    $null = Get-Command -Name $python -ErrorAction Stop
+
+    $source = @'
+text = "Double quotes; 'single quotes'; backslash \\; Unicode: café"
+nested = """Triple-quoted text:
+    indentation survives
+"""
+print(text)
+print(nested)
+'@
+
+    $temporaryPath = Join-Path -Path ([System.IO.Path]::GetTempPath()) -ChildPath ([System.IO.Path]::GetRandomFileName() + '.py')
+    $stream = $null
+    try {
+        $stream = [System.IO.File]::Open(
+            $temporaryPath,
+            [System.IO.FileMode]::CreateNew,
+            [System.IO.FileAccess]::Write,
+            [System.IO.FileShare]::None
+        )
+        $writer = [System.IO.StreamWriter]::new(
+            $stream,
+            [System.Text.UTF8Encoding]::new($false)
+        )
+        try {
+            $writer.Write($source)
+        }
+        finally {
+            $writer.Dispose()
+            $stream = $null
+        }
+
+        & $python $temporaryPath
+        $pythonExitCode = $LASTEXITCODE
+        if ($pythonExitCode -ne 0) {
+            throw "Python execution failed (exit $pythonExitCode)."
+        }
+        Write-Output 'Python execution succeeded.'
+    }
+    finally {
+        if ($null -ne $stream) { $stream.Dispose() }
+        if (Test-Path -LiteralPath $temporaryPath) {
+            Remove-Item -LiteralPath $temporaryPath -Force
+        }
+    }
+}
+```
+
+A collision from exclusive creation **must fail rather than overwrite**. Do not retry a potentially mutating script automatically. When editing repository Python source, first check the expected source pattern (including uniqueness) before replacement; compile the generated text before writing where practical. `compile()` checks syntax only, **not behaviour**. Keep patch-application results distinct from test results, and check each native command's exit code before another native invocation overwrites `$LASTEXITCODE`.
+
+**Owner-executable PowerShell 5.1 regression check:** Run the block below in Windows PowerShell 5.1 with `python` available on `PATH` (or substitute the verified interpreter path). It creates temporary files only, verifies the input byte encoding and collision protection, executes a successful source-fidelity assertion, checks a deliberate Python failure's actual exit status and asserts cleanup after both executions. The helper is deliberately local to this block.
+
+```powershell
+& {
+    $ErrorActionPreference = 'Stop'
+    $python = 'python'
+    $null = Get-Command -Name $python -ErrorAction Stop
+
+    function Invoke-PythonFixture([string] $source, [int] $expectedExit) {
+        $path = Join-Path ([System.IO.Path]::GetTempPath()) ([System.IO.Path]::GetRandomFileName() + '.py')
+        $stream = $null
+        $exitCode = $null
+        try {
+            $stream = [System.IO.File]::Open($path, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)
+            $writer = [System.IO.StreamWriter]::new($stream, [System.Text.UTF8Encoding]::new($false))
+            try { $writer.Write($source) }
+            finally { $writer.Dispose(); $stream = $null }
+
+            $bytes = [System.IO.File]::ReadAllBytes($path)
+            if ($bytes.Length -ge 3 -and $bytes[0] -eq 239 -and $bytes[1] -eq 187 -and $bytes[2] -eq 191) {
+                throw 'Unexpected UTF-8 BOM'
+            }
+            $collisionRejected = $false
+            try {
+                $duplicate = [System.IO.File]::Open($path, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)
+                $duplicate.Dispose()
+            }
+            catch [System.IO.IOException] { $collisionRejected = $true }
+            if (-not $collisionRejected) { throw 'Exclusive-create collision not rejected' }
+
+            & $python $path
+            $exitCode = $LASTEXITCODE
+            if ($exitCode -ne $expectedExit) {
+                throw "Expected Python exit $expectedExit, received $exitCode"
+            }
+        }
+        finally {
+            if ($null -ne $stream) { $stream.Dispose() }
+            if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force }
+            if (Test-Path -LiteralPath $path) { throw 'Temporary file cleanup failed' }
+        }
+    }
+
+    $success = @'
+text = "Double quotes, 'single quotes', backslash \\, Unicode café"
+nested = """Triple-quoted:
+    indentation survives
+"""
+assert "'single quotes'" in text
+assert "café" in text
+assert "\\" in text
+assert nested.splitlines()[1] == "    indentation survives"
+'@
+    Invoke-PythonFixture $success 0
+    Invoke-PythonFixture 'raise SystemExit(7)' 7
+    Write-Output 'PASS: source fidelity, BOM-free encoding, collision protection, exit handling and both cleanups'
+}
+```
+
+**Acceptance evidence:** The MKE-QA-007 owner-reported recovery applied the intended patch and passed 22/22 tests, with `git diff --check` passing. That observation does not establish execution of the generic example above. On a Windows PowerShell 5.1 host, validate source fidelity (single/double/triple quotes, backslashes, indentation and Unicode), deliberate non-zero Python failure, cleanup on both paths and exclusive-create collision behaviour. Record host/runtime versions and actual results; without that host test, label the example **static-reviewed, runtime acceptance outstanding**.
+
 ### Structured data and subprocess boundaries
 
 - For structured GitHub CLI or other native CLI payloads, build data objects and serialise JSON with `ConvertTo-Json -Depth` set for the actual nesting. Prefer a documented JSON file or stdin interface where it avoids fragile nested escaping; use individual CLI flags when their installed-version behaviour is verified. Do not assume all commands accept the same `--input`, stdin or JSON flags.
