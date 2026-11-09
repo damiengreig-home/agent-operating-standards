@@ -26,4 +26,6 @@
 
 | 0.7.7 (candidate) | 2026-11-09 | AOS-OPS-003: Added PowerShell 5.1 guidance for reliable multiline Python execution using collision-safe BOM-free temporary scripts, source-fidelity and failure handling. Windows runtime acceptance remains distinct from source review. |
 
+| 0.7.8 (candidate) | 2026-11-09 | AOS-OPS-004: Required AWS CLI authentication and identity preflight before resource operations, approved SSO recovery example, account/role safeguards, fail-closed evidence, and preserved production authority. Synthetic validation only; no live AWS access. |
+
 Record meaningful evolution here; owner decisions are maintained in [DECISIONS.md](DECISIONS.md).
