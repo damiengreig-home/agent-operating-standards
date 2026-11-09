@@ -66,15 +66,15 @@ print(nested)
     $temporaryPath = Join-Path -Path ([System.IO.Path]::GetTempPath()) -ChildPath ([System.IO.Path]::GetRandomFileName() + '.py')
     $stream = $null
     try {
-        $stream = New-Object System.IO.FileStream(
+        $stream = [System.IO.File]::Open(
             $temporaryPath,
             [System.IO.FileMode]::CreateNew,
             [System.IO.FileAccess]::Write,
             [System.IO.FileShare]::None
         )
-        $writer = New-Object System.IO.StreamWriter(
+        $writer = [System.IO.StreamWriter]::new(
             $stream,
-            (New-Object System.Text.UTF8Encoding($false))
+            [System.Text.UTF8Encoding]::new($false)
         )
         try {
             $writer.Write($source)
