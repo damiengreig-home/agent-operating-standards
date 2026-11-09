@@ -23,6 +23,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | --- | --- | --- |
 | `AOS-GOV-001` | GOV, governance | Standardise repository-scoped work-package identification and reporting across shared operating guidance |
 | `AOS-OPS-002` | OPS, operator workflows | Define reusable authority-first operator execution, provenance-aware evidence handback and safe PR consolidation without replacing consuming-repository contracts |
+| `AOS-OPS-003` | OPS, operator workflows | Establish reliable Windows PowerShell 5.1 multiline Python execution with source fidelity, exclusive temporary-file creation, failure propagation and proportionate validation |
 
 ## Sequence
 
