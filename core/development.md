@@ -239,11 +239,17 @@ if ($exitCode -ne 0) { throw "PowerShell script failed (exit $exitCode)." }
     # PowerShell 5.1 may promote redirected native stderr into an error record.
     $ErrorActionPreference = 'Continue'
     try {
-        $identityJson = & aws sts get-caller-identity --profile $profile --output json 2>$null
+        $identityResponse = @(& aws sts get-caller-identity --profile $profile --output json 2>&1)
         $identityExit = $LASTEXITCODE
     }
     finally { $ErrorActionPreference = 'Stop' }
     if ($identityExit -ne 0) {
+        # Attempt recovery only for an absent/expired session, not for arbitrary
+        # denied, network or malformed AWS responses.
+        $diagnostic = ($identityResponse | Out-String)
+        if ($diagnostic -notmatch '(?i)(Unable to locate credentials|ExpiredToken|UnauthorizedSSOToken|SSO session.*expired|Token has expired|token.*expired)') {
+            throw 'AWS identity preflight failed for a reason other than confirmed absent/expired credentials. Inspect locally; no resource query was run.'
+        }
         # This recovery is valid ONLY because the selected profile is known to be SSO.
         & aws sso login --profile $profile
         $loginExit = $LASTEXITCODE
@@ -252,6 +258,7 @@ if ($exitCode -ne 0) { throw "PowerShell script failed (exit $exitCode)." }
         $identityExit = $LASTEXITCODE
     }
     if ($identityExit -ne 0) { throw "AWS identity verification failed (exit $identityExit)." }
+    if ($null -eq $identityJson) { $identityJson = $identityResponse }
     if (-not $identityJson) { throw 'AWS identity response is empty.' }
     $identity = ($identityJson | Out-String | ConvertFrom-Json)
     if (-not $identity.Account -or -not $identity.Arn) {
