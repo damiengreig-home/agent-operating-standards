@@ -236,8 +236,13 @@ if ($exitCode -ne 0) { throw "PowerShell script failed (exit $exitCode)." }
     $null = Get-Command -Name 'aws' -ErrorAction Stop
 
     # The first identity probe may fail for an expired or absent SSO session.
-    $identityJson = & aws sts get-caller-identity --profile $profile --output json 2>$null
-    $identityExit = $LASTEXITCODE
+    # PowerShell 5.1 may promote redirected native stderr into an error record.
+    $ErrorActionPreference = 'Continue'
+    try {
+        $identityJson = & aws sts get-caller-identity --profile $profile --output json 2>$null
+        $identityExit = $LASTEXITCODE
+    }
+    finally { $ErrorActionPreference = 'Stop' }
     if ($identityExit -ne 0) {
         # This recovery is valid ONLY because the selected profile is known to be SSO.
         & aws sso login --profile $profile
