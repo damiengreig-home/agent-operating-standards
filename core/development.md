@@ -103,6 +103,23 @@ For owner-executable AWS procedures, including read-only resource inspection, id
         if ($diagnostic -notmatch '(?is)(session has expired.*aws login|reauthenticate using .*aws login|ExpiredToken)') {
             throw 'Identity preflight failed without recognised console-login expiry; diagnose locally. No resource access ran.'
         }
+        # An expired environment/shared credential can also report ExpiredToken.
+        # Confirm the effective source before attempting a console-login renewal.
+        $ErrorActionPreference = 'Continue'
+        try {
+            $priorSource = @(& aws configure list --profile $profile 2>&1)
+            $priorSourceExit = $LASTEXITCODE
+        }
+        finally { $ErrorActionPreference = 'Stop' }
+        if ($priorSourceExit -eq 0) {
+            $priorKeys = @($priorSource | Where-Object { $_ -match '^\s*access_key\s+' })
+            if ($priorKeys.Count -ne 1 -or $priorKeys[0] -notmatch '\slogin\s*(:|$)') {
+                throw 'Expired credentials are not from the established console-login provider.'
+            }
+        }
+        elseif (($priorSource | Out-String) -notmatch '(?is)(session has expired.*aws login|reauthenticate using .*aws login)') {
+            throw 'Credential-source discovery failed without confirmed console-login expiry.'
+        }
         & aws login --profile $profile --region $expectedRegion
         $loginExit = $LASTEXITCODE
         if ($loginExit -ne 0) { throw "AWS console login failed (exit $loginExit)." }
