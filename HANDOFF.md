@@ -15,49 +15,46 @@
 ## Current execution state
 
 - **Repository:** `damiengreig-home/agent-operating-standards`
-- **Observed baseline:** 2026-11-07, Australia/Perth, `main@ace7df6a4ca50e065b7e61807ac5d12440a4e925` verified before the AOS-OPS-002 documentation branch was created. **Historical baseline only**, not a permanent current HEAD claim.
-- **Last completed technical scope:** `AOS-OPS-002 | Shared Operator Execution and Evidence Consolidation`, a bounded documentation-only shared guidance change. Earlier completed work includes AOS-GOV-001 and the context-rich handoff pilot.
-- **Status:** `no-active-work` for the completed AOS-OPS-002 documentation implementation scope. Owner acceptance and the live integration state of the carrying change must be checked separately, not inferred from this terminal checkpoint.
-- **Scope and exclusions:** AOS-OPS-002 covers only cross-project operator and evidence guidance, allocation, material change history and this handoff in AOS. No consuming-repository modifications, executable, new evidence schema, extra approval ceremony, release, protected merge, production, archive, recovery or provider configuration change is included. This checkpoint grants no further authority.
+- **Historical baseline:** GitHub `main@8a5c5c92e0f9340e0cc2bcdd424f7dff4a80d05f`, verified 2026-11-10 (Australia/Perth) before AOS-OPS-005. This is not a permanent HEAD assertion or verification of the owner's Windows working tree.
+- **Last completed technical scope:** `AOS-OPS-005 | Persistent AWS Authentication Method and Fail-Closed PowerShell Operator Execution`.
+- **Status:** `no-active-work` for completed AOS-OPS-005 implementation. The actual review, CI, merge and owner acceptance state must be verified from live Git/PR evidence, not this terminal checkpoint.
+- **Boundaries:** Documentation-only AOS change. No credentials, user-specific account/profile mapping, consuming repository, provider settings, runtime executable, AWS resource, production operation, new evidence schema or merge authority was changed.
 
 ## Completed and verified
 
-- **Delivered outcome:** AOS-OPS-002 added a bounded authority-first operator and evidence-handback model to [process governance](core/process-governance.md#evidence-backed-operator-execution), connected the existing [six-part owner report](core/reporting.md#operator-evidence-handback), and allocated the workstream in [roadmap](docs/ROADMAP.md). The change applies established owner principles without asserting a newly granted owner decision. Earlier AOS-GOV-001 naming guidance, historical handoff PR #8 and consuming pilot PRs #3–#5 remain in effect.
-- **Validation and acceptance:** AOS-OPS-002 underwent source-based static review and synthetic scenario checks against the SC-05/SC-06 contracts; branch diff and links require live verification. This does not establish runtime operator execution, provider auto-discovery, production acceptance or owner approval. The earlier consuming pilot's independent post-PR-#5 read-only acceptance check was owner-reported PASS on 2026-11-03.
-- **Not demonstrated:** Automatic native discovery of the shared handoff skill, reliable autonomous session-exit hooks, and live same-context provider switching. No deployment or release is implied.
+- **Delivered outcome:** [Development guidance](core/development.md#aws-cli-authentication-and-identity-preflight) now distinguishes console-login, IAM Identity Center and other providers; requires verified non-secret operator-method retention, credential-precedence/STS checks, correct renewal and an all-or-nothing PowerShell 5.1 example. It repairs the interrupted and duplicated example introduced by merged AOS-OPS-004. The canonical [reporting](core/reporting.md) and owner authority boundaries remain separate.
+- **Documentation:** [Roadmap allocation](docs/ROADMAP.md) and [change history](docs/CHANGELOG.md) record AOS-OPS-005 without a new mandatory registry or redundant owner decision.
+- **Validation and limits:** Source/synthetic checks verified the corrected section structure, conditional renewal, pre-resource account/role/source gates, error propagation and placement of terminal PASS. Windows PowerShell 5.1 execution, real AWS login/resource responses and consuming-client behaviour were **not** run or observed here.
 
 ## Remaining work and dependencies
 
 - **Remaining in completed implementation scope:** None.
-- **Blocked / waiting:** None for completed code and documentation work.
-- **Acceptance evidence:** Independent post-PR-#5 pilot check was owner-reported PASS on 2026-11-03. Future acceptance and integration decisions must be verified from the relevant live PR and tests, not inferred from this handoff.
-- **Other roadmap work / deferrals:** The separately gated OPS-001 consumption sequence is SDC-OPS-001, then SDW-OPS-001, then read-only integrated acceptance. Six-stage validation optimisation remains later and separate. Further provider integrations, automation or consuming-repository migrations are not authorised by this checkpoint.
+- **Blockers:** None for AOS documentation implementation.
+- **Separately gated work:** Any project-owned verified profile/account note, actual operator acceptance test, consuming-repository modification, AWS operation, recovery or release requires its own permissions and scope. Do not infer such authority here.
 
 ## Consequential decisions and authority
 
-- **Decisions to preserve:** [Decisions 30–39](docs/DECISIONS.md) cover owner reporting, context-rich continuity, documentation layout, terminal merge stability, Windows safety, handoff refinement and naming. PR #12 was verified merged on 2026-11-07 before AOS-OPS-002 began. No new substantive owner decision is fabricated by this documentation package; consuming repositories retain their own source, privacy and release authority.
-- **Owner questions for completed implementation scope:** None.
-- **Authority:** This is contextual evidence, not a permission source. Owner controls protected merges, external changes and any subsequent scoped work.
+- **Preserve:** [Decisions 29, 37 and 39](docs/DECISIONS.md) for PowerShell 5.1, trusted downloaded-script execution and work-package allocation, plus existing least-privilege, owner merge and evidence rules. No new substantive owner decision is created by this clarification.
+- **Questions for owner in completed implementation scope:** None.
+- **Permission:** This handoff records context, not a new grant of Git, AWS, merge, publication or production authority.
 
 ## Git, PR and acceptance state
 
-- **Historically verified merges:** Shared PR #8 and consuming-pilot PRs #3–#5 are merged; see evidence above.
-- **Mutable Git/PR state:** The live current HEAD, branch, worktree, approval and CI status must be checked when relevant. This terminal file does not freeze the review/merge state of the PR that contains it or claim the recorded baseline is permanently current.
-- **Evidence limitations:** No local Windows checkout, automated CI suite, native skill discovery, consuming-repository migration or deployment was independently exercised for AOS-GOV-001. Source inspection and static checks are not provider-runtime or production acceptance evidence.
+- **Historically verified merge:** AOS-OPS-004 PR #16 merged on 2026-11-09. Earlier verified provider pilot and AOS adoption outcomes remain linked in project context.
+- **Mutable state:** Check live HEAD, PR, checks, local worktree when accessible and owner acceptance at resumption. Never treat this snapshot as proof of the administrative status of the PR carrying it.
+- **Evidence limitations:** GitHub remote state was read; the owner's local Windows checkout, actual PowerShell 5.1 runtime and live AWS authentication were not available for this documentation session.
 
 ## Resumption instructions
 
-- **Next authorised implementation action in AOS-OPS-002:** **None.** After owner-reviewed AOS integration, SDC-OPS-001 may commence only under its own repository-specific instruction and authority.
-- **Minimum safe verification:** On a newly authorised task, read [AGENTS.md](AGENTS.md) and this checkpoint, then verify mutable state relevant to that task. In particular, independently check AOS-OPS-002 owner review, merge and checks; do not assume them from this checkpoint or create a follow-up handoff-only PR when its carrying change merges.
-- **When deeper sources are required:** Consult [`DECISIONS.md`](docs/DECISIONS.md) for disputed authority and lifecycle choices, [`docs/DESIGN.md`](docs/DESIGN.md) for architecture changes, and [`ROADMAP.md`](docs/ROADMAP.md) for a newly authorised delivery workstream. Otherwise avoid rereading all sources by default.
-- **Session and model:** No continuing implementation action for the completed AOS-OPS-002 scope. Use GPT-6 Medium for SDC-OPS-001 bounded implementation after independent authorisation; escalate to High for material evidence-contract or trust-boundary conflicts.
-- **Closure condition:** Retain `no-active-work` after technical scope completion; administrative PR review and merge do not reopen AOS implementation. Any new AOS scope requires its own authorisation and work-package allocation.
+- **Next authorised AOS-OPS-005 implementation action:** None.
+- **Verification:** Read [AGENTS.md](AGENTS.md) and this handoff; reconcile with live Git/PR state and refer to the relevant canonical core theme before a new task. Do not open another handoff-only PR following integration.
+- **Other work:** Begin a new work package only under its separately established scope. Do not treat retained authentication metadata as active credentials or authorisation for a resource mutation.
+- **Recommended model:** GPT-6 Medium for routine integration; High for a material identity, credential-precedence or trust-boundary conflict.
+- **Closure:** Preserve `no-active-work` without transient PR review language.
 
 ## Execution checkpoints (optional, newest first)
 
-- **2026-11-09, AOS-OPS-003:** The shared PowerShell 5.1 multiline Python operating guidance is proposed in `core/development.md`, with roadmap allocation and change history. Source review only at preparation time; Windows PowerShell 5.1 execution acceptance requires owner-observed testing or CI on a verified Windows 5.1 runtime. This is bounded AOS-only work, not authority to modify MKE, merge the PR or deploy. Follow the live PR for review status, and do not create a post-merge handoff-only PR. The historical AOS-OPS-002 terminal checkpoint above remains historical rather than describing this new work.
-
-- None. Current capabilities, historical verified outcomes and live-state reconciliation instructions are sufficient without a repeated PR chronology.
+- None. Current scope, authoritative records and historical project context provide adequate resumption without another PR chronology.
 
 ## Authoritative references
 

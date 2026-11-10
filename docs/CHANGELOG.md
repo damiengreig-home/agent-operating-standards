@@ -28,4 +28,6 @@
 
 | 0.7.8 (candidate) | 2026-11-09 | AOS-OPS-004: Required AWS CLI authentication and identity preflight before resource operations, approved SSO recovery example, account/role safeguards, fail-closed evidence, and preserved production authority. Synthetic validation only; no live AWS access. |
 
+| 0.7.9 (candidate) | 2026-11-10 | AOS-OPS-005: Distinguished retained non-secret console-login versus SSO authentication routes and credential precedence; required STS and fail-closed PowerShell 5.1 execution; repaired malformed and duplicated AWS guidance introduced in AOS-OPS-004. Static checks only, with no AWS access or change to owner authority. |
+
 Record meaningful evolution here; owner decisions are maintained in [DECISIONS.md](DECISIONS.md).
