@@ -309,18 +309,24 @@ Example for an already verified, downloaded import script. Replace the example d
 
 ```powershell
 # Preview only, for a script with SupportsShouldProcess.
-Set-Location -LiteralPath 'C:\Path\To\Verified\Download'
-& powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\Trusted-Import.ps1' -WhatIf
-$exitCode = $LASTEXITCODE
-if ($exitCode -ne 0) { throw "PowerShell preview failed (exit $exitCode)." }
+& {
+    $ErrorActionPreference = 'Stop'
+    Set-Location -LiteralPath 'C:\Path\To\Verified\Download'
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\Trusted-Import.ps1' -WhatIf
+    $exitCode = $LASTEXITCODE
+    if ($exitCode -ne 0) { throw "PowerShell preview failed (exit $exitCode)." }
+}
 ```
 
 ```powershell
 # Execute only after reviewing the script and preview and confirming authorisation.
-Set-Location -LiteralPath 'C:\Path\To\Verified\Download'
-& powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\Trusted-Import.ps1'
-$exitCode = $LASTEXITCODE
-if ($exitCode -ne 0) { throw "PowerShell script failed (exit $exitCode)." }
+& {
+    $ErrorActionPreference = 'Stop'
+    Set-Location -LiteralPath 'C:\Path\To\Verified\Download'
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File '.\Trusted-Import.ps1'
+    $exitCode = $LASTEXITCODE
+    if ($exitCode -ne 0) { throw "PowerShell script failed (exit $exitCode)." }
+}
 ```
 
 **Why this is generic:** Many Windows environments block unsigned downloaded `.ps1` scripts by default. The example must make the execution-policy requirement visible while retaining least privilege and respecting higher-priority enterprise policy. This is an **invocation guideline**, not a requirement to sign every personal script, a security-policy waiver, or permission to run scripts without inspection.
