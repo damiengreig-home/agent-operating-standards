@@ -25,6 +25,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-OPS-002` | OPS, operator workflows | Define reusable authority-first operator execution, provenance-aware evidence handback and safe PR consolidation without replacing consuming-repository contracts |
 | `AOS-OPS-003` | OPS, operator workflows | Establish reliable Windows PowerShell 5.1 multiline Python execution with source fidelity, exclusive temporary-file creation, failure propagation and proportionate validation |
 | `AOS-OPS-004` | OPS, operator workflows | Require AWS CLI authentication and identity preflight, approved session recovery, PowerShell 5.1 failure propagation and trustworthy resource evidence without extending production authority |
+| `AOS-OPS-005` | OPS, operator workflows | Retain non-secret verified AWS authentication methods, check credential precedence and effective identity, recover via the correct provider and ensure fail-closed dependent PowerShell 5.1 procedures |
 
 ## Sequence
 
