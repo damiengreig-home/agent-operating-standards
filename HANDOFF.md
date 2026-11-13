@@ -15,41 +15,41 @@
 ## Current execution state
 
 - **Repository:** `damiengreig-home/agent-operating-standards`
-- **Historical baseline:** GitHub `main@8a5c5c92e0f9340e0cc2bcdd424f7dff4a80d05f`, verified 2026-11-10 (Australia/Perth) before AOS-OPS-005. This is not a permanent HEAD assertion or verification of the owner's Windows working tree.
-- **Last completed technical scope:** `AOS-OPS-005 | Persistent AWS Authentication Method and Fail-Closed PowerShell Operator Execution`.
-- **Status:** `no-active-work` for completed AOS-OPS-005 implementation. The actual review, CI, merge and owner acceptance state must be verified from live Git/PR evidence, not this terminal checkpoint.
-- **Boundaries:** Documentation-only AOS change. No credentials, user-specific account/profile mapping, consuming repository, provider settings, runtime executable, AWS resource, production operation, new evidence schema or merge authority was changed.
+- **Historical baseline:** GitHub `main@1e6af284aef3db171eef83563c8aeefe1074c9b3`, verified 2026-11-13 (Australia/Perth) before AOS-OPS-006. This is not a permanent HEAD assertion or verification of the owner's Windows working tree.
+- **Last completed technical scope:** `AOS-OPS-006 | Evidence-Aware External-System Diagnostics`.
+- **Status:** `no-active-work` for completed AOS-OPS-006 documentation implementation. Review, CI, integration and owner acceptance must be verified from live Git/PR evidence, not this terminal checkpoint.
+- **Boundaries:** Documentation-only AOS change. No consuming repository, provider adapter, external service, account configuration, production resource, executable diagnostic, mandatory evidence schema or merge authority was changed.
 
 ## Completed and verified
 
-- **Delivered outcome:** [Development guidance](core/development.md#aws-cli-authentication-and-identity-preflight) now distinguishes console-login, IAM Identity Center and other providers; requires verified non-secret operator-method retention, credential-precedence/STS checks, correct renewal and an all-or-nothing PowerShell 5.1 example. It repairs the interrupted and duplicated example introduced by merged AOS-OPS-004. The canonical [reporting](core/reporting.md) and owner authority boundaries remain separate.
-- **Documentation:** [Roadmap allocation](docs/ROADMAP.md) and [change history](docs/CHANGELOG.md) record AOS-OPS-005 without a new mandatory registry or redundant owner decision.
-- **Validation and limits:** Source/synthetic checks verified the corrected section structure, conditional renewal, pre-resource account/role/source gates, error propagation and placement of terminal PASS. Windows PowerShell 5.1 execution, real AWS login/resource responses and consuming-client behaviour were **not** run or observed here.
+- **Delivered outcome:** [Knowledge and evidence](core/knowledge-evidence.md#interpreting-external-system-evidence) now distinguishes illustrative lifecycle states, scope, event/report/observation times, competing causal hypotheses and minimal evidence requests. [Process governance](core/process-governance.md#authority-first-preflight) distinguishes live non-mutating checks from externally consequential submissions and changes without repeating existing approvals. Existing provenance, reporting and eleven-theme authority boundaries remain intact.
+- **Documentation:** [Roadmap allocation](docs/ROADMAP.md) and [change history](docs/CHANGELOG.md) record AOS-OPS-006. A generic diagnostic skill is deferred pending demonstrated unrelated-system reuse; the possible AOS-SKL-007 is not allocated. No mandatory register or redundant owner decision is introduced.
+- **Validation and limits:** Eleven focused source assertions passed, including tabletop interpretations of the five required scenarios (search discovery, asynchronous processing, mixed infrastructure evidence, submission authority and smallest owner evidence). These checks establish wording coverage only. No independent agent-client behavioural execution or live third-party diagnostic was performed.
 
 ## Remaining work and dependencies
 
 - **Remaining in completed implementation scope:** None.
 - **Blockers:** None for AOS documentation implementation.
-- **Separately gated work:** Any project-owned verified profile/account note, actual operator acceptance test, consuming-repository modification, AWS operation, recovery or release requires its own permissions and scope. Do not infer such authority here.
+- **Separately gated work:** Any independent consuming-client behaviour test, new diagnostic skill, website/SEO change, external submission, account mutation or production operation requires separate scope and relevant authority. No skill creation or consuming-repository rollout is implied.
 
 ## Consequential decisions and authority
 
-- **Preserve:** [Decisions 29, 37 and 39](docs/DECISIONS.md) for PowerShell 5.1, trusted downloaded-script execution and work-package allocation, plus existing least-privilege, owner merge and evidence rules. No new substantive owner decision is created by this clarification.
+- **Preserve:** Existing [work-package allocation](docs/DECISIONS.md), proportionate evidence, least-privilege and owner merge rules. No new substantive owner decision is created by these domain-neutral clarifications.
 - **Questions for owner in completed implementation scope:** None.
 - **Permission:** This handoff records context, not a new grant of Git, AWS, merge, publication or production authority.
 
 ## Git, PR and acceptance state
 
-- **Historically verified merge:** AOS-OPS-004 PR #16 merged on 2026-11-09. Earlier verified provider pilot and AOS adoption outcomes remain linked in project context.
+- **Historically verified merge:** AOS-OPS-005 [PR #17](https://github.com/damiengreig-home/agent-operating-standards/pull/17) merged on 2026-11-10. Earlier verified provider pilot and AOS adoption outcomes remain linked in project context.
 - **Mutable state:** Check live HEAD, PR, checks, local worktree when accessible and owner acceptance at resumption. Never treat this snapshot as proof of the administrative status of the PR carrying it.
-- **Evidence limitations:** GitHub remote state was read; the owner's local Windows checkout, actual PowerShell 5.1 runtime and live AWS authentication were not available for this documentation session.
+- **Evidence limitations:** GitHub remote state was read; the owner's local Windows checkout, independent agent-client behaviour and live external-system operation were not observed in this documentation session.
 
 ## Resumption instructions
 
-- **Next authorised AOS-OPS-005 implementation action:** None.
+- **Next authorised AOS-OPS-006 implementation action:** None.
 - **Verification:** Read [AGENTS.md](AGENTS.md) and this handoff; reconcile with live Git/PR state and refer to the relevant canonical core theme before a new task. Do not open another handoff-only PR following integration.
-- **Other work:** Begin a new work package only under its separately established scope. Do not treat retained authentication metadata as active credentials or authorisation for a resource mutation.
-- **Recommended model:** GPT-6 Medium for routine integration; High for a material identity, credential-precedence or trust-boundary conflict.
+- **Other work:** Begin a new work package only under its separately established scope. A proposed diagnostic skill is not allocated, and read-only diagnostics never confer authority for third-party submissions.
+- **Recommended model:** GPT-6 Medium for routine integration; High for a material cross-system causality, evidence-provenance or external-action authority conflict.
 - **Closure:** Preserve `no-active-work` without transient PR review language.
 
 ## Execution checkpoints (optional, newest first)
