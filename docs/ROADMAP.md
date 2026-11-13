@@ -28,6 +28,8 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-OPS-005` | OPS, operator workflows | Retain non-secret verified AWS authentication methods, check credential precedence and effective identity, recover via the correct provider and ensure fail-closed dependent PowerShell 5.1 procedures |
 | `AOS-OPS-006` | OPS, operator workflows | Clarify external-system evidence progression, event/report chronology, causal confidence and permission boundaries for live diagnostics versus external submissions |
 
+**Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. `AOS-SKL-007` is a possible future proposal, **not an allocated or authorised work package**.
+
 ## Sequence
 
 1. Enrich the eleven theme files with instructions specifying context, desired behaviour, and meaningful escalation limits.
