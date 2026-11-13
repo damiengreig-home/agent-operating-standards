@@ -20,7 +20,7 @@ These are cross-project operator defaults, not a new release controller, evidenc
 - Establish the **one writable repository**, intended outcome, exact permitted changed-file inventory and any read-only reference repositories. A multi-repository programme does not transfer write authority between child work packages.
 - Bind material immutable inputs to their actual revisions, hashes and destination before-state as required by the local contract. Identify the applicable owner decision and its exact scope, including distinct editorial, disclosure, transfer, protected-merge, production and recovery authorities where they exist.
 - Recheck revocable or time-sensitive prerequisites immediately before the relevant operation, including applicable revocations, destination drift and current execution permission. An earlier PASS or recorded approval is not a current-state check. Do not seek an additional approval when the genuine existing decision already covers the exact action.
-- Separate read-only inspection, reversible implementation and externally side-effecting or irreversible actions. A successful test, generated command, candidate package, evidence receipt or approved PR never expands authority.
+- Separate reading historical records, live non-mutating checks, external submission or reprocessing requests, configuration changes and production mutations. A diagnostic interface or read-only **repository** assignment does not authorise an externally consequential submission. Check action-specific authority and likely side effects before execution, without repeating an existing sufficiently specific approval. A successful test, generated command, candidate package, evidence receipt or approved PR never expands authority.
 
 ### Minimal operator invocation
 
