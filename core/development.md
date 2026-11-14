@@ -356,8 +356,11 @@ Example for an already verified, downloaded import script. Replace the example d
 ) { throw 'Trusted checksum not provided.' }
     $actual = (Get-FileHash -LiteralPath $scriptPath -Algorithm SHA256).Hash
     if ($actual -ine $trustedSha256) { throw 'Downloaded script checksum mismatch.' }
-    $policy = Get-ExecutionPolicy -List
-    if ($policy.MachinePolicy -ne 'Undefined' -or $policy.UserPolicy -ne 'Undefined') {
+    $enforced = @(Get-ExecutionPolicy -List | Where-Object {
+        $_.Scope -in @('MachinePolicy', 'UserPolicy') -and
+        $_.ExecutionPolicy -ne 'Undefined'
+    })
+    if ($enforced.Count -gt 0) {
         throw 'Organisation-enforced execution policy: use a signed or approved route.'
     }
     & pwsh.exe -NoProfile -ExecutionPolicy Bypass -File $scriptPath
