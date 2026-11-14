@@ -16,6 +16,8 @@
 - [Cost and resource efficiency](cost-efficiency.md)
 - [Knowledge and evidence](knowledge-evidence.md)
 
+**Always-on operator-script rule:** Before giving the owner commands to run a downloaded or ZIP-extracted `.ps1`, apply the [downloaded-script delivery gate](development.md#downloaded-powershell-scripts-and-execution-policy) even when the current task is recovery, archival, deployment, validation or a website workflow. The delivery gate requires a trust and checksum check, confirmed Windows PowerShell host/policy, process-scoped invocation, immediate exit-code handling and separate preview/apply authority. Repository and provider links do not automatically load this requirement; explicitly consult it when the task matches.
+
 **Always-on session rule:** [Reporting](reporting.md#required-completion-report-every-prompt) requires all six completion items at **every prompt**, including an explicit recommendation to reuse the current session, recommend a new master-managed child, or finish without a further session. [Prompting](prompting.md#master-managed-session-transfers) and the [handoff skill](../skills/handoff/SKILL.md) distinguish owner-requested master-to-child handovers, owner-requested child-to-master handbacks and ordinary repository `HANDOFF.md` checkpoints. No child-to-child chaining or unrequested session-transfer document is permitted.
 
 The themes describe the **owner's personal standards across unrelated projects**, not domain, client, product or framework instructions. Similar or duplicated project skills do not qualify for inclusion. Project-specific requirements and skills remain with their owning repositories. Claude Desktop integration is deferred.
