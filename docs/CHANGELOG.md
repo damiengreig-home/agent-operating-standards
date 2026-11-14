@@ -33,4 +33,6 @@
 | 0.7.10 (candidate) | 2026-11-13 | AOS-OPS-006: Clarified illustrative external-system lifecycle states, report and event chronology, causal confidence, minimal discriminating evidence, and separate authority for external submissions. Deferred a shared diagnostic skill pending demonstrated cross-domain reuse; no consuming repositories or external services changed. |
 | 0.7.11 (candidate) | 2026-11-14 | AOS-GOV-007: Distinguished six-part completion at every prompt from owner-requested session handover and handback; required explicit reuse/new-master-child/no-further-session recommendations, master-only child orchestration and no child chaining; preserved source-controlled checkpoints and legacy consumer reporting-anchor navigation. Focused read-only audit of eight consuming entry points recorded without changing them. |
 
+| 0.7.12 (candidate) | 2026-11-14 | AOS-OPS-008: Elevated decision 37's downloaded PowerShell execution-policy rule to an explicit, checkable pre-delivery gate in AOS entry points and core development guidance. Added distinct PowerShell 7 example, trust/hash, enforced-policy stop, audit/apply separation and immediate exit-code propagation; no platform-policy changes or downstream repository mutations. |
+
 Record meaningful evolution here; owner decisions are maintained in [DECISIONS.md](DECISIONS.md).
