@@ -11,6 +11,14 @@
 - Execution mode and practical tool/environment assumptions, including a read-only mode when review only is authorised.
 - Proportional acceptance checks and an expected concise completion report, rather than a blanket full test suite.
 
+## Master-managed session transfers
+
+- The **master session** always orchestrates work, including selecting bounded child activities, sequencing dependencies, reconciling results and deciding what to propose to the owner. Only the master may initiate a child-session handover, and only after an **explicit owner request** for that handover.
+- Recommend a **new child session** when repository isolation, independent review, safety boundaries or context quality justify it. The recommendation can appear in the ordinary completion report; **do not generate the handover prompt automatically**.
+- A **handover** is the owner-requested, bounded transfer of activity from the master to one child. Include the child objective, exclusions, authorised repository, inputs, acceptance criteria, authority boundaries and how to return results.
+- A **handback** is the owner-requested transfer of child findings and outcomes to the master. Children must complete each prompt with the standard six-part completion report, but must **not** automatically generate a handback or initiate another child. Any further child activity is recommended to the master, not chained (`master → child → master`).
+- Source-controlled `HANDOFF.md` is a separate repository checkpoint; refreshing it within authorised scope never automatically requests or creates either session-transfer artefact.
+
 ## Prompt discipline
 
 - Keep instructions short enough to execute reliably. Reuse user-level and repository-level standards instead of reproducing them in every prompt.
