@@ -81,3 +81,20 @@ Three clarity improvements arose: (1) protected-action checks must not repeat ap
 ## Final clarification recheck — owner-supplied Codex evidence
 
 After synchronising the local checkout, the owner reported that Codex explicitly inspected `core/operating-principles.md`, `core/security.md` and `core/process-governance.md`. All three targeted checks **PASS**: no duplicate approval when sufficient action-specific authorisation exists; permitted, scope-specific sharing distinguished from unauthorised disclosure; and reuse of current unchanged thematic content within a session. No material ambiguity remained. No files or Git state were changed by the test. This is a read-only wording/interpretation result, not proof of autonomous behavioural enforcement.
+
+## 2026-11-14 addendum: eight consuming entry-point reporting audit
+
+**Method and evidence boundary:** Read the default-branch root `AGENTS.md` of each repository named below, against AOS-GOV-007's proposed `core/reporting.md`. This is a focused *textual entry-point* assessment, not an exhaustive skills/prompt inventory or a runtime compliance test. No consuming repository was modified.
+
+| Consuming repository | Observation requiring follow-up |
+| --- | --- |
+| `signal-distilled-content` | Reporting link points to legacy `#required-completion-and-handover-report` and limits applicability to 'substantive tasks and stage handovers'. |
+| `signal-distilled-website` | Same legacy anchor and substantive-only wording. |
+| `self-service-agentic-framework` | Same legacy anchor and substantive-only wording; retain framework-specific authority. |
+| `media-knowledge-extraction` | Six-part reporting is described after a 'substantive child package'; recommends a fresh child per package without explicitly considering reuse. Master and child roles otherwise exist. |
+| `project-ideation` | Same legacy anchor and substantive-only wording; some contributor clauses incorrectly reference website controls. Its internal machine roles write `result.json` and respond with one line; distinguish those interfaces from the owner's six-part session report. |
+| `data-platform-framework` | Same legacy anchor and substantive-only wording; preserve hub maintenance versus client bootstrap distinction. |
+| `dbt-agentic-framework` | Same legacy anchor and substantive-only wording; preserve its separate consuming-project kernel and Changie workflow. |
+| `universal-enterprise-observability` | Same legacy anchor and substantive-only wording; preserve pinned dbt framework and local bootstrap. |
+
+**AOS mitigation:** Add a navigation-only compatibility anchor for the legacy link, expose the every-prompt six-part requirement at the AOS entry point, require an explicit *reuse/new child/no further session* disposition, and clarify the optional handoff skill's scope. **This does not silently import AOS into a consumer**. The eight local `AGENTS.md` wordings remain unchanged and may still mislead an agent, so minimal per-repository corrections and representative behavioural tests are separately needed. Such corrections need their own authorised repository scope, PR review and merge; do not automatically propagate or override local authority.

@@ -4,6 +4,8 @@
 
 ## Normal completion
 
+The six-part completion requirements below apply at **every prompt completion**, including read-only, advisory and implementation turns. Keep entries proportional to the task; do not treat ordinary completion as a request for a session-transfer artefact.
+
 - Lead with the outcome: completed, partially completed, blocked or proposed.
 - Identify material changes and affected paths, branch or PR when relevant; avoid a long inventory of routine operations.
 - Report only checks actually run, their results and significant omissions. Separate newly executed validation from earlier evidence and unverified claims.
@@ -18,33 +20,46 @@ When a substantive operation produces a structured evidence result, link or summ
 
 Use the same evidence result to populate the six-part owner-facing report, without adding another compulsory handover document. If a genuinely later operation creates new evidence, record that subsequent outcome under its own authorised scope rather than revising a prior immutable plan or claiming the earlier PR observed future results.
 
-## Required completion and handover report
+<!-- Preserve navigation from existing consuming AGENTS.md links without combining completion and session transfer requirements. -->
+<a id="required-completion-and-handover-report"></a>
 
-At the end of a substantive task, delivery stage or session handover, explicitly cover all six items below. Use short labelled bullets or a compact table; combine them for a small task, but do not leave the owner to infer the state. Say **None** or **Not applicable**, with a reason where useful, instead of silently omitting an item.
+## Required completion report, every prompt
+
+At **every prompt completion**, explicitly cover all six items below. Use short labelled bullets or a compact table; combine them for a small task, but do not leave the owner to infer the state. Say **None** or **Not applicable**, with a reason where useful, instead of silently omitting an item. These are **completion requirements**, not an automatic handover or handback.
 
 1. **Completed:** Identify the tasks delivered and their actual validation evidence. Use existing task/workstream identifiers where available. Distinguish implementation complete, validated, owner accepted, merged and deployed; claim only the stages actually reached.
 2. **Remaining:** Identify unfinished, blocked, deferred or unverified tasks and material dependencies. Separate remaining work within the authorised scope from optional or future work; do not imply that the wider programme is complete because one increment is done.
 3. **Questions for the owner:** List only unresolved questions, decisions or approvals that need an answer, each with a recommendation and what it blocks. Link each question to the artefacts needed to answer it (PR, issue, file or section, decision record, roadmap item), using absolute or repository-relative links, so the owner can respond without searching. State explicitly when no answer is needed. Do not re-ask settled questions or request routine permissions already granted.
 4. **PR review:** Give the actual PR link, branch/target and current review/check state. If no PR exists, say whether one is required and when it should be opened. Say whether owner review is needed **now**, **after named prerequisites**, or **not applicable**, and what the owner should assess. Distinguish an early draft for design feedback from a completed implementation PR. Normally request final review once the scoped change, diff review and required validation are complete; disclose pending/failed checks and external acceptance gates. Do not describe a PR as merge-ready while a mandatory gate remains open. PR review, merge and deployment remain distinct actions with their existing authority.
 5. **Next tasks:** Recommend the next concrete tasks in execution order, with dependencies and the next review/approval boundary. Distinguish work the agent can continue under current authority from an owner action or a separately authorised stage. Continue authorised work instead of stopping for a ceremonial handover.
-6. **Recommended LLM / thinking effort:** Recommend the least costly capable model and reasoning effort for the next activities, with a brief task-specific reason and escalation trigger where useful (tiers and triggers: [Cost and resource efficiency](cost-efficiency.md#model-and-effort-selection)). Use confirmed available model names/options; if availability is unknown, give a capability/effort recommendation and state that a named selection needs confirmation. Say when no further model work is needed. Recommend continuing the current session or a fresh session when that choice materially affects context quality or cost.
+6. **Recommended LLM / thinking effort:** Recommend the least costly capable model and reasoning effort for the next activities, with a brief task-specific reason and escalation trigger where useful (tiers and triggers: [Cost and resource efficiency](cost-efficiency.md#model-and-effort-selection)). Use confirmed available model names/options; if availability is unknown, give a capability/effort recommendation and state that a named selection needs confirmation. Say when no further model work is needed. **Explicitly choose a session disposition at every prompt completion**, including small, read-only and terminal tasks: **reuse the current session**, **recommend a new master-managed child session**, or **no further session required**. Give a brief reason grounded in remaining scope, useful context, independence/isolation, or cost. If recommending a fresh child, name its bounded purpose; only the master may orchestrate that next child. For a child session, reuse means continuing its *existing authorised package*; for a different package, recommend returning the proposal to the master rather than directly starting or handing over to another child. When the package is complete, state that the child returns to the master for reconciliation if further orchestration is needed. **A session recommendation does not authorise generating a handover or handback**, which remain explicit owner requests.
 
 For multi-repository work, show status and PR review timing per repository and give any cross-repository review/merge order. Keep these reports tied to the requested scope; do not turn them into a full backlog audit or create duplicate tracking documents.
 
-**Avoid a second handback by default:** The six-part owner-facing report is already the completion/handover notice. If the repository's current `HANDOFF.md`, PR/CI evidence and this report cover the facts, do not require an additional standalone master-session handback document. For a separate orchestrator, relay only material cross-repository dependencies, unresolved owner decisions and the next review gate; let it verify mutable merge/CI facts itself. A specifically requested child-session execution prompt remains a distinct deliverable.
+**Machine-interface distinction:** A project may require internal pipeline roles or tools to return an exact JSON schema, file or short machine-readable status. Such an internal role is not automatically a ChatGPT child session. Preserve the project's machine contract; the owner-facing orchestrating session still supplies its six-part completion, including an explicit session decision, at each prompt completion. Do not use an internal role protocol to suppress the owner-facing report.
+
+## Owner-requested session transfers
+
+**Handover** means transferring a bounded, master-orchestrated activity **from the master session to a new child session**. The master may recommend a child where isolation is worthwhile, but **must generate a child-session handover prompt only when the owner explicitly requests it**. The handover defines scope, repository and write boundaries, prerequisites, authority, acceptance and return path. It is not a substitute for normal completion reporting.
+
+**Handback** means transferring the child session's result **back to the master session**. A child must produce a dedicated master-session handback only when the owner explicitly requests it. It should convey verified outcomes, unfinished work, evidence, owner decisions, PR/review status and recommended next action, with enough bounded context for the master to reconcile independently. Similarity to the six-part completion report does not make the reports interchangeable.
+
+**Topology:** `master → child → master`. The master is the sole orchestrator. A child may recommend a separate subsequent activity in its completion report, but must not create, hand over to, or chain another child; it returns the proposal to the master for prioritisation and owner direction. Do not automatically issue handover or handback artefacts upon task completion, PR merge, a fresh-session recommendation or a repository `HANDOFF.md` update.
+
+The repository's source-controlled `HANDOFF.md` is a **durable operational checkpoint**, not either owner-facing session-transfer artefact. It may be updated within the authorised repository scope at meaningful boundaries under the [handoff skill](../skills/handoff/SKILL.md); no chat handover or handback is implied.
 
 ## Consistent owner-facing output template
 
-For a substantive completion or handover, use these six headings in order. Populate them from verified evidence; concise one-line entries or a compact table are suitable for small tasks. This is the **owner-facing report**, not a replacement for the project's persistent `HANDOFF.md`.
+For each prompt completion, use these six headings in order. Populate them from verified evidence; concise one-line entries or a compact table are suitable for small tasks. This is the **owner-facing report**, not a replacement for the project's persistent `HANDOFF.md`.
 
 1. **Completed:** `delivered tasks, actual validation and integration stages`
 2. **Remaining:** `in-scope unfinished items, blockers, dependencies, deferred items`
 3. **Questions for the owner:** `specific decision/approval, recommendation and what it blocks, or None`
 4. **PR review:** `URL/branch, checks and review timing, or Not applicable`
 5. **Next tasks:** `ordered actions, authority boundary and session continuation/handover`
-6. **Recommended LLM / thinking effort:** `capability/model, effort, session choice and escalation trigger`
+6. **Recommended LLM / thinking effort:** `capability/model, effort; explicit session disposition (reuse / recommend new master-managed child / no further session), one-sentence reason and escalation trigger`
 
-The [shared handoff skill](../skills/handoff/SKILL.md) separately maintains durable execution context when relevant and authorised. Do not require a file update for every conversational status report, and do not replace this response with a link to the handoff.
+The [shared handoff skill](../skills/handoff/SKILL.md) separately maintains durable repository execution context when relevant and authorised. Do not require a file update for every conversational status report, do not replace completion with a checkpoint link, and do not generate a session handover or handback without the owner's explicit request.
 
 ## During execution
 

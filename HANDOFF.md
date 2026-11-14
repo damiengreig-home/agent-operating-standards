@@ -16,25 +16,25 @@
 
 - **Repository:** `damiengreig-home/agent-operating-standards`
 - **Historical baseline:** GitHub `main@1e6af284aef3db171eef83563c8aeefe1074c9b3`, verified 2026-11-13 (Australia/Perth) before AOS-OPS-006. This is not a permanent HEAD assertion or verification of the owner's Windows working tree.
-- **Last completed technical scope:** `AOS-OPS-006 | Evidence-Aware External-System Diagnostics`.
-- **Status:** `no-active-work` for completed AOS-OPS-006 documentation implementation. Review, CI, integration and owner acceptance must be verified from live Git/PR evidence, not this terminal checkpoint.
+- **Last completed technical scope:** `AOS-GOV-007 | Owner-Requested Session Transfers and Completion Separation`.
+- **Status:** `no-active-work` for completed AOS-GOV-007 documentation implementation. Review, CI, integration and owner acceptance must be verified from live Git/PR evidence, not this terminal checkpoint.
 - **Boundaries:** Documentation-only AOS change. No consuming repository, provider adapter, external service, account configuration, production resource, executable diagnostic, mandatory evidence schema or merge authority was changed.
 
 ## Completed and verified
 
-- **Delivered outcome:** [Knowledge and evidence](core/knowledge-evidence.md#interpreting-external-system-evidence) now distinguishes illustrative lifecycle states, scope, event/report/observation times, competing causal hypotheses and minimal evidence requests. [Process governance](core/process-governance.md#authority-first-preflight) distinguishes live non-mutating checks from externally consequential submissions and changes without repeating existing approvals. Existing provenance, reporting and eleven-theme authority boundaries remain intact.
-- **Documentation:** [Roadmap allocation](docs/ROADMAP.md) and [change history](docs/CHANGELOG.md) record AOS-OPS-006. A generic diagnostic skill is deferred pending demonstrated unrelated-system reuse; the possible AOS-SKL-007 is not allocated. No mandatory register or redundant owner decision is introduced.
-- **Validation and limits:** Eleven focused source assertions passed, including tabletop interpretations of the five required scenarios (search discovery, asynchronous processing, mixed infrastructure evidence, submission authority and smallest owner evidence). These checks establish wording coverage only. No independent agent-client behavioural execution or live third-party diagnostic was performed.
+- **Delivered outcome:** [Reporting](core/reporting.md#required-completion-report-every-prompt) now requires six-part completion at every prompt; owner-requested master-to-child handover and child-to-master handback are separate artefacts, and every completion must explicitly recommend session reuse, a new master-managed child or no further session. [Prompting](core/prompting.md#master-managed-session-transfers), [agent behaviour](core/agent-behaviour.md) and the [handoff skill](skills/handoff/SKILL.md) retain master-only orchestration (`master → child → master`), prohibit child chaining, and distinguish persistent `HANDOFF.md` checkpoints from chat session transfers. Prior AOS-OPS-006 external-system diagnostics remain in [knowledge and evidence](core/knowledge-evidence.md#interpreting-external-system-evidence).
+- **Documentation:** [Roadmap allocation](docs/ROADMAP.md), [decision 40](docs/DECISIONS.md) and [change history](docs/CHANGELOG.md) record AOS-GOV-007. The earlier deferred diagnostic skill remains unallocated; no new provider adapter, mandatory template or additional administrative artefact is introduced.
+- **Validation and limits:** Source-focused assertions cover: six-part completion always required; transfer requests required for both handover and handback; recommendations alone do not trigger prompts; child sessions never orchestrate another child; repository `HANDOFF.md` remains a separate authorised checkpoint. Read-only inspection of eight downstream `AGENTS.md` entry points identified stale reporting links and substantive-only framing; `core/reporting.md` retains a navigation-only compatibility anchor. Local consumer instructions have not been changed. These checks document source wording only; no independent agent-client behavioural acceptance was conducted.
 
 ## Remaining work and dependencies
 
 - **Remaining in completed implementation scope:** None.
-- **Blockers:** None for AOS documentation implementation.
+- **Blockers:** None for AOS-GOV-007 documentation implementation.
 - **Separately gated work:** Any independent consuming-client behaviour test, new diagnostic skill, website/SEO change, external submission, account mutation or production operation requires separate scope and relevant authority. No skill creation or consuming-repository rollout is implied.
 
 ## Consequential decisions and authority
 
-- **Preserve:** Existing [work-package allocation](docs/DECISIONS.md), proportionate evidence, least-privilege and owner merge rules. No new substantive owner decision is created by these domain-neutral clarifications.
+- **Preserve:** Existing work-package allocation, proportionate evidence, least-privilege and owner merge rules. [Decision 40](docs/DECISIONS.md) records the owner's explicit session-transfer clarification; it confers no further Git or deployment authority.
 - **Questions for owner in completed implementation scope:** None.
 - **Permission:** This handoff records context, not a new grant of Git, AWS, merge, publication or production authority.
 
@@ -46,9 +46,9 @@
 
 ## Resumption instructions
 
-- **Next authorised AOS-OPS-006 implementation action:** None.
+- **Next authorised AOS-GOV-007 implementation action:** None.
 - **Verification:** Read [AGENTS.md](AGENTS.md) and this handoff; reconcile with live Git/PR state and refer to the relevant canonical core theme before a new task. Do not open another handoff-only PR following integration.
-- **Other work:** Begin a new work package only under its separately established scope. A proposed diagnostic skill is not allocated, and read-only diagnostics never confer authority for third-party submissions.
+- **Other work:** Begin a new work package only under its separately established scope. A session-transfer recommendation is not a request to generate the transfer artefact, and read-only diagnostics never confer authority for third-party submissions.
 - **Recommended model:** GPT-6 Medium for routine integration; High for a material cross-system causality, evidence-provenance or external-action authority conflict.
 - **Closure:** Preserve `no-active-work` without transient PR review language.
 
