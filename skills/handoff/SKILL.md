@@ -7,7 +7,7 @@ description: Initialise, reconcile, resume or update a project HANDOFF.md for pr
 
 **Goal:** A fresh agent with normal repository access can read `AGENTS.md` and `HANDOFF.md`, identify the actual current or last completed work, and propose the next **authorised** action without reconstructing historical sessions. The handoff should be self-sufficient for **initial resumption**, not an alternative copy of every project document. Preserve distinct owner-facing [reporting requirements](../../core/reporting.md).
 
-## Pick the smallest handover surface
+## Distinguish persistent checkpoints from session transfers
 
 These outputs have different owners and should not repeat one another:
 
@@ -15,9 +15,9 @@ These outputs have different owners and should not repeat one another:
 | --- | --- | --- |
 | Repository `HANDOFF.md` | Durable, source-controlled project context, verified last/active work, real dependencies, authority and safe resumption | Live PR administration, full task history or another roadmap |
 | Six-part owner-facing completion report ([reporting](../../core/reporting.md)) | Actual completion, remaining work, owner questions, PR/check state, next tasks and model/effort | A duplicate of the complete repository checkpoint |
-| Cross-repository programme relay, **only if useful** | A short reference to the package, merged PR/commit, checks, blockers and next dependency | A mandatory standalone second handback document or repeated six-part report |
+| **Owner-requested** child-to-master handback | Bounded outcomes, evidence, unresolved decisions and next integration gate for the master to reconcile | Unrequested session-transfer artefacts or authority to chain a new child |
 
-A master/orchestrator with normal repository access should independently verify merged PRs and current state, then continue from authoritative files and the concise completion report. Supply a separate handback artefact only if it contains consequential information not retrievable from those sources or the coordinator explicitly requires one. A request to generate a **new child-session prompt** is a distinct deliverable, not something `HANDOFF.md` automatically supplies. Never infer permission to modify a coordinator's repository merely because it needs a status update.
+The **master** orchestrates bounded child activities and independently verifies their mutable Git/PR evidence. A dedicated **handover** transfers the activity from master to child; a dedicated **handback** transfers results from child to master. **Generate either only on explicit owner request.** The six-part completion report is always due at each prompt completion and never substitutes for, or automatically triggers, a requested transfer. Children do not chain children: `master → child → master`. A child can recommend further work in its completion report, but only the master orchestrates subsequent child sessions. Updating the repository `HANDOFF.md` creates neither kind of session-transfer artefact. Never infer permission to modify a coordinator's repository merely because it needs a status update.
 
 ## Bootstrap: read selectively, verify independently
 
@@ -50,6 +50,6 @@ A master/orchestrator with normal repository access should independently verify 
 
 ## Validation and owner reporting
 
-Check that template sections are present or deliberately marked `None`, paths/links resolve where practical, there is no stale claim of authorisation or status, and terminal or blocked states are not misrepresented. **Merge-stability check:** mentally simulate approval and merge of the PR containing this handoff. Scan for *indirect* pending-PR wording as well as literal `not merged` or branch-HEAD statements; move ephemeral details to the PR and owner report before committing. **Cold-start evidence:** distinguish a manual structural resumption rehearsal from an independent new-client/new-session test; report what was actually exercised. Review only the relevant diff and proportionate checks. Continue to provide the separate six-item owner-facing report in `core/reporting.md`; writing `HANDOFF.md` does not replace it and does not imply a second, full handback document.
+Check that template sections are present or deliberately marked `None`, paths/links resolve where practical, there is no stale claim of authorisation or status, and terminal or blocked states are not misrepresented. **Merge-stability check:** mentally simulate approval and merge of the PR containing this handoff. Scan for *indirect* pending-PR wording as well as literal `not merged` or branch-HEAD statements; move ephemeral details to the PR and owner report before committing. **Cold-start evidence:** distinguish a manual structural resumption rehearsal from an independent new-client/new-session test; report what was actually exercised. Review only the relevant diff and proportionate checks. Continue to provide the six-item owner-facing **completion report at every prompt completion** as defined in `core/reporting.md`; writing `HANDOFF.md` does not replace it. A dedicated handover or handback is generated only when the owner explicitly requests one.
 
 **Provider availability:** A shared `SKILL.md` file alone does not establish runtime discovery. Verify real supported client loading and checkpoint write-back in a representative consuming repository; do not add hooks, sync services or registries unless testing establishes a need.
