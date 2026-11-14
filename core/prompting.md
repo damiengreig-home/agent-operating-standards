@@ -13,6 +13,7 @@
 
 ## Master-managed session transfers
 
+- **Every prompt completion must recommend a session disposition**, not merely a model or thinking effort: reuse the existing session, recommend a fresh master-managed child for a specific bounded purpose, or state that no additional session is required. Give a short context/independence/cost rationale. A child recommends subsequent work *to the master* instead of opening or handing over to another child.
 - The **master session** always orchestrates work, including selecting bounded child activities, sequencing dependencies, reconciling results and deciding what to propose to the owner. Only the master may initiate a child-session handover, and only after an **explicit owner request** for that handover.
 - Recommend a **new child session** when repository isolation, independent review, safety boundaries or context quality justify it. The recommendation can appear in the ordinary completion report; **do not generate the handover prompt automatically**.
 - A **handover** is the owner-requested, bounded transfer of activity from the master to one child. Include the child objective, exclusions, authorised repository, inputs, acceptance criteria, authority boundaries and how to return results.

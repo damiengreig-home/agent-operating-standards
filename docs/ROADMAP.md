@@ -9,7 +9,7 @@
 | Foundation design and integration | Merged to `main` via PR #1 | Eleven themes and stable entry point; Codex/Copilot reference traversal demonstrated |
 | Personal Standards Consolidation | Merged via PR #2 | Substantive and actionable guidance in all eleven themes; source-boundary review and minimal duplication |
 | Enriched-content validation | Complete for read-only scenarios and final wording recheck | Codex and Copilot scenario checks passed; three wording clarifications subsequently verified in Codex |
-| Wider adoption | Conditional | Adjust repositories only for demonstrated missing instruction coverage; no compulsory six-repo migration |
+| Wider adoption | Conditional | Focused 2026-11-14 audit of eight consuming `AGENTS.md` entry points found stale reporting anchors and substantive-only wording; AOS adds compatibility and clarity, but downstream source corrections and behavioural checks require independently authorised repository scope |
 | Claude Desktop integration | Deferred | No current product access requirement |
 | Maintenance | Ongoing | One canonical definition per rule, concise evidence-led updates, no custom infrastructure |
 | Universal handoff, reporting and co-location | Merged via PR #8 | Root entry documents plus docs planning/decisions/history, context-rich HANDOFF, distinct owner reporting and selective bootstrap |
@@ -27,7 +27,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-OPS-004` | OPS, operator workflows | Require AWS CLI authentication and identity preflight, approved session recovery, PowerShell 5.1 failure propagation and trustworthy resource evidence without extending production authority |
 | `AOS-OPS-005` | OPS, operator workflows | Retain non-secret verified AWS authentication methods, check credential precedence and effective identity, recover via the correct provider and ensure fail-closed dependent PowerShell 5.1 procedures |
 | `AOS-OPS-006` | OPS, operator workflows | Clarify external-system evidence progression, event/report chronology, causal confidence and permission boundaries for live diagnostics versus external submissions |
-| `AOS-GOV-007` | GOV, governance | Separate universal six-part prompt completion from owner-requested master-to-child handover and child-to-master handback, with master-only orchestration |
+| `AOS-GOV-007` | GOV, governance | Separate universal six-part prompt completion from owner-requested session transfers and repository checkpoints, require explicit reuse/new-child/no-further-session advice, prohibit child chaining, and preserve legacy consumer reporting link navigation |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. `AOS-SKL-007` is a possible future proposal, **not an allocated or authorised work package**.
 
