@@ -34,7 +34,7 @@
 
 ## Consequential decisions and authority
 
-- **Preserve:** Existing [work-package allocation](docs/DECISIONS.md), proportionate evidence, least-privilege and owner merge rules. No new substantive owner decision is created by these domain-neutral clarifications.
+- **Preserve:** Existing work-package allocation, proportionate evidence, least-privilege and owner merge rules. [Decision 40](docs/DECISIONS.md) records the owner's explicit session-transfer clarification; it confers no further Git or deployment authority.
 - **Questions for owner in completed implementation scope:** None.
 - **Permission:** This handoff records context, not a new grant of Git, AWS, merge, publication or production authority.
 
