@@ -46,7 +46,7 @@ Prefer **one coherent evidence-and-authority PR** when all required decisions an
 
 Classify the real outcome as **ready for owner decision**, **blocked prerequisite**, **incomplete or uncertain partial execution**, **unverified evidence**, **executed and verified**, or **awaiting owner-controlled external action**; retain project-owned status names when equivalent. These classifications describe evidence, not permission to proceed. Preserve previous failures, interrupted attempts and immutable plans; never rewrite them to manufacture a consolidated success.
 
-The operational handback is an outcome and evidence reference, **not** a fourth narrative handover document. Keep the distinct [source-controlled handoff](../skills/handoff/SKILL.md), [six-part owner report](reporting.md#required-completion-and-handover-report) and optional short cross-repository programme relay in their established roles.
+The operational evidence handback above is an operation-level outcome and provenance reference, **not** a master/child session handback. Keep it distinct from the [source-controlled checkpoint](../skills/handoff/SKILL.md) and the [six-part completion report](reporting.md#required-completion-report-every-prompt). A dedicated child-to-master handback or master-to-child handover is created **only on explicit owner request**, with the master as sole orchestrator.
 
 ## Documentation discipline
 
