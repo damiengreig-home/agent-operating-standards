@@ -31,5 +31,6 @@
 | 0.7.9 (candidate) | 2026-11-10 | AOS-OPS-005: Distinguished retained non-secret console-login versus SSO authentication routes and credential precedence; required STS and fail-closed PowerShell 5.1 execution; repaired malformed and duplicated AWS guidance introduced in AOS-OPS-004. Static checks only, with no AWS access or change to owner authority. |
 
 | 0.7.10 (candidate) | 2026-11-13 | AOS-OPS-006: Clarified illustrative external-system lifecycle states, report and event chronology, causal confidence, minimal discriminating evidence, and separate authority for external submissions. Deferred a shared diagnostic skill pending demonstrated cross-domain reuse; no consuming repositories or external services changed. |
+| 0.7.11 (candidate) | 2026-11-14 | AOS-GOV-007: Distinguished six-part completion at every prompt from owner-requested session handover and handback; required master-only child orchestration and prohibited child chaining while preserving source-controlled operational checkpoints. |
 
 Record meaningful evolution here; owner decisions are maintained in [DECISIONS.md](DECISIONS.md).
