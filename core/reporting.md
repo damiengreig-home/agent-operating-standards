@@ -46,7 +46,7 @@ For multi-repository work, show status and PR review timing per repository and g
 
 **Topology:** `master → child → master`. The master is the sole orchestrator. A child may recommend a separate subsequent activity in its completion report, but must not create, hand over to, or chain another child; it returns the proposal to the master for prioritisation and owner direction. Do not automatically issue handover or handback artefacts upon task completion, PR merge, a fresh-session recommendation or a repository `HANDOFF.md` update.
 
-The repository's source-controlled `HANDOFF.md` is a **durable operational checkpoint**, not either owner-facing session-transfer artefact. It may be updated within the authorised repository scope at meaningful boundaries under the [handoff skill](../skills/handoff/SKILL.md); no chat handover or handback is implied.
+The repository's source-controlled `HANDOFF.md` is a **durable operational checkpoint**, not either owner-facing session-transfer artefact. It may be updated within the authorised repository scope at meaningful boundaries under the [handoff skill](../skills/handoff/SKILL.md); no chat handover or handback is implied. Apply the [shared merge-stable HANDOFF and ROADMAP guidance](../skills/handoff/SKILL.md#merge-stable-handoff-and-roadmap-outcomes) when an authorised PR updates either durable project record; transient PR review/merge status belongs in PR metadata and this owner-facing report, not as a lasting project state.
 
 ## Consistent owner-facing output template
 
