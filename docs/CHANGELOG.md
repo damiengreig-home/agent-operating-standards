@@ -35,4 +35,6 @@
 
 | 0.7.12 (candidate) | 2026-11-14 | AOS-OPS-008: Elevated decision 37's downloaded PowerShell execution-policy rule to an explicit, checkable pre-delivery gate in AOS entry points and core development guidance. Added distinct PowerShell 7 example, trust/hash, enforced-policy stop, audit/apply separation and immediate exit-code propagation; no platform-policy changes or downstream repository mutations. |
 
+| 0.7.13 (candidate) | 2026-11-16 | AOS-GOV-009: Extended the source-controlled merge-stability rule from `HANDOFF.md` to the canonical `ROADMAP.md` (or established equivalents), distinguishing technically complete post-success state from unverified owner approval, PR merge, deployment and semantic activation. Kept transient PR administration in PR/reporting and prohibited a dedicated post-merge housekeeping PR. Decision 42 records the owner-directed correction; no consuming repository was changed by this AOS work package. |
+
 Record meaningful evolution here; owner decisions are maintained in [DECISIONS.md](DECISIONS.md).
