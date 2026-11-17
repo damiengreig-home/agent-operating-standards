@@ -1,60 +1,62 @@
 # Project handoff
 
-> Template version: 2.1
-> Context-rich, source-controlled operational context. Not an authority grant, permanent Git-state assertion, or substitute for live verification.
-> A terminal handoff must remain accurate across the PR that publishes it: its own PR's pending status belongs in PR metadata and owner reporting, not here.
+> Template version: 2.3
+> Context-rich, source-controlled operational checkpoint. Not an authority grant, current-HEAD assertion, session-transfer artefact or substitute for live verification.
+> This terminal checkpoint remains meaningful after the PR carrying it is merged. Mutable PR review and integration administration belongs in the PR and the owner-facing completion report.
 
 ## Project context
 
-- **Purpose / current capabilities:** `agent-operating-standards` maintains provider-neutral, user-generic operating preferences for AI development agents. [`core/operating-principles.md`](core/operating-principles.md) indexes eleven canonical themes. Project architectures, specialist skills, client governance, privacy controls and deployment authorities remain project-owned.
-- **Architecture / operating model:** Native provider configuration references the shared operating entry point; linked instructions must be explicitly accessed as supported by the client. The optional [handoff skill](skills/handoff/SKILL.md) and [template](skills/handoff/references/HANDOFF.template.md) supply a context-rich, source-controlled execution checkpoint. The canonical layout keeps `AGENTS.md`, `HANDOFF.md`, and `README.md` at root; `docs/ROADMAP.md`, `docs/DECISIONS.md`, and `docs/CHANGELOG.md` own planning, decisions and material history respectively. The owner-facing six-part report remains in [`core/reporting.md`](core/reporting.md).
-- **Consequential constraints:** Actual provider and project instruction precedence, Git permissions, owner-controlled merges, sensitive information rules and release boundaries remain binding. The skill does not grant permissions, import files automatically or replace authoritative design and governance. Selective source reading reduces unnecessary context, but not mandatory checks.
-- **Maturity and provider evidence:** Standards [PR #8](https://github.com/damiengreig-home/agent-operating-standards/pull/8) merged. The first consuming-repository pilot in `dbt-agentic-framework` merged [PR #3](https://github.com/damiengreig-home/dbt-agentic-framework/pull/3), [PR #4](https://github.com/damiengreig-home/dbt-agentic-framework/pull/4) and [PR #5](https://github.com/damiengreig-home/dbt-agentic-framework/pull/5). Codex and Copilot independently demonstrated contextual resumption, stale-state reconciliation and correct terminal reasoning in read-only sessions. Automatic skill discovery and same-context transfer were not demonstrated. The owner-supplied independent post-PR-#5 read-only acceptance check was reported PASS on 2026-11-03.
-- **Sources:** [`docs/DESIGN.md`](docs/DESIGN.md), [`DECISIONS.md`](docs/DECISIONS.md), [`ROADMAP.md`](docs/ROADMAP.md), and linked verified PRs. This is a curated operational summary, not a duplicate change history.
+- **Purpose / current capabilities:** `agent-operating-standards` maintains provider-neutral, user-generic AI-agent operating preferences. [The canonical entry point](core/operating-principles.md) indexes eleven themes, with **six mandatory initial reads and five task-triggered reads** adopted in source under AOS-GOV-011. Linked text is not automatically loaded into a provider.
+- **Architecture / operating model:** Native Codex/Copilot pointers reference the canonical entry. [The optional handoff skill](skills/handoff/SKILL.md) and [template](skills/handoff/references/HANDOFF.template.md) govern a separate source-controlled checkpoint. Root `AGENTS.md`, `HANDOFF.md` and `README.md` remain contributor entry points; [ROADMAP](docs/ROADMAP.md), [DECISIONS](docs/DECISIONS.md) and [CHANGELOG](docs/CHANGELOG.md) own planning, decisions and material history. [Six-part completion](core/reporting.md#required-completion-report-every-prompt) and explicitly owner-requested chat handovers/handbacks remain separate, with master → child → master orchestration.
+- **Current maturity / consequential constraints:** Earlier client observations establish **explicit reading of the former eleven-theme baseline**, not native loading of the current six-plus-five policy. The `dbt-agentic-framework` consuming-repository handoff pilot was integrated through PRs #3–#5; the final post-PR-#5 acceptance was **owner-reported PASS on 2026-11-03**. Native skill discovery and fresh-client selective instruction loading remain unverified. Project-specific governance, provider precedence, least privilege, owner-controlled Git merges and deployment/publication authorities remain binding.
+- **Source of context:** [Design](docs/DESIGN.md), [roadmap](docs/ROADMAP.md), [decision register](docs/DECISIONS.md), [change history](docs/CHANGELOG.md) and linked GitHub evidence. This is a curated operational summary, not a second change log.
 
 ## Current execution state
 
 - **Repository:** `damiengreig-home/agent-operating-standards`
-- **Historical baseline:** GitHub `main@1e6af284aef3db171eef83563c8aeefe1074c9b3`, verified 2026-11-13 (Australia/Perth) before AOS-OPS-006. This is not a permanent HEAD assertion or verification of the owner's Windows working tree.
-- **Last completed technical scope:** `AOS-GOV-007 | Owner-Requested Session Transfers and Completion Separation`.
-- **Status:** `no-active-work` for completed AOS-GOV-007 documentation implementation. Review, CI, integration and owner acceptance must be verified from live Git/PR evidence, not this terminal checkpoint.
-- **Boundaries:** Documentation-only AOS change. No consuming repository, provider adapter, external service, account configuration, production resource, executable diagnostic, mandatory evidence schema or merge authority was changed.
+- **Observed at:** 2026-11-17 (Australia/Perth), from GitHub remote evidence.
+- **Branch / observed implementation revision:** Historical verified `main@c05286204c51dd73c8344351ca4cd37984f25ae3` (AOS-GOV-011 merge, 2026-11-17). This is a dated baseline, **not** permanent current HEAD or a local working-tree assertion.
+- **Current or last completed work package:** `AOS-GOV-012 | Reconcile AOS Documentation Currency and Consistency`, documentation reconciliation implemented and source-validated.
+- **Status:** `no-active-work` within the completed AOS-GOV-012 implementation scope. Separately authorised read-only AOS-GOV-013 acceptance is **not** part of this completed scope and has not been evidenced as performed.
+- **Last contributing agent/session:** GPT-6, AOS-GOV-012 child session.
+- **Scope and exclusions:** Only AOS documentation status, metadata, template alignment and related project records. No downstream edit, provider configuration, new skill/runtime, external agent execution, protected merge, publication or production action is covered.
 
 ## Completed and verified
 
-- **Delivered outcome:** [Reporting](core/reporting.md#required-completion-report-every-prompt) now requires six-part completion at every prompt; owner-requested master-to-child handover and child-to-master handback are separate artefacts, and every completion must explicitly recommend session reuse, a new master-managed child or no further session. [Prompting](core/prompting.md#master-managed-session-transfers), [agent behaviour](core/agent-behaviour.md) and the [handoff skill](skills/handoff/SKILL.md) retain master-only orchestration (`master → child → master`), prohibit child chaining, and distinguish persistent `HANDOFF.md` checkpoints from chat session transfers. Prior AOS-OPS-006 external-system diagnostics remain in [knowledge and evidence](core/knowledge-evidence.md#interpreting-external-system-evidence).
-- **Documentation:** [Roadmap allocation](docs/ROADMAP.md), [decision 40](docs/DECISIONS.md) and [change history](docs/CHANGELOG.md) record AOS-GOV-007. The earlier deferred diagnostic skill remains unallocated; no new provider adapter, mandatory template or additional administrative artefact is introduced.
-- **Validation and limits:** Source-focused assertions cover: six-part completion always required; transfer requests required for both handover and handback; recommendations alone do not trigger prompts; child sessions never orchestrate another child; repository `HANDOFF.md` remains a separate authorised checkpoint. Read-only inspection of eight downstream `AGENTS.md` entry points identified stale reporting links and substantive-only framing; `core/reporting.md` retains a navigation-only compatibility anchor. Local consumer instructions have not been changed. These checks document source wording only; no independent agent-client behavioural acceptance was conducted.
+- **Delivered outcome:** Reconciled this checkpoint to template v2.3 and the latest source-backed operating model; updated stale [design maturity](docs/DESIGN.md) and [README status](README.md) descriptions without changing historical architecture or acceptance records. The historical v0.7.2 design/layout milestone is distinguished from later AOS revisions. The [change history](docs/CHANGELOG.md) records the material documentation correction; the existing AOS-GOV-012/013 allocations and [owner decision 45](docs/DECISIONS.md) remain authoritative.
+- **Validation and acceptance:** GitHub confirms AOS-GOV-007 [PR #19](https://github.com/damiengreig-home/agent-operating-standards/pull/19), AOS-OPS-008 [PR #20](https://github.com/damiengreig-home/agent-operating-standards/pull/20), AOS-GOV-009 [PR #21](https://github.com/damiengreig-home/agent-operating-standards/pull/21), AOS-GOV-010 [PR #22](https://github.com/damiengreig-home/agent-operating-standards/pull/22) and AOS-GOV-011 [PR #23](https://github.com/damiengreig-home/agent-operating-standards/pull/23) merged by 2026-11-17. Documentation cross-checks and focused formatting/reference validation for this reconciliation are source-level checks, not independent Codex/Copilot acceptance, runtime or owner integration evidence.
 
 ## Remaining work and dependencies
 
-- **Remaining in completed implementation scope:** None.
-- **Blockers:** None for AOS-GOV-007 documentation implementation.
-- **Separately gated work:** Any independent consuming-client behaviour test, new diagnostic skill, website/SEO change, external submission, account mutation or production operation requires separate scope and relevant authority. No skill creation or consuming-repository rollout is implied.
+- **Remaining in authorised AOS-GOV-012 implementation scope:** None.
+- **Blockers / waiting conditions:** None for the documentation correction. Owner PR review and integration remain separate, mutable administrative decisions and are not implementation actions retained in this terminal checkpoint.
+- **Other roadmap work:** `AOS-GOV-013` is separately owner-authorised **read-only** Codex/Copilot selective-loading and authority-behaviour validation, to be orchestrated by the master. Its observations cannot be inferred from the previous consuming-repository handoff pilot.
+- **Deferred work:** REC-03–REC-06 are conditional/deferred; REC-07 was rejected for AOS. No generic agent runtime, additional mandatory governance or skill is warranted by this scope.
 
 ## Consequential decisions and authority
 
-- **Preserve:** Existing work-package allocation, proportionate evidence, least-privilege and owner merge rules. [Decision 40](docs/DECISIONS.md) records the owner's explicit session-transfer clarification; it confers no further Git or deployment authority.
-- **Questions for owner in completed implementation scope:** None.
-- **Permission:** This handoff records context, not a new grant of Git, AWS, merge, publication or production authority.
+- **Constraints and rationale affecting resumption:** [Decision 40](docs/DECISIONS.md) separates universal completion from owner-requested session transfers; [decision 42](docs/DECISIONS.md) preserves merge-stable `HANDOFF` and `ROADMAP` outcomes; [decision 44](docs/DECISIONS.md) adopts six mandatory and five task-triggered reads; [decision 45](docs/DECISIONS.md) distinguishes the two authorised audit follow-ups. [The handoff skill](skills/handoff/SKILL.md) owns the operational checkpoint procedure, not an independent grant of repository authority.
+- **Owner questions / approvals:** None required for the completed documentation implementation; review/merge decisions remain outside this persistent checkpoint.
+- **Current permission boundaries:** This file grants no Git, provider, downstream repository, deployment, publication, external-submission or production authority.
 
 ## Git, PR and acceptance state
 
-- **Historically verified merge:** AOS-OPS-005 [PR #17](https://github.com/damiengreig-home/agent-operating-standards/pull/17) merged on 2026-11-10. Earlier verified provider pilot and AOS adoption outcomes remain linked in project context.
-- **Mutable state:** Check live HEAD, PR, checks, local worktree when accessible and owner acceptance at resumption. Never treat this snapshot as proof of the administrative status of the PR carrying it.
-- **Evidence limitations:** GitHub remote state was read; the owner's local Windows checkout, independent agent-client behaviour and live external-system operation were not observed in this documentation session.
+- **Working tree and branch visibility:** GitHub remote baseline and work-package branch were inspected on 2026-11-17. The owner's Windows checkout, local uncommitted changes and independent agent-client execution were not observable.
+- **PR / CI / review:** Last historically verified AOS integration was [PR #23](https://github.com/damiengreig-home/agent-operating-standards/pull/23), merged 2026-11-17 at `c05286204c51dd73c8344351ca4cd37984f25ae3`. Check all current PR statuses and CI independently when resuming; do not infer them from this dated summary.
+- **Merge / deployment:** Previous PR integration is evidenced by the linked merged records. Deployment and publication are not activities of this documentation scope.
+- **Evidence limitations:** The post-PR-#5 pilot PASS is owner-supplied historical acceptance, not a test rerun here. Source-level six-plus-five policy checks do not prove native provider loading or technical permission enforcement. AOS-GOV-013 acceptance has no result in this checkpoint.
 
 ## Resumption instructions
 
-- **Next authorised AOS-GOV-007 implementation action:** None.
-- **Verification:** Read [AGENTS.md](AGENTS.md) and this handoff; reconcile with live Git/PR state and refer to the relevant canonical core theme before a new task. Do not open another handoff-only PR following integration.
-- **Other work:** Begin a new work package only under its separately established scope. A session-transfer recommendation is not a request to generate the transfer artefact, and read-only diagnostics never confer authority for third-party submissions.
-- **Recommended model:** GPT-6 Medium for routine integration; High for a material cross-system causality, evidence-provenance or external-action authority conflict.
-- **Closure:** Preserve `no-active-work` without transient PR review language.
+- **Next authorised AOS-GOV-012 implementation action:** None. Do not open a status-only PR to acknowledge this checkpoint's own merge.
+- **Minimum verification:** Read [AGENTS.md](AGENTS.md), this checkpoint and the [canonical core entry](core/operating-principles.md); reconcile live HEAD, branch/PR and owner acceptance when relevant. Apply provider/project controls and actual task-specific authority before acting.
+- **When to consult deeper sources:** Use [ROADMAP](docs/ROADMAP.md) for package identity/scope, [DECISIONS](docs/DECISIONS.md) for owner decisions, [DESIGN](docs/DESIGN.md) for architecture and pilot evidence, [CHANGELOG](docs/CHANGELOG.md) for material version history and the [handoff skill](skills/handoff/SKILL.md) for a new authorised checkpoint update.
+- **Session and model:** Close this child upon completion and return the recommendation to the AOS master. For separately managed AOS-GOV-013, GPT-6 High is recommended because distinguishing provider-native loading from prompted behaviour requires careful evidence assessment; a new child is orchestrated by the master only.
+- **Closure condition:** `no-active-work` applies to the completed AOS-GOV-012 documentation scope. New work needs its own existing or new explicit authority, not an inferred continuation from this file.
 
 ## Execution checkpoints (optional, newest first)
 
-- None. Current scope, authoritative records and historical project context provide adequate resumption without another PR chronology.
+- None. Durable current context and authoritative records provide sufficient resumption without repeating PR history.
 
 ## Authoritative references
 
@@ -62,4 +64,4 @@
 - **ROADMAP:** [ROADMAP.md](docs/ROADMAP.md)
 - **DECISIONS:** [DECISIONS.md](docs/DECISIONS.md)
 - **CHANGELOG:** [CHANGELOG.md](docs/CHANGELOG.md)
-- **Design / specifications / evidence:** [`docs/DESIGN.md`](docs/DESIGN.md), [`core/reporting.md`](core/reporting.md), [`skills/handoff/SKILL.md`](skills/handoff/SKILL.md).
+- **Design / specifications / evidence:** [DESIGN.md](docs/DESIGN.md), [reporting](core/reporting.md), [handoff skill](skills/handoff/SKILL.md), [template v2.3](skills/handoff/references/HANDOFF.template.md).
