@@ -37,4 +37,6 @@
 
 | 0.7.13 (candidate) | 2026-11-16 | AOS-GOV-009: Extended the source-controlled merge-stability rule from `HANDOFF.md` to the canonical `ROADMAP.md` (or established equivalents), distinguishing technically complete post-success state from unverified owner approval, PR merge, deployment and semantic activation. Kept transient PR administration in PR/reporting and prohibited a dedicated post-merge housekeeping PR. Decision 42 records the owner-directed correction; no consuming repository was changed by this AOS work package. |
 
+| 0.7.14 (candidate) | 2026-11-17 | AOS-GOV-010: Added project-neutral roadmap organisation and chronology defaults, proportionate work-package descriptions, local status/estimate categorisation and evidence-aware milestone dating. Preserved merge-stable outcomes and project-owned taxonomy; no new schema, skill, consumer changes or operational authority. |
+
 Record meaningful evolution here; owner decisions are maintained in [DECISIONS.md](DECISIONS.md).
