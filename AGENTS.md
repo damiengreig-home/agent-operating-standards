@@ -1,6 +1,6 @@
 # Working on agent-operating-standards
 
-This repository defines the owner's generic operating expectations for AI development agents. Read [core/operating-principles.md](core/operating-principles.md) and its eleven canonical theme documents; consult relevant provider guidance only for related tasks.
+This repository defines the owner's generic operating expectations for AI development agents. Read [core/operating-principles.md](core/operating-principles.md), its explicitly identified mandatory core themes, and further task-triggered themes as needed; do not treat linked files as automatically loaded. Consult relevant provider guidance only for related tasks.
 
 Preserve the division between **user-generic rules** and **project-specific authority**. Do not copy project-specific standards or frameworks into the universal core simply because they are duplicated. Do not delete or weaken source-repository controls during discovery.
 

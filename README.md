@@ -4,7 +4,7 @@ Provider-neutral **personal operating instructions** for AI development agents. 
 
 ## Start here
 
-- [Canonical entry point](core/operating-principles.md) — stable user-level adapter target and index of eleven canonical themes.
+- [Canonical entry point](core/operating-principles.md) — stable user-level adapter target: six mandatory core themes and five task-triggered specialist themes.
 - [Design](docs/DESIGN.md) — scope, architecture and loading approach.
 - [Current execution handoff](HANDOFF.md) — context-rich project state and safe resumption instructions, including when no work is active.
 - [Decision register](docs/DECISIONS.md) — owner decisions.
@@ -18,4 +18,4 @@ Provider-neutral **personal operating instructions** for AI development agents. 
 
 **Authority:** These rules express user-generic preferences. Projects retain their architecture, product rules, specialist skills, release controls and justified local restrictions. Duplication alone never justifies inclusion.
 
-**Status:** Owner-supplied Codex and Copilot desktop checks verified explicit traversal of the eleven canonical themes; this is not evidence of automatic full-content injection. The handoff skill is a proposed new cross-provider capability: native skill discovery, start-of-session resumption and write-back remain to be verified in one consuming repository. No consuming-repository rollout or production change is part of this feature.
+**Status:** Earlier owner-supplied Codex and Copilot desktop checks verified explicit traversal of the former eleven-theme baseline; selective-loading behaviour in a fresh client is not yet verified. The handoff skill is a proposed new cross-provider capability: native skill discovery, start-of-session resumption and write-back remain to be verified in one consuming repository. No consuming-repository rollout or production change is part of this feature.

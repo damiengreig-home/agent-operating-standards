@@ -12,6 +12,7 @@
 | Wider adoption | Conditional | Focused 2026-11-14 audit of eight consuming `AGENTS.md` entry points found stale reporting anchors and substantive-only wording; AOS adds compatibility and clarity, but downstream source corrections and behavioural checks require independently authorised repository scope |
 | Claude Desktop integration | Deferred | No current product access requirement |
 | Maintenance | Ongoing | One canonical definition per rule, concise evidence-led updates, no custom infrastructure |
+| Selective instruction loading | Owner-approved; provider-client verification required | Six mandatory themes, five task-triggered themes; source checks are not proof of fresh Codex/Copilot runtime loading |
 | Universal handoff, reporting and co-location | Merged via PR #8 | Root entry documents plus docs planning/decisions/history, context-rich HANDOFF, distinct owner reporting and selective bootstrap |
 | Cross-provider handoff pilot | Accepted and complete | dbt-agentic-framework PRs #3–#5 merged; Codex/Copilot read-only resumption and terminal reasoning observed; owner-supplied final fresh-session check on merged PR #5 PASS. Automatic native skill discovery remains unverified and is not a required acceptance gate |
 
@@ -31,6 +32,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-OPS-008` | OPS, operator workflows | Introduce a mandatory pre-delivery gate for downloaded PowerShell scripts: trust and SHA-256, confirmed 5.1/7 host, process-scoped invocation, policy limits, audit/apply separation, immediate exit-code handling and cross-repository entry-point visibility |
 | `AOS-GOV-009` | GOV, governance | Make owner-approved **post-success, merge-stable** work-package outcomes consistent across source-controlled HANDOFF and ROADMAP, without preclaiming unverified approval, PR merge, deployment or activation; keep temporary PR status in PR metadata and owner completion reporting |
 | `AOS-GOV-010` | GOV, governance | Codify project-neutral roadmap structure, chronology, work-package descriptions, status/estimate discipline and completion-date provenance while preserving project-owned conventions and merge-stable outcomes |
+| `AOS-GOV-011` | GOV, governance | Repair downloaded PowerShell guidance and adopt owner-approved selective initial AOS reading, with provider verification explicitly distinguished from static validation |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. `AOS-SKL-007` is a possible future proposal, **not an allocated or authorised work package**.
 
