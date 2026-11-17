@@ -1,20 +1,22 @@
 # Personal operating principles — canonical entry point
 
-**Status:** Proposed user-generic operating standards. This file is the stable entry point used by the tested Codex and Copilot user-level adapters.
+**Status:** Owner-approved user-generic operating standards. This remains the stable entry point for Codex/Copilot configurations; actual client loading must be verified.
 
-**At the start of a new session, open this index and read the eleven canonical theme files below once unless their full, current contents are already reliably available in that session.** For subsequent tasks in the same session, reuse unchanged, verified contents and revisit only relevant or changed themes. A pointer alone is not the contents: explicitly open files when needed and do not claim they were read unless they were. Links are navigation, not automatic imports. Keep project-specific instructions, real provider precedence, stricter task limits and organisation/security policies in effect.
+**At the start of a new session, read this entry point and the six mandatory core themes: agent behaviour, Git permissions, security, reporting, process governance and cost efficiency.** Where their full current contents are already reliably available in the same session, reuse them. Read the other five canonical themes **when their subject applies to the task**, before undertaking that activity; for example, load development guidance before producing executable scripts or commands, and prompting guidance before designing a handover. Revisit changed or affected themes as needed, but do not repeatedly load unrelated unchanged material.
 
-- [Personal development standards](development.md)
-- [Preferred agent behaviour](agent-behaviour.md)
-- [Standing Git permissions](git-permissions.md)
-- [Security defaults](security.md)
-- [Reporting conventions](reporting.md)
-- [Prompt provision conventions](prompting.md)
-- [Content governance](content-governance.md)
-- [Process governance](process-governance.md)
-- [Architecture and technical decision-making](architecture.md)
-- [Cost and resource efficiency](cost-efficiency.md)
-- [Knowledge and evidence](knowledge-evidence.md)
+**This is a retrieval rule, not an instruction-import mechanism.** Links alone do not load content. A provider/client must be verified to retrieve and apply the entry point and relevant themes, including mandatory safety triggers; do not claim provider-native loading from a Markdown link, static source check or earlier eleven-theme traversal. Actual provider and project instruction precedence, narrower task restrictions, enterprise policy and SSDF-specific controls remain in force. If mandatory content cannot be accessed, disclose that limitation and do not bypass applicable safety or authority requirements.
+
+- [Preferred agent behaviour](agent-behaviour.md) — **mandatory**
+- [Standing Git permissions](git-permissions.md) — **mandatory**
+- [Security defaults](security.md) — **mandatory**
+- [Reporting conventions](reporting.md) — **mandatory**
+- [Process governance](process-governance.md) — **mandatory**
+- [Cost and resource efficiency](cost-efficiency.md) — **mandatory**
+- [Personal development standards](development.md) — **task-triggered** for engineering changes, executable commands, scripts and relevant Windows/provider operations; its downloaded-PowerShell gate is always binding when applicable
+- [Prompt provision conventions](prompting.md) — **task-triggered** for prompts, session transfer planning and handover/handback requests
+- [Content governance](content-governance.md) — **task-triggered** for editorial/publication/disclosure tasks
+- [Architecture and technical decision-making](architecture.md) — **task-triggered** for consequential technical design and architecture decisions
+- [Knowledge and evidence](knowledge-evidence.md) — **task-triggered** for evidence-sensitive research, diagnosis and external-system claims
 
 **Always-on operator-script rule:** Before giving the owner commands to run a downloaded or ZIP-extracted `.ps1`, apply the [downloaded-script delivery gate](development.md#downloaded-powershell-scripts-and-execution-policy) even when the current task is recovery, archival, deployment, validation or a website workflow. The delivery gate requires a trust and checksum check, confirmed Windows PowerShell host/policy, process-scoped invocation, immediate exit-code handling and separate preview/apply authority. Repository and provider links do not automatically load this requirement; explicitly consult it when the task matches.
 
