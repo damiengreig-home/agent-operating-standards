@@ -54,6 +54,25 @@ The operational evidence handback above is an operation-level outcome and proven
 - Maintain a decision log only for meaningful owner choices and change history only for substantive document evolution when the project maintains these artefacts.
 - Report blockers with the minimal unresolved decision and a practical recommendation. Avoid repeated rounds of questions about already settled matters.
 
+### Roadmap structure and chronology
+
+- Put document-wide definitions, planning conventions and policies before workstream-specific material. Maintain coherent Markdown heading levels and numbering (where used), terminology, spacing, section boundaries and working internal links.
+- For presentation, prefer ordering work packages and dated additions by their original introduction date or established planning-baseline date; break same-date ties by dependencies, then stable identifiers where useful. Keep consolidated tables and detailed descriptions in compatible order, including dated continuations to established workstreams. Updating a package does not reset its introduction date.
+- Distinguish **workstreams** (related delivery focus) from **work packages** (bounded outcomes) and from locally defined phases, version groupings or other planning constructs. These are defaults, not grounds to rename an approved project taxonomy or override its dependency-driven delivery sequence.
+
+### Roadmap work-package descriptions and classification
+
+- Where detailed work packages are useful, describe each consistently using the relevant subset of **objectives, deliverables, dependencies, unlocks, relative cost, effort, primary risk and exit criteria**. Apply the repository's existing format and level of detail; none of these fields, or a fixed roadmap table, is universally mandatory.
+- Define and use a consistent **project-owned lifecycle status vocabulary**. Keep categorical status separate from explanatory completion notes, evidence and limitations. Represent partially completed scopes, deferred activities and incomplete exit criteria truthfully, even when some related stages have passed.
+- Where **priority, effort or relative-cost categories** are used, define their local scales and keep category fields categorical, with rationale in a separate note. Do not turn an unverified retrospective effort estimate into a measured duration, or a newly assigned historical priority into evidence of an earlier decision; qualify such classifications as provisional assumptions.
+
+### Completion dates, provenance and authority
+
+- Differentiate **introduction**, **technical implementation**, **PR integration**, **owner acceptance** and **deployment** dates. Define which milestone any roadmap completion-date field means; one date does not establish the other stages.
+- Use Git commits, merged PRs and other authoritative records to substantiate the milestones they actually show. Where material, record the source, event-time basis and time zone; leave dates unknown when evidence is insufficient rather than inventing or inferring completion. A merged PR alone does not establish separate acceptance, execution or release.
+- Preserve earlier historical evidence with its original provenance and scope. An existing historical PASS is not a newly performed check. Prefer links to authoritative acceptance or execution records over embedding transcripts or duplicating approval evidence.
+- Keep roadmap outcomes **merge-stable**, rather than mirroring live PR review status; continue to distinguish implemented, validated, integrated, accepted and deployed states. Apply the existing [merge-stable HANDOFF and ROADMAP rule](../skills/handoff/SKILL.md#merge-stable-handoff-and-roadmap-outcomes) without copying its procedures. Roadmap maintenance itself confers no implementation, merge, publication or deployment authority.
+
 ## Work-package naming and allocation
 
 For **newly defined, repository-owned work packages**, use `REPO-STREAM-NNN` as a stable identifier and pair it with a concise outcome-oriented title: `SDW-SC-014 | Integrate governed site-content modules` (illustrative, not an allocation). A work package is a bounded outcome, not every task, GitHub issue, branch or PR. Repository-specific contracts and existing identifiers remain valid.

@@ -1,6 +1,6 @@
 # agent-operating-standards — Design
 
-**Version:** 0.7.2 candidate  
+**Version:** 0.7.2  
 **Status:** Shared handoff integrated via PR #8; Codex/Copilot consuming pilot implemented via dbt-agentic-framework PRs #3–#5; final post-PR-#5 live resumption check remains unverified  
 **Date:** 2026-11-03
 
