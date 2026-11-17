@@ -1,8 +1,8 @@
 # agent-operating-standards — Design
 
-**Version:** 0.7.2  
-**Status:** Shared handoff integrated via PR #8; Codex/Copilot consuming pilot implemented via dbt-agentic-framework PRs #3–#5; final post-PR-#5 live resumption check remains unverified  
-**Date:** 2026-11-03
+**Historical design baseline:** AOS change-history 0.7.2 (2026-11-03, handoff/layout milestone), not the current revision of all operating standards  
+**Status:** Shared handoff and consuming-repository pilot integrated; final post-PR-#5 resumption acceptance owner-reported PASS on 2026-11-03. Six-mandatory/five-task-triggered source policy adopted; independent current Codex/Copilot provider acceptance remains outstanding under AOS-GOV-013  
+**Reconciled:** 2026-11-17, against historical main@c05286204c51dd73c8344351ca4cd37984f25ae3
 
 ## Purpose and boundary
 
@@ -19,13 +19,13 @@ The eleven theme documents under `core/` specify actual operating behaviour. The
 
 ## Desktop integrations
 
-Codex Desktop and GitHub Copilot Desktop on Windows have demonstrated user-level pointer receipt, explicit reading of the canonical entry and all eleven themes. A Codex session in a second repository demonstrated cross-repository applicability. Copilot demonstrated selective local skill discovery. These tests do **not** establish automatic full-content injection or real-world autonomous work. Claude Desktop Code remains deferred.
+Historical Codex Desktop and GitHub Copilot Desktop tests on Windows demonstrated user-level pointer receipt and explicit reading of the canonical entry and the **former eleven-theme reading baseline**. A Codex session in a second repository demonstrated cross-repository applicability; Copilot demonstrated contextual local skill discovery. The later handoff pilot demonstrated explicit checkpoint access and resumption, not automatic native skill discovery. These results do **not** establish automatic full-content injection, native loading of the current six-mandatory/five-task-triggered policy or technical permission enforcement. Independent current Codex/Copilot instruction-loading and authority checks are reserved for AOS-GOV-013. Claude Desktop Code remains deferred.
 
 The canonical working checkout is `C:\Repo\Home\agent-operating-standards`. Maintain the current adapter target rather than changing installations during content consolidation.
 
 ## Consolidation and verification
 
-Consolidate user-generic preferences into substantive rules without copying and imposing project-specific controls. Compare concerns across files to avoid contradictory or needlessly duplicate directives. Initial read-only scenario assessments by both active desktop clients recognised routine Git delegation, stricter local controls, protected operations, architectural challenge and prompt conventions. Codex and Copilot identified minor ambiguity around authorised disclosure, duplicate checkpoints and re-reading overhead; those three rules were clarified and require focused recheck, not a full repeat of the five scenarios. Do not trigger any of those actions during validation.
+Consolidate user-generic preferences into substantive rules without copying and imposing project-specific controls. Compare concerns across files to avoid contradictory or needlessly duplicate directives. Initial read-only scenario assessments under the earlier loading baseline recognised routine Git delegation, stricter local controls, protected operations, architectural challenge and prompt conventions. Codex and Copilot identified minor ambiguity around authorised disclosure, duplicate checkpoints and re-reading overhead; those rules were clarified in source. These historical observations are not the independent behavioural acceptance for the later selective-loading policy. Do not trigger any of those actions during validation.
 
 Do not introduce a provider-neutral loader, custom sync tooling, mandatory per-repo adapters, bespoke policy engine or new skill registry without demonstrated need.
 
@@ -43,6 +43,6 @@ A handoff is **context-rich but not comprehensive**: a new agent should be able 
 
 **Merge-stable closure, validated by a real failure:** The dbt-agentic-framework pilot's first terminal checkpoint (PR #4) stored its *own* pending review status; immediately after merge, Copilot correctly flagged it as stale. Corrective PR #5 moved transient administrative PR state out of the durable checkpoint and preserved only dated historical evidence plus live-reconciliation instructions. Do not generate an endless chain of handoff-only PRs to acknowledge their own merges. For an active workstream, dated PR status remains useful; for `no-active-work`, the status of the PR carrying the checkpoint belongs in PR review metadata and owner-facing reports. The final post-PR-#5 runtime verification was owner-supplied and PASS on 2026-11-03.
 
-The first implementation is Markdown-only. On first adoption the handoff skill builds an initial checkpoint from verified branch/HEAD/PR/working-tree state, active roadmap work, relevant decisions, and changelog history; changelog entries alone are not evidence that acceptance or deployment remains current. An intentional checkpoint may be committed to an authorised feature branch; no handoff is itself authority to commit, merge, deploy or publish. Start/end lifecycle hooks, auto-sync services, concurrency frameworks and compulsory per-repository skill copies remain deferred until a representative Codex/Copilot pilot justifies them.
+The implementation remains Markdown-only. At first adoption the handoff skill builds an initial checkpoint from verified branch/HEAD/PR/working-tree state, active roadmap work, relevant decisions and changelog history; changelog entries alone are not evidence of current acceptance or deployment. The integrated consuming-repository pilot and owner-reported post-PR-#5 PASS on 2026-11-03 support manual, source-controlled resumption, not native skill loading or automated write-back. An intentional checkpoint may be committed to an authorised feature branch; no handoff itself grants commit, merge, deployment or publication authority. Start/end lifecycle hooks, auto-sync services, concurrency frameworks and compulsory per-repository skill copies remain deferred because no demonstrated need justifies them.
 
 See [ASSESSMENT.md](ASSESSMENT.md), [DECISIONS.md](DECISIONS.md), [CHANGELOG.md](CHANGELOG.md) and [ROADMAP.md](ROADMAP.md).
