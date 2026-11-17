@@ -8,7 +8,7 @@
 
 This repository owns **user-generic operating expectations** across otherwise unrelated software, data, analytics, publishing and AI projects. Consistent agent behaviour and low maintenance are the objective; deduplication is not.
 
-The eleven theme documents under `core/` specify actual operating behaviour. The entry point now requires a full initial read once per new session when needed, and allows reuse of verified unchanged theme contents in later tasks within that session. A rule qualifies only if it represents the owner's cross-project preference independently of any project, client, cloud platform, application domain or specialist framework. Matching wording in several source files is not enough.
+The eleven theme documents under `core/` specify actual operating behaviour. The entry point now requires an initial read of six mandatory core themes, with five further themes read when relevant to the task; verified unchanged contents may be reused within a session. This newer selective-loading decision supersedes the former mandatory eleven-theme initial traversal, but does not supersede any safety trigger or provider/project instruction. A rule qualifies only if it represents the owner's cross-project preference independently of any project, client, cloud platform, application domain or specialist framework. Matching wording in several source files is not enough.
 
 ## Canonical content model
 
