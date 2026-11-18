@@ -13,6 +13,16 @@
 - For **every Markdown file**, keep pipe-table headers, delimiter rows and data rows contiguous, with **no blank lines within a table**. Use blank lines only before or after the whole table, not to separate or group table rows.
 - Use Australian English for user-facing explanations, narrative documentation, and the names and content of artefacts you create (identifiers, field names, enum values, file names, comments and prose), for example `organisation` and `optimisation`. Keep the original spelling of proper nouns, external product, API, protocol and standard names, quoted material, and any project or audience convention that requires another spelling. Check existing identifiers before renaming, because renaming a public name is a compatibility change.
 
+## Engineering practices
+
+Apply the smallest sufficient practice for the actual change, independent of any external skill installation. Use [external skill compatibility guidance](../guidance/external-skills.md) if an assessed skill would assist; a project-required engineering check remains binding.
+
+- **Verification:** Before a material completion or success claim, check the relevant actual outputs, diff and acceptance criteria. Reuse trustworthy still-applicable evidence for unchanged work; run fresh checks for changed behaviour, unsafe assumptions or stale evidence. Report failed, partial and unrun checks accurately. Do not claim an entire suite passed from a focused test.
+- **Debugging:** For non-trivial defects and unexpected behaviour, investigate root cause before proposing a fix; reproduce or collect the smallest discriminating evidence, test competing explanations and verify the correction. Apply the [evidence and external-system rules](knowledge-evidence.md#interpreting-external-system-evidence) when relevant. A speculative diagnosis is not mutation or retry authority.
+- **Tests:** Prefer a meaningful failing regression or contract test before implementation for reproducible defects and testable new functional behaviour. Demonstrate the targeted failure and corrected result when practical, and run required project checks; use risk-proportionate broader validation. For documentation, exploratory spikes, minor configuration or changes unsuited to test-first work, use suitable focused checks instead. Never delete pre-existing implementation or weaken tests to simulate test-first compliance.
+- **Design and plans:** Resolve material uncertainty and use a concise plan for complex changes; reuse accepted designs, roadmap/work-package definitions and existing implementation plans. Do not invent a second mandatory approval or planning artefact. Escalate only new consequential decisions under existing authority.
+- **Review:** For material implementation changes, inspect the scoped diff and evaluate findings against requirements, contracts and evidence before applying fixes. Prefer independent review for consequential architecture, security or core-contract changes, subject to authorised delegation, actual capability and privacy boundaries. A self-review is not independent review. Classify unresolved findings and state the actual review scope; owner review/merge authority remains separate.
+
 ## Windows shell and native CLI execution
 
 These are portable engineering defaults, not a replacement for stricter repository, client or platform requirements.
