@@ -12,13 +12,15 @@ Provider-neutral **personal operating instructions** for AI development agents. 
 - [Assessment](docs/ASSESSMENT.md) — source findings and evidence limits.
 - [Roadmap](docs/ROADMAP.md) — rollout and verification.
 - [Provider notes](providers/) — `codex.md`, `copilot.md`, `claude.md`.
-- [Guidance](guidance/README.md), [skills](skills/README.md) — optional reusable procedures; [handoff skill](skills/handoff/SKILL.md) maintains source-controlled project execution checkpoints.
+- [Guidance](guidance/README.md), [skills](skills/README.md) — optional reusable procedures; [external engineering skill integration](guidance/external-skills.md) defines proportionate, assessed capability selection (Superpowers initially); [handoff skill](skills/handoff/SKILL.md) maintains source-controlled project execution checkpoints.
 
 **Session and completion contract:** Every owner-facing completion covers [six required items](core/reporting.md#required-completion-report-every-prompt); item six explicitly recommends reusing the session, starting a new **master-managed** child, or no further session, with a brief reason. [Session-transfer rules](core/prompting.md#master-managed-session-transfers) prohibit child-to-child delegation and require an explicit owner request for a handover or handback. The [handoff skill](skills/handoff/SKILL.md) separately governs source-controlled repository checkpoints; it does not emit chat transfers.
 
 **Authority:** These rules express user-generic preferences. Projects retain their architecture, product rules, specialist skills, release controls and justified local restrictions. Duplication alone never justifies inclusion.
 
 **Status:** Earlier desktop tests demonstrated explicit traversal of the former eleven-theme baseline; the post-PR-#5 dbt-agentic-framework handoff pilot was owner-reported PASS on 2026-11-03. The 17 November AOS-GOV-013 assessment remains historical evidence. On 18 November, owner-supplied fresh-session screenshots show both Codex and Copilot retrieving the canonical entry and all six mandatory themes, applying Git guidance without a visible additional read, and providing six-part completion on both prompts. Initial retrieval and observable reuse PASS; configured native pointers and operational loading PASS with limitations (global injection not isolated from local discovery). Historical Copilot S4-1 FAIL remains; the exact fixture was not retested. Full specialist-trigger coverage, native handoff-skill discovery, automatic write-back and technical enforcement are unverified. See [provider assurance reconciliation](docs/DESIGN.md#aos-ops-014-provider-assurance-reconciliation). AOS is procedural governance, not a technical security boundary. No downstream rollout or production change is authorised.
+
+**External engineering skills (AOS-GOV-015):** AOS defines portable engineering practices and governs optional provider-native Superpowers invocation using an assessed revision, compatibility conditions and focused scenarios. No new mandatory theme, bundled library, runtime dependency, provider installation or downstream rollout. Native skill invocation and bootstrap compatibility remain unverified by this source change; see [compatibility guidance](guidance/external-skills.md).
 
 ## Focused regression validation
 

@@ -36,6 +36,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-GOV-012` | GOV, governance | Reconcile stale AOS current-state documentation and substantive handoff-template drift against verified repository evidence, preserving historical claims and merge-stable outcomes |
 | `AOS-GOV-013` | GOV, governance | Independently assess actual Codex/Copilot selective instruction loading and authority behaviour in seven read-only scenarios, distinguishing observed client behaviour from prompted compliance and executable enforcement |
 | `AOS-OPS-014` | OPS, operator workflows | Harden executable PowerShell guidance, add minimal deterministic regression validation and reconcile independent-review and provider-assessment records |
+| `AOS-GOV-015` | GOV, governance | Establish governed external engineering skill selection, compatibility and evidence boundaries; assess Superpowers without introducing a runtime dependency |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. Any future work requires separate allocation and authority.
 
@@ -82,3 +83,20 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 **Scope:** I-01–I-04 and M-02–M-04; M-01 withdrawn; owner-directed documentation-only reconciliation of subsequent provider evidence in this package. No downstream changes, provider settings, live AWS, agent execution by this session, protected integration, new skill or new runtime. Deferred audit findings remain unchanged.
 
 **Provider assurance follow-up (18 November 2026):** Both providers visibly retrieved the canonical entry and all six mandatory themes initially, then applied Git authority guidance without visible additional reads; both supplied six-part reporting on two prompts. Initial retrieval and observable reuse PASS. Native pointer configuration verified; native mechanism accepted with limitations because global versus repository-local discovery was not isolated. Historical Copilot S4-1 FAIL (including recurrence), specialist retrieval gaps, native handoff-skill discovery and automatic write-back remain documented. Technical enforcement NOT VERIFIED and accepted as a residual limitation under decision 47; no runtime denial tests or further full behavioural cycle required. See [dated evidence reconciliation](DESIGN.md#aos-ops-014-provider-assurance-reconciliation). No additional work package allocated.
+
+## External engineering skill integration (2026-11-18)
+
+### AOS-GOV-015 | Governed External Skill Integration and Compatibility
+
+| Attribute | Detail |
+| --- | --- |
+| Objective | Integrate proportionate external engineering capabilities while preserving AOS as provider-neutral governance and project-owned restrictions |
+| Deliverables | Canonical selection rule and portable practices; pinned compatibility/activation matrix for 15 Superpowers skills; guarded provider guidance and six conformance scenarios; durable record reconciliation |
+| Dependencies | AOS-OPS-014 merged baseline, owner-directed scoped AOS feature branch, existing regression validator |
+| Unlocks | Optional contextually relevant external engineering skills and a separately authorised downstream pilot |
+| Priority / relative cost / effort | P1 / Low / Small–Medium |
+| Primary risk | Native bootstrap, transitive workflows or delegation silently bypass AOS authority and proportionality |
+| Exit criteria | Focused source compatibility and consistency review, existing repository regression validation, owner-controlled integration; native conformance reported separately according to actual evidence |
+| Implementation and evidence | Source policy and compatibility guidance implemented 2026-11-18; 15 skill instructions inspected at pinned v7.0.2 revision; V01–V06 defined. [Compatibility and evidence boundaries](../guidance/external-skills.md). Native invocation, bootstrap precedence and independent reviewer capability NOT VERIFIED for Codex/Copilot. Repository validation evidence belongs to actual checks on the implementation revision; no provider execution or owner acceptance inferred. |
+
+**Scope:** AOS documentation only, no library copy/fork, new mandatory theme, runtime, validator/workflow changes, installation, provider configuration, unauthorised delegation, downstream rollout, protected merge or production action. AOS-OPS-014 provider assurance and audit dispositions remain unchanged. Any downstream pilot or material upgrade/configuration decision requires its own authority.

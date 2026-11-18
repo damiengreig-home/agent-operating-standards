@@ -9,3 +9,5 @@ This `handoff` skill owns **repository checkpoint maintenance**, not chat sessio
 Skill discovery is provider-specific and **not** guaranteed by a Markdown link. Verify an installed client's discovery, invocation and write-back behaviour before claiming multi-provider acceptance. Do not copy this skill into every repository merely to simulate universal loading.
 
 Specialist dbt, data-platform, observability, website and editorial skills remain with their owning projects. Discover and load contextually, not universally. Duplicates alone are not inclusion evidence.
+
+Externally maintained engineering skills (initially `obra/superpowers`) are referenced through the [external skill integration guidance](../guidance/external-skills.md), not copied into this directory. Discover/invoke only compatible, applicable skills in an authorised provider environment; the AOS engineering practices do not require their installation.
