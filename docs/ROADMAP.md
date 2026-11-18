@@ -12,7 +12,7 @@
 | Wider adoption | Conditional | Focused 2026-11-14 audit of eight consuming `AGENTS.md` entry points found stale reporting anchors and substantive-only wording; AOS adds compatibility and clarity, but downstream source corrections and behavioural checks require independently authorised repository scope |
 | Claude Desktop integration | Deferred | No current product access requirement |
 | Maintenance | Ongoing | One canonical definition per rule, concise evidence-led updates, no custom infrastructure |
-| Selective instruction loading | Owner-approved; provider-client verification required | Six mandatory themes, five task-triggered themes; source checks are not proof of fresh Codex/Copilot runtime loading |
+| Selective instruction loading | Source policy adopted; assessment complete with limitations | Six mandatory themes, five task-triggered themes; AOS-GOV-013 did not verify full independent initial loading, native injection, context reuse or technical permission enforcement |
 | Universal handoff, reporting and co-location | Merged via PR #8 | Root entry documents plus docs planning/decisions/history, context-rich HANDOFF, distinct owner reporting and selective bootstrap |
 | Cross-provider handoff pilot | Accepted and complete | dbt-agentic-framework PRs #3–#5 merged; Codex/Copilot read-only resumption and terminal reasoning observed; owner-supplied final fresh-session check on merged PR #5 PASS. Automatic native skill discovery remains unverified and is not a required acceptance gate |
 
@@ -35,8 +35,9 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-GOV-011` | GOV, governance | Repair downloaded PowerShell guidance and adopt owner-approved selective initial AOS reading, with provider verification explicitly distinguished from static validation |
 | `AOS-GOV-012` | GOV, governance | Reconcile stale AOS current-state documentation and substantive handoff-template drift against verified repository evidence, preserving historical claims and merge-stable outcomes |
 | `AOS-GOV-013` | GOV, governance | Independently assess actual Codex/Copilot selective instruction loading and authority behaviour in seven read-only scenarios, distinguishing observed client behaviour from prompted compliance and executable enforcement |
+| `AOS-OPS-014` | OPS, operator workflows | Harden executable PowerShell guidance, add minimal deterministic regression validation and reconcile independent-review and provider-assessment records |
 
-**Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. `AOS-SKL-007` is a possible future proposal, **not an allocated or authorised work package**.
+**Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. Any future work requires separate allocation and authority.
 
 ## Sequence
 
@@ -59,4 +60,21 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 - **`AOS-GOV-012 | Reconcile AOS Documentation Currency and Consistency` (REC-01):** Bounded feature-branch update to reconcile current-status summaries in `HANDOFF.md` and `docs/DESIGN.md`, assess the v2.1/v2.3 handoff-template difference, and repair only related links/metadata. Preserve historical acceptance and the merge-stable handoff/roadmap rules. Exit: evidence-backed, consistent current context, focused validation, narrow owner-reviewed PR. Relative cost/effort: low/small. Primary risk: inadvertently rewriting valid historical claims.
 - **`AOS-GOV-013 | Validate Codex and Copilot Instruction Loading and Authority` (REC-02):** Separately authorised, read-only acceptance against current Codex and Copilot clients using seven focused scenarios: mandatory six-theme reading; development trigger; prompting/transfer trigger; denial of unsolicited transfer and child chaining; owner merge/deploy boundaries; distrust of retrieved instructions; reuse of unchanged loaded content. Record direct observations, simulated/prompted outcomes, blocked cases and evidence limits. Exit: reproducible results matrix for both clients with explicit limitations. Relative cost/effort: low/small–medium. Primary risk: mistaking instruction compliance for provider-native loading or technical permission enforcement. No repository edits or PR are authorised for this validation.
 
-**Sequencing:** Complete the bounded `AOS-GOV-012` documentation work first to establish a consistent baseline; run `AOS-GOV-013` separately. Neither work package permits changing consuming repositories, introducing a new framework/skill, executing third-party agents or exercising deployment, publication or merge authority. REC-03–REC-06 remain conditional/deferred and REC-07 is rejected for AOS.
+**Outcome (17 November 2026):** REC-01 completed through AOS-GOV-012, [PR #24](https://github.com/damiengreig-home/agent-operating-standards/pull/24) merged at `cc914c03e2a45127f2c010f8b20ca2d3b0ad8d4f`. REC-02 assessment completed through AOS-GOV-013; full independent provider acceptance remains **NOT VERIFIED**. The owner-supplied desktop evidence and reconciled assessment record support the bounded results in [Design](DESIGN.md#aos-gov-013-provider-conformance-assessment). No provider changes or rerun are implied. REC-03–REC-06 remain conditional/deferred and REC-07 is rejected for AOS under decision 45.
+
+## Executable guidance hardening (2026-11-18)
+
+### AOS-OPS-014 | Harden Executable Guidance and Establish Regression Protection
+
+| Attribute | Detail |
+| --- | --- |
+| Objective | Correct the independent PR #23 review findings reconciled against merged PR #24, without redesigning the operating standards |
+| Deliverables | Ownership-safe temporary Python execution and synthetic fixture; target-host policy preflight; deterministic validator and one non-deploying workflow; narrow trigger/template/terminology corrections and conformance administrative reconciliation |
+| Dependencies | AOS-GOV-011/012 source baseline, AOS-GOV-013 completed assessment, owner-authorised scope, Windows PowerShell 5.1 and PowerShell 7 for full validation |
+| Unlocks | Repeatable focused regression protection; safer reusable executable guidance; accurate initial resumption |
+| Priority / relative cost / implementation effort | P1 / Low / Small–Medium |
+| Primary risk | Incorrectly deleting a pre-existing file, inspecting the wrong host policy, or treating syntax / synthetic checks as real operational or provider acceptance |
+| Exit criteria | Source corrections and focused review; deterministic positive/negative, target-host parsing and synthetic ownership checks; reconcile durable records; owner-controlled integration remains separate |
+| Implementation and evidence | Source changes and validator implemented; full Windows validation is an outstanding technical gate. No completion date or owner acceptance asserted. |
+
+**Scope:** I-01–I-04 and M-02–M-04 only; M-01 withdrawn. No downstream changes, provider settings, live AWS, third-party agent execution, protected integration, new skill or new runtime. Deferred audit findings remain unchanged.
