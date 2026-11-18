@@ -75,6 +75,8 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 | Priority / relative cost / implementation effort | P1 / Low / Small–Medium |
 | Primary risk | Incorrectly deleting a pre-existing file, inspecting the wrong host policy, or treating syntax / synthetic checks as real operational or provider acceptance |
 | Exit criteria | Source corrections and focused review; deterministic positive/negative, target-host parsing and synthetic ownership checks; reconcile durable records; owner-controlled integration remains separate |
-| Implementation and evidence | Source changes and validator implemented; full Windows validation is an outstanding technical gate. No completion date or owner acceptance asserted. |
+| Implementation and evidence | Implemented and validated on 2026-11-18 (AWST); [Windows regression run](https://github.com/damiengreig-home/agent-operating-standards/actions/runs/44238685207) PASS against `4c25e7b02f268d1ae0845011135871591192de82`: 27 Markdown files; PowerShell 5.1 five parser inputs, PowerShell 7 two; malformed-input rejection on both; source fidelity, exclusive-create collision byte preservation, owned cleanup, native exit 7 and dependent-step suppression. Owner integration is independently verified, not inferred. |
+
+**Validation boundary:** Initial CI detected a Windows PowerShell 5.1 JSON batch-shape defect; the corrected object-envelope transport and mixed positive/negative syntax fixture passed the full run above. Parsing does not establish live AWS, downloaded-script or provider-runtime safety. Full provider acceptance remains NOT VERIFIED, including the unresolved Copilot S4-1 reporting deviation.
 
 **Scope:** I-01–I-04 and M-02–M-04 only; M-01 withdrawn. No downstream changes, provider settings, live AWS, third-party agent execution, protected integration, new skill or new runtime. Deferred audit findings remain unchanged.
