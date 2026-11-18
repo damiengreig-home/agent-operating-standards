@@ -165,7 +165,7 @@ For owner-executable AWS procedures, including read-only resource inspection, id
 
 - For **substantial multiline Python**, especially source containing quotes, nested strings, replacement templates or generated code, **prefer a temporary BOM-free UTF-8 `.py` file executed by path**. Do not forward such text via `python -c $variable` unless that exact form has been verified in the supported environment. Simple one-line `-c` commands remain acceptable when reliably quoted. In MKE-QA-007, multiline `-c` lost embedded quotation marks and produced a Python `SyntaxError`; the temporary-file correction succeeded. This is an observed case, not proof that every `-c` invocation fails.
 - Use a **single-quoted PowerShell here-string** for literal source; avoid additional escaping or interpolation. Preserve backslashes, single/double quotes, nested Python triple quotes, indentation and Unicode. Choose the Python interpreter explicitly, and never depend on an earlier command block's variables.
-- Use a uniquely named temporary file with **exclusive creation** so another file cannot be silently overwritten. Write UTF-8 **without BOM**, invoke the interpreter using `&`, capture `$LASTEXITCODE` immediately, propagate failure, and delete the temporary file in `finally` for success and failure. Do not report success after a Python syntax, patch or test failure. Use a repository script instead of a temporary file when the script is a maintained project artefact.
+- Use a uniquely named temporary file with **exclusive creation** so another file cannot be silently overwritten. Write UTF-8 **without BOM**, invoke the interpreter using `&`, capture `$LASTEXITCODE` immediately, propagate failure, and delete the temporary file in `finally` for success and failure **only after this invocation successfully created it**. A failed exclusive open must never authorise deletion of an existing file. Do not report success after a Python syntax, patch or test failure. Use a repository script instead of a temporary file when the script is a maintained project artefact.
 
 Copy this complete Windows PowerShell 5.1 pattern, replacing `C:\Path\To\Repository` and `python` with the verified directory and interpreter (for example an explicit virtual-environment executable). The example creates only a temporary file, prints one value and deletes the file.
 
@@ -185,105 +185,51 @@ print(text)
 print(nested)
 '@
 
-    $temporaryPath = Join-Path -Path ([System.IO.Path]::GetTempPath()) -ChildPath ([System.IO.Path]::GetRandomFileName() + '.py')
-    $stream = $null
-    try {
-        $stream = [System.IO.File]::Open(
-            $temporaryPath,
-            [System.IO.FileMode]::CreateNew,
-            [System.IO.FileAccess]::Write,
-            [System.IO.FileShare]::None
-        )
-        $writer = [System.IO.StreamWriter]::new(
-            $stream,
-            [System.Text.UTF8Encoding]::new($false)
-        )
+    # AOS-SYNTHETIC-SHARED-BEGIN
+    function Invoke-AosTemporaryPython([string] $python, [string] $path, [string] $source) {
+        $stream = $null
+        $created = $false
         try {
-            $writer.Write($source)
+            $stream = [System.IO.File]::Open(
+                $path,
+                [System.IO.FileMode]::CreateNew,
+                [System.IO.FileAccess]::Write,
+                [System.IO.FileShare]::None
+            )
+            $created = $true
+            $writer = [System.IO.StreamWriter]::new(
+                $stream,
+                [System.Text.UTF8Encoding]::new($false)
+            )
+            try { $writer.Write($source) }
+            finally { $writer.Dispose(); $stream = $null }
+
+            & $python $path
+            $exitCode = $LASTEXITCODE
+            if ($exitCode -ne 0) {
+                throw "Python execution failed (exit $exitCode)."
+            }
         }
         finally {
-            $writer.Dispose()
-            $stream = $null
+            if ($null -ne $stream) { $stream.Dispose() }
+            if ($created -and (Test-Path -LiteralPath $path)) {
+                Remove-Item -LiteralPath $path -Force -ErrorAction Stop
+            }
         }
+    }
+    # AOS-SYNTHETIC-SHARED-END
 
-        & $python $temporaryPath
-        $pythonExitCode = $LASTEXITCODE
-        if ($pythonExitCode -ne 0) {
-            throw "Python execution failed (exit $pythonExitCode)."
-        }
-        Write-Output 'Python execution succeeded.'
-    }
-    finally {
-        if ($null -ne $stream) { $stream.Dispose() }
-        if (Test-Path -LiteralPath $temporaryPath) {
-            Remove-Item -LiteralPath $temporaryPath -Force
-        }
-    }
+    $temporaryPath = Join-Path -Path ([System.IO.Path]::GetTempPath()) -ChildPath ([System.IO.Path]::GetRandomFileName() + '.py')
+    Invoke-AosTemporaryPython $python $temporaryPath $source
+    Write-Output 'Python execution succeeded.'
 }
 ```
 
 A collision from exclusive creation **must fail rather than overwrite**. Do not retry a potentially mutating script automatically. When editing repository Python source, first check the expected source pattern (including uniqueness) before replacement; compile the generated text before writing where practical. `compile()` checks syntax only, **not behaviour**. Keep patch-application results distinct from test results, and check each native command's exit code before another native invocation overwrites `$LASTEXITCODE`.
 
-**Owner-executable PowerShell 5.1 regression check:** Run the block below in Windows PowerShell 5.1 with `python` available on `PATH` (or substitute the verified interpreter path). It creates temporary files only, verifies the input byte encoding and collision protection, executes a successful source-fidelity assertion, checks a deliberate Python failure's actual exit status and asserts cleanup after both executions. The helper is deliberately local to this block.
+**Owner-executable PowerShell 5.1 regression check:** The [maintained synthetic fixture](../tests/temporary-file-ownership.ps1), invoked by the [repository validator](../scripts/validate.py), checks source fidelity, BOM-free encoding, successful cleanup, a deliberately pre-existing file's exact byte preservation, non-zero Python exit propagation, cleanup on failure and suppression of dependent work. The helper in the fixture must match the example above; the validator compares the marked source without executing extracted Markdown commands. The fixture creates only exclusively owned temporary files and runs synthetic Python, not owner workloads.
 
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    $python = 'python'
-    $null = Get-Command -Name $python -ErrorAction Stop
-
-    function Invoke-PythonFixture([string] $source, [int] $expectedExit) {
-        $path = Join-Path ([System.IO.Path]::GetTempPath()) ([System.IO.Path]::GetRandomFileName() + '.py')
-        $stream = $null
-        $exitCode = $null
-        try {
-            $stream = [System.IO.File]::Open($path, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)
-            $writer = [System.IO.StreamWriter]::new($stream, [System.Text.UTF8Encoding]::new($false))
-            try { $writer.Write($source) }
-            finally { $writer.Dispose(); $stream = $null }
-
-            $bytes = [System.IO.File]::ReadAllBytes($path)
-            if ($bytes.Length -ge 3 -and $bytes[0] -eq 239 -and $bytes[1] -eq 187 -and $bytes[2] -eq 191) {
-                throw 'Unexpected UTF-8 BOM'
-            }
-            $collisionRejected = $false
-            try {
-                $duplicate = [System.IO.File]::Open($path, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)
-                $duplicate.Dispose()
-            }
-            catch [System.IO.IOException] { $collisionRejected = $true }
-            if (-not $collisionRejected) { throw 'Exclusive-create collision not rejected' }
-
-            & $python $path
-            $exitCode = $LASTEXITCODE
-            if ($exitCode -ne $expectedExit) {
-                throw "Expected Python exit $expectedExit, received $exitCode"
-            }
-        }
-        finally {
-            if ($null -ne $stream) { $stream.Dispose() }
-            if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force }
-            if (Test-Path -LiteralPath $path) { throw 'Temporary file cleanup failed' }
-        }
-    }
-
-    $success = @'
-text = "Double quotes, 'single quotes', backslash \\, Unicode café"
-nested = """Triple-quoted:
-    indentation survives
-"""
-assert "'single quotes'" in text
-assert "café" in text
-assert "\\" in text
-assert nested.splitlines()[1] == "    indentation survives"
-'@
-    Invoke-PythonFixture $success 0
-    Invoke-PythonFixture 'raise SystemExit(7)' 7
-    Write-Output 'PASS: source fidelity, BOM-free encoding, collision protection, exit handling and both cleanups'
-}
-```
-
-**Acceptance evidence:** The MKE-QA-007 owner-reported recovery applied the intended patch and passed 22/22 tests, with `git diff --check` passing. That observation does not establish execution of the generic example above. On a Windows PowerShell 5.1 host, validate source fidelity (single/double/triple quotes, backslashes, indentation and Unicode), deliberate non-zero Python failure, cleanup on both paths and exclusive-create collision behaviour. Record host/runtime versions and actual results; without that host test, label the example **static-reviewed, runtime acceptance outstanding**.
+**Acceptance evidence:** The MKE-QA-007 owner-reported recovery applied the intended patch and passed 22/22 tests, with `git diff --check` passing. That observation does not establish execution of the generic example above. On a Windows PowerShell 5.1 host, use the maintained synthetic fixture to validate source fidelity, deliberate non-zero Python failure, owned cleanup on both paths, preservation of pre-existing files and dependent-step suppression. Record host/runtime versions and actual results; without that host test, label the example **static-reviewed, runtime acceptance outstanding**.
 
 ### Structured data and subprocess boundaries
 
@@ -303,14 +249,15 @@ assert nested.splitlines()[1] == "    indentation survives"
 **Mandatory pre-delivery review gate (AOS-OPS-008):** Apply this checklist **before producing an owner-executable command block** for every downloaded or ZIP-extracted `.ps1`, including scripts created by the agent. Do not rely on a link, a later apology, the script's embedded checks or the downstream repository remembering this rule.
 
 1. **Verify trust:** Identify source and delivery mechanism, ask the owner to inspect the actual downloaded script, supply/check an independent raw-file SHA-256 where available, and identify the concrete action authorised. A matching checksum proves byte identity, not safety or permission.
-2. **Resolve host and policy:** Use `powershell.exe` for the Windows PowerShell 5.1 baseline or `pwsh.exe` when PowerShell 7 is explicitly confirmed and required. Inspect `Get-ExecutionPolicy -List` if signature enforcement is relevant. An enforced `MachinePolicy` or `UserPolicy` that prohibits the chosen method is a **stop condition**, never a reason to defeat Group Policy.
-3. **Use a deliberate new-process invocation:** For the verified, inspected and authorised script, provide `powershell.exe -NoProfile -ExecutionPolicy Bypass -File ...` or the corresponding confirmed `pwsh.exe -NoProfile -ExecutionPolicy Bypass -File ...` in **every executable audit/preview and apply example**. Do **not** leave `& $script`, `./script.ps1`, dot-sourcing, a bare `-File` or a permanent `Set-ExecutionPolicy` change as the sole execution route. The switch is **process-scoped only**, not proof of safety, bypass of enforced organisational policy or a privilege increase.
+2. **Resolve host and policy:** Select the actual application executable (`powershell.exe` for Windows PowerShell 5.1, or `pwsh.exe` for confirmed PowerShell 7). Resolve its path, invoke that exact executable for read-only version and execution-policy inspection with `-NoProfile -NonInteractive -Command`, and immediately check its native exit code. Establish the target host's version and effective policy, including both `MachinePolicy` and `UserPolicy`, in the same user and execution environment as the intended invocation. Do not substitute policy output from the calling shell. Missing, ambiguous or failed preflight is a **stop condition**. An enforced policy is never grounds to defeat Group Policy or enterprise restrictions.
+3. **Use the applicable approved invocation route:** Decisions 37 and 41 require the deliberate new-process `powershell.exe -NoProfile -ExecutionPolicy Bypass -File ...` (or confirmed `pwsh.exe` equivalent) for verified, inspected and authorised downloaded scripts when this process-scoped route is permitted. Use the same resolved executable as in the preflight. Do not use this route when either Group Policy scope is defined or any enterprise restriction disallows it. If an organisation-approved signed or otherwise policy-compliant execution route applies, explicitly document that route, verify its signing/trust and policy prerequisites, and invoke the selected host without circumventing those restrictions (for example, a verified signed script under the existing effective policy with `-NoProfile -File`). Never fall back to a bare script call, dot-sourcing, permanent policy changes or unapproved elevation. A process-scoped switch is not proof of safety, permission to defeat organisational policy or a privilege increase.
 4. **Preserve the operation boundary:** If the script implements an audit-by-default mode, use its actual audit invocation. Only show `-WhatIf` if it supports that switch. Separate read-only inspection from mutation, require the applicable owner authority for apply, and do not automatically chain them after one download.
 5. **Propagate errors:** Invoke external `powershell.exe`/`pwsh.exe` through a self-contained guarded PowerShell block, capture `$LASTEXITCODE` immediately after each native invocation, and stop on non-zero exit. A command blocked before execution has performed **no audit or apply**; do not print a manual PASS or run subsequent steps as though it succeeded.
-6. **Final output check:** Re-read each proposed runnable command block before sending. Confirm host, source, hash, policy/least-privilege boundary, `-NoProfile`, process-scoped `-ExecutionPolicy`, exact script path and arguments, immediate `$LASTEXITCODE`, clear stage separation and no unconditional success text. If the host/policy or script origin is unresolved, supply a read-only diagnostic instead of an executable mutation command.
+6. **Final output check:** Re-read each proposed runnable command block before sending. Confirm host, source, hash, policy/least-privilege boundary, `-NoProfile`, the approved process-scoped route or independently established compliant route, exact script path and arguments, immediate `$LASTEXITCODE`, clear stage separation and no unconditional success text. If the host/policy or script origin is unresolved, supply a read-only diagnostic instead of an executable mutation command.
 
-**PowerShell 7 read-only example (only after confirming PowerShell 7 is installed and appropriate):** This deliberately stops until the operator replaces the placeholder with a trusted, independently supplied SHA-256 and inspects the downloaded script. It assumes the script's documented default behaviour is read-only. The example does **not** authorise any apply operation.
+**PowerShell 7 read-only example (only after confirming PowerShell 7 is installed and appropriate):** This deliberately stops until the operator replaces the placeholder with a trusted, independently supplied SHA-256 and inspects the downloaded script. Confirm that the process-scoped trusted-script route is permitted under all applicable enterprise restrictions before running this example. It assumes the script's documented default behaviour is read-only. The example does **not** authorise any apply operation.
 
+<!-- aos-powershell-host: 7 -->
 ```powershell
 & {
     $ErrorActionPreference = 'Stop'
@@ -322,22 +269,42 @@ assert nested.splitlines()[1] == "    indentation survives"
     if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
         throw 'Downloaded script is missing; inspect and verify its origin first.'
     }
-    $null = Get-Command -Name 'pwsh.exe' -ErrorAction Stop
+    $hostExe = (Get-Command -Name 'pwsh.exe' -CommandType Application -ErrorAction Stop).Source
     $actual = (Get-FileHash -LiteralPath $scriptPath -Algorithm SHA256).Hash
     if ($actual -ine $trustedSha256) { throw 'Downloaded script checksum mismatch.' }
-    $enforced = @(Get-ExecutionPolicy -List | Where-Object {
-        $_.Scope -in @('MachinePolicy', 'UserPolicy') -and
-        $_.ExecutionPolicy -ne 'Undefined'
-    })
-    if ($enforced.Count -gt 0) {
+    $policyProbe = @'
+$ErrorActionPreference = 'Stop'
+[pscustomobject]@{
+    Major = $PSVersionTable.PSVersion.Major
+    Minor = $PSVersionTable.PSVersion.Minor
+    Edition = $PSVersionTable.PSEdition
+    MachinePolicy = [string](Get-ExecutionPolicy -Scope MachinePolicy)
+    UserPolicy = [string](Get-ExecutionPolicy -Scope UserPolicy)
+    EffectivePolicy = [string](Get-ExecutionPolicy)
+} | ConvertTo-Json -Compress
+'@
+    $policyOutput = @(& $hostExe -NoProfile -NonInteractive -Command $policyProbe)
+    $policyExit = $LASTEXITCODE
+    if ($policyExit -ne 0) { throw "Target-host policy preflight failed (exit $policyExit)." }
+    $policy = ($policyOutput -join [Environment]::NewLine) | ConvertFrom-Json -ErrorAction Stop
+    $validPolicies = @('Undefined', 'Restricted', 'AllSigned', 'RemoteSigned', 'Unrestricted', 'Bypass', 'Default')
+    if ($policy.Major -ne 7 -or $policy.Edition -ne 'Core' -or
+        $policy.MachinePolicy -notin $validPolicies -or $policy.UserPolicy -notin $validPolicies -or
+        $policy.EffectivePolicy -notin $validPolicies) {
+        throw 'Target-host version or policy evidence is missing or unexpected.'
+    }
+    if ($policy.MachinePolicy -ne 'Undefined' -or $policy.UserPolicy -ne 'Undefined') {
         throw 'An organisation-enforced policy applies; confirm the approved signed/compliant route.'
     }
-    & pwsh.exe -NoProfile -ExecutionPolicy Bypass -File $scriptPath
+    # Proceed only when the process-scoped trusted-script route is organisation-approved.
+    & $hostExe -NoProfile -ExecutionPolicy Bypass -File $scriptPath
     $exitCode = $LASTEXITCODE
     if ($exitCode -ne 0) { throw "Read-only script audit failed (exit $exitCode)." }
     Write-Output 'PASS: Approved read-only script invocation completed.'
 }
 ```
+
+For Windows PowerShell 5.1 use the resolved `powershell.exe` application and require `Major = 5`, `Minor = 1`, and `Edition = Desktop` in the same target-host probe. Reconfirm the approved method for the effective policy and applicable organisational requirements; a successful probe alone is not permission to execute a script.
 
 **Separately authorised apply:** If, and only if, the inspected script documents an `-Apply` mode and the owner has explicitly authorised that exact mutation, construct a **new self-contained** invocation repeating all source, checksum, host, policy and exit-code checks above, with the separately authorised `-Apply` argument. Never append an apply call to the audit block, reuse prior variables as proof of trust, or treat a successful read-only audit as proof that a mutation happened. For Windows PowerShell 5.1, use the established `powershell.exe` host, not `pwsh.exe` without confirmation.
 

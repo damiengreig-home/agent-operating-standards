@@ -1,0 +1,18 @@
+name: Validate AOS guidance
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate guidance and synthetic safety fixtures
+        shell: pwsh
+        run: python scripts/validate.py
