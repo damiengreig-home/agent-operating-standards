@@ -198,7 +198,9 @@ if ($expectedHost -eq '5.1') {
 elseif ($PSVersionTable.PSVersion.Major -ne 7 -or $PSVersionTable.PSEdition -ne 'Core') {
     throw 'PowerShell 7 parser is required.'
 }
-$items = @([Console]::In.ReadToEnd() | ConvertFrom-Json -ErrorAction Stop)
+$payload = [Console]::In.ReadToEnd() | ConvertFrom-Json -ErrorAction Stop
+if ($null -eq $payload.items) { throw 'Missing parser input items.' }
+$items = @($payload.items)
 $failed = $false
 foreach ($item in $items) {
     $source = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($item.source))
@@ -222,7 +224,7 @@ def parse_powershell(executable, host, items):
     command = base64.b64encode(PARSER.replace("HOST_VERSION", host).encode("utf-16-le")).decode("ascii")
     return subprocess.run(
         [executable, "-NoProfile", "-NonInteractive", "-EncodedCommand", command],
-        input=json.dumps(payload), text=True, encoding="utf-8", errors="replace",
+        input=json.dumps({"items": payload}), text=True, encoding="utf-8", errors="replace",
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=60, check=False,
     )
 
@@ -288,13 +290,16 @@ def main():
         if not examples:
             print(f"FAIL: no PowerShell examples for host {host}", file=sys.stderr)
             return 1
-        negative = parse_powershell(executable, host, [("synthetic-invalid", "if (")])
-        if negative.returncode != 1 or "synthetic-invalid:" not in negative.stdout:
+        negative = parse_powershell(executable, host, [("synthetic-valid", "$value = 1"),
+                                                    ("synthetic-invalid", "if (")])
+        if (negative.returncode != 1 or "synthetic-invalid:" not in negative.stdout
+                or "synthetic-valid:" in negative.stdout):
             print(f"FAIL: malformed PowerShell negative fixture not detected by {host}: {negative.stdout}", file=sys.stderr)
             return 1
         positive = parse_powershell(executable, host, examples)
         print(positive.stdout.strip())
-        if positive.returncode != 0:
+        if positive.returncode != 0 or f", examples {len(examples)}" not in positive.stdout:
+            print(f"FAIL: incomplete or unsuccessful parser results for {host}", file=sys.stderr)
             return 1
         print(f"PASS: malformed PowerShell rejected by {host}")
     # Only the dedicated maintained synthetic test is executed. No Markdown
