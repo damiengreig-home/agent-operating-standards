@@ -18,7 +18,7 @@
 - [Architecture and technical decision-making](architecture.md) — **task-triggered** for consequential technical design and architecture decisions
 - [Knowledge and evidence](knowledge-evidence.md) — **task-triggered** for evidence-sensitive research, diagnosis and external-system claims
 
-**External skill selection:** Apply the [external skill rule](agent-behaviour.md#external-engineering-skills) for substantive engineering work or when an external skill is requested or surfaced. Consult [the compatibility guidance](../guidance/external-skills.md) before invoking an external engineering skill, including when a provider bootstrap recommends it. This is a targeted guidance read, not a seventh mandatory theme or an installation requirement.
+**External skill selection:** Apply the [external skill rule](agent-behaviour.md#external-engineering-skills) for substantive engineering work or when an external skill is requested or surfaced. Consult [the compatibility guidance](../guidance/external-skills.md) before invoking an external engineering skill, including when a provider bootstrap recommends it. This is a targeted guidance read, not a seventh mandatory theme or an installation requirement. The guidance supports assessed local Git source as a fallback without native skills or GitHub connectivity.
 
 **Always-on Markdown authoring rule:** Before authoring or editing Markdown, consult the canonical [development working standards](development.md#working-standards), including the universally applicable table-formatting requirement. This trigger also applies to documentation-only work and does not require the other unrelated specialist themes.
 

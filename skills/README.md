@@ -10,4 +10,4 @@ Skill discovery is provider-specific and **not** guaranteed by a Markdown link. 
 
 Specialist dbt, data-platform, observability, website and editorial skills remain with their owning projects. Discover and load contextually, not universally. Duplicates alone are not inclusion evidence.
 
-Externally maintained engineering skills (initially `obra/superpowers`) are referenced through the [external skill integration guidance](../guidance/external-skills.md), not copied into this directory. Discover/invoke only compatible, applicable skills in an authorised provider environment; the AOS engineering practices do not require their installation.
+Externally maintained engineering skills (initially `obra/superpowers`) are referenced through the [external skill integration guidance](../guidance/external-skills.md), not copied into this directory. Discover/invoke only compatible, applicable skills in an authorised provider environment; use the documented read-only local Git fallback when native discovery is unavailable. The AOS engineering practices do not require installation or network access.

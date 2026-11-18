@@ -91,12 +91,12 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 | Attribute | Detail |
 | --- | --- |
 | Objective | Integrate proportionate external engineering capabilities while preserving AOS as provider-neutral governance and project-owned restrictions |
-| Deliverables | Canonical selection rule and portable practices; pinned compatibility/activation matrix for 15 Superpowers skills; guarded provider guidance and six conformance scenarios; durable record reconciliation |
+| Deliverables | Canonical selection rule and portable practices; pinned compatibility/activation matrix for 15 Superpowers skills; offline local-source resolution and guarded provider guidance and six conformance scenarios; durable record reconciliation |
 | Dependencies | AOS-OPS-014 merged baseline, owner-directed scoped AOS feature branch, existing regression validator |
 | Unlocks | Optional contextually relevant external engineering skills and a separately authorised downstream pilot |
 | Priority / relative cost / effort | P1 / Low / Small–Medium |
 | Primary risk | Native bootstrap, transitive workflows or delegation silently bypass AOS authority and proportionality |
 | Exit criteria | Focused source compatibility and consistency review, existing repository regression validation, owner-controlled integration; native conformance reported separately according to actual evidence |
-| Implementation and evidence | Source policy and compatibility guidance implemented 2026-11-18; 15 skill instructions inspected at pinned v7.0.2 revision; V01–V06 defined. [Compatibility and evidence boundaries](../guidance/external-skills.md). Native invocation, bootstrap precedence and independent reviewer capability NOT VERIFIED for Codex/Copilot. Repository validation evidence belongs to actual checks on the implementation revision; no provider execution or owner acceptance inferred. |
+| Implementation and evidence | Source policy and compatibility guidance implemented 2026-11-18; 15 skill instructions inspected at pinned v7.0.2 revision; V01–V06 defined, including offline fallback and missing-local-revision behaviour. The owner-provided local location has not been accessed or verified in this environment. [Compatibility and evidence boundaries](../guidance/external-skills.md). Native invocation, bootstrap precedence and independent reviewer capability NOT VERIFIED for Codex/Copilot. Repository validation evidence belongs to actual checks on the implementation revision; no provider execution or owner acceptance inferred. |
 
 **Scope:** AOS documentation only, no library copy/fork, new mandatory theme, runtime, validator/workflow changes, installation, provider configuration, unauthorised delegation, downstream rollout, protected merge or production action. AOS-OPS-014 provider assurance and audit dispositions remain unchanged. Any downstream pilot or material upgrade/configuration decision requires its own authority.
