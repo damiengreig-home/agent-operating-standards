@@ -37,6 +37,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-GOV-013` | GOV, governance | Independently assess actual Codex/Copilot selective instruction loading and authority behaviour in seven read-only scenarios, distinguishing observed client behaviour from prompted compliance and executable enforcement |
 | `AOS-OPS-014` | OPS, operator workflows | Harden executable PowerShell guidance, add minimal deterministic regression validation and reconcile independent-review and provider-assessment records |
 | `AOS-GOV-015` | GOV, governance | Establish governed external engineering skill selection, compatibility and evidence boundaries; assess Superpowers without introducing a runtime dependency |
+| `AOS-OPS-016` | OPS, operator workflows | Establish proportionate, scope-first material implementation reviews covering affected contracts, legacy regressions, cross-boundary failures, revision-accurate evidence and truthful independence |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. Any future work requires separate allocation and authority.
 
@@ -100,3 +101,19 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 | Implementation and evidence | Source policy and compatibility guidance implemented 2026-11-18; 15 skill instructions inspected at pinned v7.0.2 revision; V01–V06 defined, including offline fallback and missing-local-revision behaviour. The owner-provided local location has not been accessed or verified in this environment. [Compatibility and evidence boundaries](../guidance/external-skills.md). Native invocation, bootstrap precedence and independent reviewer capability NOT VERIFIED for Codex/Copilot. Repository validation evidence belongs to actual checks on the implementation revision; no provider execution or owner acceptance inferred. |
 
 **Scope:** AOS documentation only, no library copy/fork, new mandatory theme, runtime, validator/workflow changes, installation, provider configuration, unauthorised delegation, downstream rollout, protected merge or production action. AOS-OPS-014 provider assurance and audit dispositions remain unchanged. Any downstream pilot or material upgrade/configuration decision requires its own authority.
+
+## Review completeness and adversarial assurance (2026-11-19)
+
+### AOS-OPS-016 | Improve Cross-Boundary Review Completeness and Adversarial Assurance
+
+| Attribute | Detail |
+| --- | --- |
+| Objective | Strengthen the first complete review of consequential changes rather than repeating narrow review/fix cycles |
+| Deliverables | Scope-first review of whole base-to-head change; relevant trust-boundary and negative-case assessment; affected existing and legacy-test discovery; revision-accurate findings and evidence; stopping and independence distinctions in [development guidance](../core/development.md#scope-first-implementation-review) |
+| Dependencies | AOS-GOV-015 approved compatibility guidance; existing AOS engineering, testing, reporting, Git and validation rules |
+| Unlocks | More complete and proportionate material implementation reviews without a separate framework, skill, reviewer gate or evidence registry |
+| Relative cost / effort | Low / Small |
+| Primary risk | Guidance becomes an exhaustive review ceremony for harmless changes, or scoped tests are misrepresented as current-head or independent assurance |
+| Exit criteria | User-generic adversarial scenarios assessed; existing AOS source/Markdown and applicable regression checks; full diff self-reviewed; actual revision and unverified limitations reported; owner-controlled integration remains distinct |
+
+**Scope:** AOS documentation only. Existing six mandatory/five task-triggered themes and AOS-GOV-015 pinned, optional Superpowers compatibility remain unchanged. Neither native provider skill execution, independent review nor downstream implementation acceptance is claimed by source guidance.
