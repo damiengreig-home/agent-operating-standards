@@ -38,6 +38,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-OPS-014` | OPS, operator workflows | Harden executable PowerShell guidance, add minimal deterministic regression validation and reconcile independent-review and provider-assessment records |
 | `AOS-GOV-015` | GOV, governance | Establish governed external engineering skill selection, compatibility and evidence boundaries; assess Superpowers without introducing a runtime dependency |
 | `AOS-OPS-016` | OPS, operator workflows | Establish proportionate, scope-first material implementation reviews covering affected contracts, legacy regressions, cross-boundary failures, revision-accurate evidence and truthful independence |
+| `AOS-OPS-017` | OPS, operator workflows | Close material review impact across callers, runnable examples, fixtures, correction deltas, trust-boundary outputs and affected regression selection without added review ceremony |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. Any future work requires separate allocation and authority.
 
@@ -117,3 +118,19 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 | Exit criteria | User-generic adversarial scenarios assessed; existing AOS source/Markdown and applicable regression checks; full diff self-reviewed; actual revision and unverified limitations reported; owner-controlled integration remains distinct |
 
 **Scope:** AOS documentation only. Existing six mandatory/five task-triggered themes and AOS-GOV-015 pinned, optional Superpowers compatibility remain unchanged. Neither native provider skill execution, independent review nor downstream implementation acceptance is claimed by source guidance.
+
+## Review impact closure and validation coverage (2026-11-19)
+
+### AOS-OPS-017 | Strengthen Review Impact Closure and Validation Coverage
+
+| Attribute | Detail |
+| --- | --- |
+| Objective | Make affected-surface discovery and validation selection demonstrably complete for material contract changes, while retaining the existing scope-first review method |
+| Deliverables | Refine [development guidance](../core/development.md#scope-first-implementation-review) to discover callers, scripts, examples, fixtures and tests beyond changed files; compare the whole base-to-head boundary and the latest correction delta; trace ordinary and metadata disclosures on successful and failed paths; re-scope after late findings; preserve evidence and stopping distinctions |
+| Dependencies | AOS-OPS-016 merged guidance, existing AOS validation and owner-authorised AOS-only implementation |
+| Unlocks | More reliable contract-impact closure and proportionate regression selection without a new review ledger, test matrix, approval stage or reviewer dependency |
+| Relative cost / effort | Low / Small |
+| Primary risk | Repeating existing guidance without improving caller discovery, or adding unbounded testing and falsely treating green selected tests as complete or independent assurance |
+| Exit criteria | Six generic review scenarios reasoned against the source guidance; exact-head AOS validation and material diff inspection; truthful source/test provenance and limitations; owner-controlled PR integration remains separate |
+
+**Scope:** Repository-generic instruction refinement only; no SSDF edits, provider or client configuration, plugin installation, unauthorised delegation, production action, mandatory full-suite expansion or protected merge. AOS-OPS-016 and AOS-GOV-015 governance and authority remain unchanged.
