@@ -6,7 +6,7 @@
 
 The six-part completion requirements below apply at **every prompt completion**, including read-only, advisory and implementation turns. Keep entries proportional to the task; do not treat ordinary completion as a request for a session-transfer artefact.
 
-- Lead with the outcome: completed, partially completed, blocked or proposed.
+- Lead with the outcome: completed, partially completed, blocked or proposed. Begin with the short plain-English explanation below, then retain the six evidence-focused completion items.
 - Identify material changes and affected paths, branch or PR when relevant; avoid a long inventory of routine operations.
 - Report only checks actually run, their results and significant omissions. Separate newly executed validation from earlier evidence and unverified claims.
 - Mention material risks, conflicts, exceptions and any unresolved owner decisions. No invented approvals, dates, test results or deployment confirmations.
@@ -25,7 +25,20 @@ Use the same evidence result to populate the six-part owner-facing report, witho
 
 ## Required completion report, every prompt
 
-At **every prompt completion**, explicitly cover all six items below. Use short labelled bullets or a compact table; combine them for a small task, but do not leave the owner to infer the state. Say **None** or **Not applicable**, with a reason where useful, instead of silently omitting an item. These are **completion requirements**, not an automatic handover or handback.
+### In plain English: what changed and why
+
+Before the six numbered items, give the owner a **succinct, jargon-light explanation** of the real outcome. Keep the explanation **brief, clear and proportionate to the complexity and consequences of the task**, without a fixed word or sentence limit. Cover:
+
+- **What was done?** State what was actually implemented, changed, checked or recommended in terms a non-specialist can understand.
+- **Why was it done?** Identify the problem or requirement and why addressing it matters.
+- **What were the key decisions?** State the most consequential approach, rejected alternative or accepted trade-off when one genuinely occurred. Do not invent a decision for a trivial task.
+- **How was it tested and validated?** Summarise the checks actually performed and their observed result (pass, fail, partial or not run); disclose material untested areas or evidence limitations. Distinguish source review, static validation, executable runtime tests, independent assessment and owner acceptance rather than conflating them.
+- **What does it mean for me?** Explain the practical outcome, benefit and important limitation.
+- **What happens next?** Say whether action, review, approval or further verification remains for the owner; state when nothing further is required. This is a short signpost, not a duplicate task list.
+
+Combine related answers into a compact explanation rather than writing a separate paragraph for every question. Expand only where shortening would obscure a meaningful decision, validation limitation or next action; avoid repetition, routine implementation detail and an overly verbose review. For trivial turns, use a single sentence rather than inventing a design decision or a test. For advisory, read-only, blocked or incomplete work, describe the actual assessment or recommendation and **state that no implementation occurred** where ambiguity would otherwise arise. Distinguish implemented, checked, owner-accepted, integrated and deployed states accurately. Do not turn a test result into a claim of complete assurance. Avoid duplicating technical paths, commands, detailed test logs or PR administration already recorded in the numbered items. When no testing was applicable or performed, say so briefly instead of implying validation. This opening is **not a seventh completion item**, a substitute for evidence or a new handover artefact.
+
+At **every prompt completion**, start with the proportionate plain-English summary above and explicitly cover all six items below. Use short labelled bullets or a compact table; combine them for a small task, but do not leave the owner to infer the state. Say **None** or **Not applicable**, with a reason where useful, instead of silently omitting an item. These are **completion requirements**, not an automatic handover or handback.
 
 1. **Completed:** Identify the tasks delivered and their actual validation evidence. Use existing task/workstream identifiers where available. Distinguish implementation complete, validated, owner accepted, merged and deployed; claim only the stages actually reached.
 2. **Remaining:** Identify unfinished, blocked, deferred or unverified tasks and material dependencies. Separate remaining work within the authorised scope from optional or future work; do not imply that the wider programme is complete because one increment is done.
@@ -50,7 +63,7 @@ The repository's source-controlled `HANDOFF.md` is a **durable operational check
 
 ## Consistent owner-facing output template
 
-For each prompt completion, use these six headings in order. Populate them from verified evidence; concise one-line entries or a compact table are suitable for small tasks. This is the **owner-facing report**, not a replacement for the project's persistent `HANDOFF.md`.
+For each prompt completion, lead with **In plain English** (actual action, rationale, meaningful choice, validation/evidence, practical impact and next action), then use these six headings in order. Populate them from verified evidence; concise one-line entries or a compact table are suitable for small tasks. This is the **owner-facing report**, not a replacement for the project's persistent `HANDOFF.md`.
 
 1. **Completed:** `delivered tasks, actual validation and integration stages`
 2. **Remaining:** `in-scope unfinished items, blockers, dependencies, deferred items`
