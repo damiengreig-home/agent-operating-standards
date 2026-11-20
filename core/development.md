@@ -11,6 +11,7 @@
 - Keep changes focused: avoid opportunistic refactors, cosmetic rewrites and unrelated documentation churn. Leave incidental problems as succinct recommendations unless they block the task.
 - Update documentation and tests when behaviour or its operating contract materially changes, not as an automatic paperwork requirement on every edit.
 - For **every Markdown file**, keep pipe-table headers, delimiter rows and data rows contiguous, with **no blank lines within a table**. Use blank lines only before or after the whole table, not to separate or group table rows.
+- When authoring or materially editing a project-owned `SKILL.md` or provider-scoped instruction file, apply the [tiered frontmatter standard](../guidance/frontmatter.md) for the appropriate file type and its actual discovery mechanism. Ordinary `AGENTS.md`, `CLAUDE.md` and repository-wide Markdown instructions do not acquire a universal frontmatter requirement.
 - Use Australian English for user-facing explanations, narrative documentation, and the names and content of artefacts you create (identifiers, field names, enum values, file names, comments and prose), for example `organisation` and `optimisation`. Keep the original spelling of proper nouns, external product, API, protocol and standard names, quoted material, and any project or audience convention that requires another spelling. Check existing identifiers before renaming, because renaming a public name is a compatibility change.
 
 ## Engineering practices

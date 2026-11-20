@@ -13,6 +13,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Install pinned YAML validation parser
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & python -m pip install --no-input --disable-pip-version-check -r requirements-validation.txt
+          $exitCode = $LASTEXITCODE
+          if ($exitCode -ne 0) { throw "Pinned validation dependency installation failed (exit $exitCode)." }
       - name: Stage pinned PowerShell 7.7.0 for validation
         shell: pwsh
         run: |
