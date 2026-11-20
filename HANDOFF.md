@@ -6,24 +6,24 @@
 ## Project context
 
 - **Purpose / current capabilities:** Provider-neutral user-generic AI-agent operating standards: [six mandatory initial and five task-triggered themes](core/operating-principles.md), portable [scope-first material implementation review and contract-impact closure](core/development.md#scope-first-implementation-review) and [governed optional external skill integration](guidance/external-skills.md). Links do not automatically load instructions.
-- **Architecture / operating model:** Native Codex/Copilot pointers reference the canonical entry; [optional handoff skill](skills/handoff/SKILL.md) maintains the source-controlled checkpoint. [Six-part completion](core/reporting.md#required-completion-report-every-prompt) is separate from owner-requested handover/handback; master → child → master. External skills are assessed, selectively invoked or manually applied from pinned read-only local/remote source, not new authority or mandatory runtime dependencies. Offline local resolution is described in the external skill guidance; actual owner-host access is unverified. The focused validator checks sources and synthetic safety fixtures, not provider permissions.
+- **Architecture / operating model:** Native Codex/Copilot pointers reference the canonical entry; [optional handoff skill](skills/handoff/SKILL.md) maintains the source-controlled checkpoint. [Plain-English completion summary plus six evidence-focused items](core/reporting.md#required-completion-report-every-prompt) is separate from owner-requested handover/handback; master → child → master. External skills are assessed, selectively invoked or manually applied from pinned read-only local/remote source, not new authority or mandatory runtime dependencies. Offline local resolution is described in the external skill guidance; actual owner-host access is unverified. The focused validator checks sources and synthetic safety fixtures, not provider permissions.
 - **Current maturity / consequential constraints:** Historical eleven-theme reading, 2026-11-03 dbt handoff pilot PASS and 17 November AOS-GOV-013 assessment are preserved. Owner-supplied 18 November evidence shows both providers' initial six-theme retrieval and observable reuse PASS, native mechanism PASS WITH LIMITATIONS; technical enforcement NOT VERIFIED, accepted as procedural governance under decision 47. Historical Copilot S4-1 FAIL, specialist retrieval limitations, native handoff skill discovery and automatic write-back remain documented. New external skill native invocation and bootstrap compatibility NOT VERIFIED; see [provider assurance reconciliation](docs/DESIGN.md#aos-ops-014-provider-assurance-reconciliation) and [external skill guidance](guidance/external-skills.md).
 - **Source of context:** [Design](docs/DESIGN.md), [Roadmap](docs/ROADMAP.md), [Decisions](docs/DECISIONS.md), [Change history](docs/CHANGELOG.md).
 
 ## Current execution state
 
 - **Repository:** `damiengreig-home/agent-operating-standards`
-- **Observed at:** 2026-11-19 (Australia/Perth), GitHub remote evidence.
-- **Branch / observed implementation baseline:** Historical starting baseline `main@c1d1e64a8380153ba879c269a4098042b08e51df`, verified before this work package; not a permanent HEAD assertion.
-- **Current or last completed work package:** AOS-OPS-017 | Strengthen Review Impact Closure and Validation Coverage.
+- **Observed at:** 2026-11-20 (Australia/Perth), GitHub remote evidence.
+- **Branch / observed implementation baseline:** Historical starting baseline `main@881a428248fa283e4f679af77e931d061d6d17b5`, verified before this work package; not a permanent HEAD assertion.
+- **Current or last completed work package:** AOS-GOV-018 | Explain Completed Work in Plain English.
 - **Status:** `no-active-work` within implemented source-guidance scope; revision-specific CI and owner acceptance must always be verified from their actual records.
 - **Last contributing agent/session:** GPT-6, AOS session (owner-directed reuse).
 - **Scope and exclusions:** AOS documentation only; no installation, new runtime/skill library, provider settings, delegation, downstream write, protected integration, production or publication authority.
 
 ## Completed and verified
 
-- **Delivered outcome:** [Material review impact closure](core/development.md#scope-first-implementation-review) now makes affected caller, example and fixture discovery explicit, distinguishes base-to-head from correction-delta review, checks successful and failed metadata disclosure, and selects tests from the affected contract rather than changed filenames. It refines, not replaces, [AOS-OPS-016](docs/ROADMAP.md#aos-ops-016--improve-cross-boundary-review-completeness-and-adversarial-assurance); [AOS-OPS-017 allocation and boundaries](docs/ROADMAP.md#aos-ops-017--strengthen-review-impact-closure-and-validation-coverage). Prior AOS-GOV-015 skill compatibility and authority remain unchanged.
-- **Validation and acceptance:** Starting `main@c1d1e64a8380153ba879c269a4098042b08e51df` and predecessor AOS PR #27 merge verified on 2026-11-19; generic scenarios are assessed through source reasoning, not executed client behaviour. Verify actual checks for the exact current source revision; earlier OPS-016 CI and static scenarios alone do not establish OPS-017 validation. No SSDF testing, native Codex/Copilot skill execution or independent reviewer is claimed; provider-native conformance and V01–V06 remain NOT VERIFIED.
+- **Delivered outcome:** [Owner-facing reporting](core/reporting.md#in-plain-english-what-changed-and-why) now requires a short, accessible description of actual action, reason, material decision and practical effect ahead of the six unchanged evidence-focused items. The rule is proportionate to the task and does not call an advisory answer an implementation. [AOS-GOV-018 scope](docs/ROADMAP.md#aos-gov-018--explain-completed-work-in-plain-english) adds no seventh item or transfer artefact. Prior AOS-OPS-017 review methods and AOS-GOV-015 skill compatibility and authority remain unchanged.
+- **Validation and acceptance:** Starting `main@881a428248fa283e4f679af77e931d061d6d17b5` verified on 2026-11-20; source guidance changes were prepared for focused review. Verify checks and PR/merge state against the exact current revision; this checkpoint makes no claim of provider-native execution or independent acceptance. Earlier AOS-OPS-017 evidence is historical, not new testing of AOS-GOV-018. Native provider conformance and V01–V06 remain NOT VERIFIED.
 
 ## Remaining work and dependencies
 
@@ -34,14 +34,14 @@
 
 ## Consequential decisions and authority
 
-- **Constraints and rationale affecting resumption:** Decisions 37/41 (trusted PowerShell invocation), 40 (explicit transfers), 42 (merge-stable records), 44 (six-plus-five), 45–47 (bounded audit and procedural assurance), 48 (external capability integration) in [decision register](docs/DECISIONS.md). AOS-OPS-016 is a scoped methodology refinement, not a new authority or separate acceptance decision.
+- **Constraints and rationale affecting resumption:** Decisions 37/41 (trusted PowerShell invocation), 40 (explicit transfers), 42 (merge-stable records), 44 (six-plus-five), 45–47 (bounded audit and procedural assurance), 48 (external capability integration) and 49 (plain-English lead) in [decision register](docs/DECISIONS.md). AOS-GOV-018 refines owner communication, not Git, evidence, provider or session authority.
 - **Owner questions / approvals:** No unresolved design decision within the source scope. This checkpoint asserts no owner acceptance or integration decision.
 - **Current permission boundaries:** No new Git, provider configuration, delegation, downstream, release or production authority from this checkpoint or any external skill.
 
 ## Git, PR and acceptance state
 
 - **Working tree and branch visibility:** Remote historical baseline verified; owner's local checkout not inspected.
-- **PR / CI / review:** AOS-OPS-016 [PR #27](https://github.com/damiengreig-home/agent-operating-standards/pull/27) merged at `c1d1e64a8380153ba879c269a4098042b08e51df`, observed on 2026-11-19; historical AOS-GOV-015 [PR #26](https://github.com/damiengreig-home/agent-operating-standards/pull/26) remains integrated. Reconcile live PRs, exact revision and checks before acting.
+- **PR / CI / review:** Prior AOS work has historical integration evidence; AOS-GOV-018 review, CI and merge state must be resolved from the live PR and exact revision, not inferred from this checkpoint. Reconcile live PRs and checks before acting.
 - **Merge / deployment:** No deployment in scope.
 - **Evidence limitations:** Native external-skill invocation, bootstrap precedence and independence NOT VERIFIED. Prior provider limitations and historical reporting failure remain. Source checks are not technical enforcement, actual provider invocation or permission tests.
 
@@ -50,7 +50,7 @@
 - **Next authorised implementation action:** None in completed source scope; verify live state and applicable authority before any further action.
 - **Minimum verification:** Read [AGENTS.md](AGENTS.md), this checkpoint and [canonical entry](core/operating-principles.md); verify mutable repository/PR state and relevant scope.
 - **When to consult deeper sources:** Roadmap for scope, decisions for authority, external skill guidance when relevant, design for evidence, change history for material evolution.
-- **Session and model:** Reuse current session for bounded review corrections or integration reconciliation; GPT-6 Medium for routine reconciliation, High for material authority conflicts. A separately authorised provider assessment or pilot may justify a master-managed child; no automatic handover.
+- **Session and model:** Reuse current session for bounded AOS-GOV-018 review corrections or integration reconciliation; GPT-6 Medium for routine reconciliation, High for material authority conflicts. A separately authorised provider assessment or pilot may justify a master-managed child; no automatic handover.
 - **Closure condition if no active work:** Source policy and artefacts delivered within scope; any new activity requires applicable authority. No merge-acknowledgement-only PR.
 
 ## Execution checkpoints (optional, newest first)
