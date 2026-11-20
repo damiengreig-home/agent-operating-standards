@@ -39,7 +39,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-GOV-015` | GOV, governance | Establish governed external engineering skill selection, compatibility and evidence boundaries; assess Superpowers without introducing a runtime dependency |
 | `AOS-OPS-016` | OPS, operator workflows | Establish proportionate, scope-first material implementation reviews covering affected contracts, legacy regressions, cross-boundary failures, revision-accurate evidence and truthful independence |
 | `AOS-OPS-017` | OPS, operator workflows | Close material review impact across callers, runnable examples, fixtures, correction deltas, trust-boundary outputs and affected regression selection without added review ceremony |
-| `AOS-GOV-018` | GOV, governance | Add a succinct plain-English owner summary of actual action, rationale, significant choices and practical effect before the existing six evidence-based completion items |
+| `AOS-GOV-018` | GOV, governance | Add a succinct plain-English owner summary covering action, rationale, significant choices, actual testing/verification, practical effect and what happens next, before the six evidence-based completion items |
 | `AOS-OPS-019` | OPS, operator workflows | Migrate current Windows PowerShell examples, downloaded-script guidance and regression validation to PowerShell 7.7 while preserving operator controls and historical evidence |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. Any future work requires separate allocation and authority.
@@ -144,11 +144,11 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 | Attribute | Detail |
 | --- | --- |
 | Objective | Improve the owner's understanding of outcomes and reasons without weakening existing technical evidence or decision authority |
-| Deliverables | A short plain-English lead in [reporting](../core/reporting.md#in-plain-english-what-changed-and-why), with action, rationale, meaningful decision or trade-off and practical impact; visibility from canonical entry points; unchanged six-part requirements and transfer boundaries |
+| Deliverables | A short plain-English lead in [reporting](../core/reporting.md#in-plain-english-what-changed-and-why), with action, rationale, meaningful decision, actual validation and unverified areas, practical impact and next action; visibility from canonical entry points; unchanged six-part technical requirements and transfer boundaries |
 | Dependencies | Existing mandatory reporting guidance, owner-requested reporting enhancement, current AOS source baseline |
 | Unlocks | Better owner awareness of the substance and consequence of each task without requiring technical log interpretation |
 | Relative cost / effort | Low / Small |
-| Primary risk | Repetitious or misleading prose that calls proposals implementations, claims unverified outcomes or crowds out evidence |
+| Primary risk | Prose that invents decisions or validation, calls proposals implementations, confuses checked source with runtime assurance, or duplicates the technical report |
 | Exit criteria | Focused source and Markdown validation, concise implemented and read-only example review, unchanged six-part headings and links; owner review and protected integration remain separate |
 
 **Scope:** AOS owner-facing guidance only. No change to provider configuration, downstream repositories, machine-interface contracts, the six-part reporting structure, session-transfer authority, technical validation or protected merge. Actual provider adoption remains unverified until observed.
