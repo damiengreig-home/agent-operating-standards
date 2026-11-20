@@ -40,6 +40,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-OPS-016` | OPS, operator workflows | Establish proportionate, scope-first material implementation reviews covering affected contracts, legacy regressions, cross-boundary failures, revision-accurate evidence and truthful independence |
 | `AOS-OPS-017` | OPS, operator workflows | Close material review impact across callers, runnable examples, fixtures, correction deltas, trust-boundary outputs and affected regression selection without added review ceremony |
 | `AOS-GOV-018` | GOV, governance | Add a succinct plain-English owner summary of actual action, rationale, significant choices and practical effect before the existing six evidence-based completion items |
+| `AOS-OPS-019` | OPS, operator workflows | Migrate current Windows PowerShell examples, downloaded-script guidance and regression validation to PowerShell 7.7 while preserving operator controls and historical evidence |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. Any future work requires separate allocation and authority.
 
@@ -151,3 +152,19 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 | Exit criteria | Focused source and Markdown validation, concise implemented and read-only example review, unchanged six-part headings and links; owner review and protected integration remain separate |
 
 **Scope:** AOS owner-facing guidance only. No change to provider configuration, downstream repositories, machine-interface contracts, the six-part reporting structure, session-transfer authority, technical validation or protected merge. Actual provider adoption remains unverified until observed.
+
+## PowerShell 7.7 baseline migration (2026-11-20)
+
+### AOS-OPS-019 | Migrate Windows Operating Guidance and Validation to PowerShell 7.7
+
+| Attribute | Detail |
+| --- | --- |
+| Objective | Replace the owner's outdated Windows shell baseline with confirmed PowerShell 7.7 |
+| Deliverables | PowerShell 7.7 operator examples, native-error and UTF-8 guidance, policy checks, maintained fixture, validator and pinned official PowerShell 7.7.0 Windows CI |
+| Dependencies | AOS-GOV-018 PR #29 is the stacked base; owner-confirmed 7.7 availability and unchanged downloaded-script safety rules |
+| Unlocks | One current Windows shell baseline, reduced obsolete dual-host validation and checks against the owner's installed version |
+| Relative cost / effort | Low / Medium |
+| Primary risk | Changed native-error behaviour, policy bypass mistakes or misrepresenting historical testing as new 7.7 assurance |
+| Exit criteria | Source and Markdown checks, exact-head Windows 7.7 syntax/negative-parser and synthetic runtime regression, scoped review and owner-controlled merge |
+
+**Evidence and authority:** Earlier Windows PowerShell 5.1 decisions and test results remain historically accurate; decision 50 supersedes only their current operator-host default. Official 7.7.0 ZIP and release SHA-256 are pinned in CI; no local software installation, downstream rollout, external AWS execution, provider configuration or protected merge is authorised.
