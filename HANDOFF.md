@@ -17,13 +17,13 @@
 - **Branch / observed implementation baseline:** Historical starting baseline `main@881a428248fa283e4f679af77e931d061d6d17b5`, verified before this work package; not a permanent HEAD assertion.
 - **Current or last completed work package:** AOS-GOV-018 | Explain Completed Work in Plain English.
 - **Status:** `no-active-work` within implemented source-guidance scope; revision-specific CI and owner acceptance must always be verified from their actual records.
-- **Last contributing agent/session:** GPT-6, AOS session (owner-directed reuse).
+- **Last contributing agent/session:** GPT-6, AOS session (owner-requested reporting refinement).
 - **Scope and exclusions:** AOS documentation only; no installation, new runtime/skill library, provider settings, delegation, downstream write, protected integration, production or publication authority.
 
 ## Completed and verified
 
 - **Delivered outcome:** [Owner-facing reporting](core/reporting.md#in-plain-english-what-changed-and-why) now requires a short, accessible description of actual action, reason, material decision and practical effect ahead of the six unchanged evidence-focused items. The rule is proportionate to the task and does not call an advisory answer an implementation. [AOS-GOV-018 scope](docs/ROADMAP.md#aos-gov-018--explain-completed-work-in-plain-english) adds no seventh item or transfer artefact. Prior AOS-OPS-017 review methods and AOS-GOV-015 skill compatibility and authority remain unchanged.
-- **Validation and acceptance:** Starting `main@881a428248fa283e4f679af77e931d061d6d17b5` verified on 2026-11-20; source guidance changes were prepared for focused review. Verify checks and PR/merge state against the exact current revision; this checkpoint makes no claim of provider-native execution or independent acceptance. Earlier AOS-OPS-017 evidence is historical, not new testing of AOS-GOV-018. Native provider conformance and V01–V06 remain NOT VERIFIED.
+- **Validation and acceptance:** Starting `main@881a428248fa283e4f679af77e931d061d6d17b5` verified on 2026-11-20; focused eight-file source checks PASS for report structure, owner-transfer boundaries, cross-references, Markdown tables and governance trace. Verify full CI, PR and merge state against the exact live revision; no full local Windows validation, provider-native execution or independent acceptance is claimed. Earlier AOS-OPS-017 evidence is historical, not new testing of AOS-GOV-018. Native provider conformance and V01–V06 remain NOT VERIFIED.
 
 ## Remaining work and dependencies
 
