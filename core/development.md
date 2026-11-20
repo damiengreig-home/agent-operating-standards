@@ -63,6 +63,55 @@ A minimal, read-only PowerShell 7.7 example (requires Git on `PATH`):
 }
 ```
 
+### Owner-executable PowerShell command delivery
+
+For **every owner-facing PowerShell command or validation procedure**, provide **one self-contained, copy-and-pasteable PowerShell 7.7-or-newer `& { ... }` statement**. Start the executable sequence by selecting the task's **verified required working directory** with `Set-Location -LiteralPath`. Do not rely on a previous pasted block, the shell's inherited directory, undefined session variables or an unverified local path. When the exact required directory is unknown, request/label that missing input or supply a deliberately non-operational template that fails before any consequential step; never invent a path.
+
+When validation depends on the **current checked-out remote branch**, include branch freshness within **the same block, before the test**. First verify the repository, expected checked-out branch and tracking upstream. Check the complete local working-tree state, including untracked files. If the checkout is clean and the intended update is authorised, use `git pull --ff-only` (which fetches and only fast-forwards the established upstream), checking its immediate native exit status before running the validation. A clean status alone is not permission to switch branches or merge a divergent history. If the branch, remote, checkout, status or authority is uncertain, **stop** and give a bounded reconciliation instruction instead of silently choosing another revision. Never use `reset --hard`, `clean`, forced pulls, unattended rebases, overwrites or stashing as a freshness shortcut. If validating deliberately uncommitted work, a pinned revision or a specific review diff, **do not update the checkout**; instead identify and verify the exact revision under test. For non-repository operations, omit Git steps rather than adding irrelevant branch updates.
+
+**Illustrative repository-validation template:** Replace the path and branch with independently verified task-specific values **before** offering the command for execution. This illustrates the *single-block delivery shape*, not a standing authorisation to change a checkout. The test command shown is AOS-specific; other repositories use their own verified validation entry point. Any failure stops the dependent test and prevents a false PASS.
+
+```powershell
+& {
+    $ErrorActionPreference = 'Stop'
+    $repository = 'C:\Path\To\Repository'
+    $expectedBranch = 'EXPECTED_BRANCH'
+
+    if ($expectedBranch -eq 'EXPECTED_BRANCH' -or -not (Test-Path -LiteralPath $repository -PathType Container)) {
+        throw 'Supply the verified repository directory and validation branch.'
+    }
+    Set-Location -LiteralPath $repository
+
+    $currentBranch = & git branch --show-current
+    $branchExit = $LASTEXITCODE
+    if ($branchExit -ne 0 -or $currentBranch -cne $expectedBranch) {
+        throw 'Checked-out branch differs from the verified validation branch.'
+    }
+
+    $workingChanges = @(& git status --porcelain=v1 --untracked-files=normal)
+    $statusExit = $LASTEXITCODE
+    if ($statusExit -ne 0 -or $workingChanges.Count -gt 0) {
+        throw 'Local changes or an unreadable working tree require owner reconciliation; no refresh performed.'
+    }
+
+    $upstream = & git rev-parse --abbrev-ref --symbolic-full-name '@{upstream}'
+    $upstreamExit = $LASTEXITCODE
+    if ($upstreamExit -ne 0 -or $upstream -cne "origin/$expectedBranch") {
+        throw 'Tracked remote branch does not match the verified upstream.'
+    }
+    & git pull --ff-only
+    $refreshExit = $LASTEXITCODE
+    if ($refreshExit -ne 0) { throw "Safe branch refresh failed (exit $refreshExit)." }
+
+    & python scripts/validate.py
+    $validationExit = $LASTEXITCODE
+    if ($validationExit -ne 0) { throw "AOS validation failed (exit $validationExit)." }
+    Write-Output 'PASS: verified branch refreshed safely and AOS validation completed.'
+}
+```
+
+The template is intentionally cautious: a non-clean checkout is a **stop**, not permission to erase work. Every actual owner-facing block must replace the placeholders with verified values and omit the refresh entirely when it is unnecessary or unsafe. Preserve the separately mandatory [downloaded-script execution-policy gate](#downloaded-powershell-scripts-and-execution-policy) whenever the block invokes a downloaded or ZIP-extracted `.ps1`.
+
 ### AWS CLI authentication and identity preflight
 
 For owner-executable AWS procedures, including read-only resource inspection, identify the **actual execution environment**, approved authentication source, expected account, relevant principal/role constraints and target region. An authenticated CloudShell, WSL or CI process does not authenticate Windows PowerShell. Authentication establishes identity, not permission to mutate resources.
