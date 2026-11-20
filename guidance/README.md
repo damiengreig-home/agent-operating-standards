@@ -7,3 +7,5 @@ Do not copy domain architectures, company/client governance, project publication
 Add guidance only after a concrete cross-project use case; reuse existing references when that is simpler.
 
 [External engineering skills](external-skills.md) documents assessed externally maintained capabilities, compatibility and focused provider acceptance. It does not install or import the library, create new authority or replace project-owned skills.
+
+[Frontmatter authoring](frontmatter.md) defines when provider-recognised YAML is required for agent skills and automatically matched scoped instruction files, with no universal header requirement for project entry points or ordinary Markdown.
