@@ -1,0 +1,2 @@
+# Used only by the AOS source validator; not a provider or application dependency.
+PyYAML==6.0.3
