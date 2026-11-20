@@ -11,6 +11,22 @@ Within the task's explicit scope, available GitHub/tool permissions and reposito
 - Prepare or open a pull request, describe changes and relevant checks, and respond to normal review feedback.
 - Use safe, reversible working-tree commands without requesting a new owner approval for each one.
 
+## Draft-to-ready review transition
+
+A draft pull request may be marked **ready for review** by the agent only when the task, [standing Git delegation](#routine-delegated-actions), actual provider permissions and narrower repository policy permit that transition. This changes the review *request*, not owner approval, protected merge, release or deployment authority.
+
+Before transitioning, reconcile the **exact current PR head revision** against the reviewed material base-to-head diff. Complete scoped implementation, self-review and any merge-stable HANDOFF/ROADMAP changes required by the authorised inventory; obtain the results of required automated checks and any genuinely independent review required by project policy or the change's risk. Record significant limits, known failures and skipped checks with reasons. **Every mandatory gate must pass or be expressly inapplicable under authoritative project policy**; an absent, unknown, pending, stale or failed required check is not success. Do not substitute the agent's self-review for an independent gate.
+
+| Readiness scenario | Correct action |
+| --- | --- |
+| Clean scoped diff and exact-head review, all applicable mandatory gates satisfied | Transition only if permitted; otherwise report readiness for owner action |
+| PR head changes after review or tests | Reconcile the new head and repeat affected checks/review before transition |
+| Required check pending, missing or failed | Keep draft; report the specific gate and next safe action |
+| Risk-triggered independent review required but unavailable or incomplete | Keep draft; request the authorised reviewer or report the blocked gate |
+| Repository has no configured CI | Apply its actual validation policy; do not invent a CI requirement or waive another required check |
+
+If GitHub cannot perform the transition or applicable authority is unclear, **leave the PR state untouched** and report the verified evidence and outstanding decision to the owner. Final owner review and merge remain separate.
+
 ## Safeguards
 
 - Never silently overwrite another contributor's changes or assume an unclean working tree is disposable. Reconcile or isolate existing edits.

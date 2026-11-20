@@ -35,6 +35,41 @@ Use this proportionate method for consequential implementation changes, particul
 6. **Reconcile and stop deliberately.** Reassess the **whole affected surface** and the latest correction after fixes, rather than checking only the newest patch. If a material defect appears after purported closure, first identify the missed caller, test, egress path or scope assumption and rescope as warranted before another narrow patch. Stop when material findings, relevant invariants and risk-proportionate validation are reconciled, recording exclusions and remaining unverified exposure without promising the absence of every defect. Avoid speculative endless review or new ceremony for harmless edits.
 7. **Represent independence and authority.** Label agent self-review, external comments, owner-run checks and a genuinely separate reviewer distinctly. Reading or manually applying an external review skill, repeating self-review or invoking a provider role without actual separately authorised reviewer participation does **not** establish independent review. When reviewer tooling, native skills or delegation are unavailable, complete the authorised AOS self-review and report the limitation; never bypass owner-controlled PR approval or merge authority.
 
+### Optional worked review coverage example
+
+This **illustrative** contract-to-caller map deepens the [scope-first review](#scope-first-implementation-review) only when the change warrants it. It is not a new mandatory review ledger or test matrix. Suppose the invariant is: *only validated, owner-authorised evidence references reach a returned result or diagnostic*. The conceptual producer `validateReference` establishes admissibility, the direct caller `buildResult` constructs the result, and the outer caller `handleRequest` projects the response. The names are examples, not shared interfaces to install.
+
+| Outcome | Producer: validation or ownership | Direct caller: result assembly | Outer caller: output and error projection |
+| --- | --- | --- | --- |
+| Success | Accept only a valid reference for the authorised owner | Use that accepted reference, without substituting untrusted data | Return permitted fields; redact internal paths and metadata |
+| Denial | Reject missing, malformed or wrong-owner references | Stop downstream use and avoid an accidental successful result | Return a safe denial without unvalidated identifiers or internal diagnostics |
+| Post-action failure | Preserve provenance and do not imply a successful completed action | Keep partial/failed results separate from completed evidence | Project a bounded error without leaking raw paths, references or sensitive exception text |
+
+For a change to `buildResult`'s response mapping, reopen its **success, denial and post-action failure** cells and the corresponding `handleRequest` projections, even if `validateReference` is unchanged. A change limited to the outer caller's failure envelope may reopen denial and post-action failure output cells while leaving verified producer validation evidence usable. A changed producer's admissibility or owner-binding rule reopens **every dependent cell** and relevant legacy callers. Derive the actual exercised cases from the repository; do not assume this example covers all paths.
+
+One further independent review is warranted only when **project policy requires it**, a materially new trust boundary remains unresolved, or a consequential finding shows that the original independent review missed affected callers or outputs. It is not mandatory merely because a correction changed the PR head. Always reconcile the new head with affected tests and the reviewed whole boundary; a repeated self-review is not independent evidence.
+
+### Compact validation receipt and overlapping selections
+
+Record the exact revision, test environment/interpreter, **distinct selected case IDs**, per-profile selection overlap, pass/fail/skip results, known inherited failures and owner-only decisions. Identify evidence provenance: executed locally, CI-executed, owner-attested, source-inspected or unverified. A source-inspected test definition is **not** an executed case. Keep the receipt in the project's existing evidence/reporting surface; do not introduce a mandatory shared schema.
+
+**Illustrative receipt, not an execution claim:**
+
+| Field | Example |
+| --- | --- |
+| Revision and environment | `EXAMPLE_HEAD_SHA`; Windows, `pwsh` 7.7, Python 3.12 (illustrative values, verify actual executables) |
+| Selection, contracts profile | `C-01` PASS; `C-02` PASS; `C-03` FAIL (also failed on verified base) |
+| Selection, security profile | `C-02` PASS; `S-01` SKIP (external provider not available) |
+| Unique case IDs | `C-01`, `C-02`, `C-03`, `S-01`: **4 distinct**; 5 profile occurrences, `C-02` selected in both |
+| Unique outcomes | **2 PASS**, **1 FAIL**, **1 SKIP**; overall **FAIL**, not PASS |
+| Inherited failure | `C-03` failed on base **and** head; attribute as inherited only with matched base evidence, still a current-head failure |
+| Evidence provenance | Illustrative only; real receipts require actual commands, revision, outputs, runtime and operator/CI attribution |
+| Owner-only gates | Review approval, protected merge and deployment: **not performed**; a green check would not grant these actions |
+
+If a profile runs overlapping case IDs more than once, report actual **execution attempts** separately from distinct covered cases; never sum profile counts as unique coverage. Attribute an inherited failure without disguising it as a pass or ignoring the current-head failure; an unverified base failure is not established provenance. Explicitly mark skips and investigate whether a required project gate is blocked. The project runner controls its own flags, test inventory, dependency setup and required profiles.
+
+For an **owner-run PowerShell 7.7 validation**, use the verified, one-paste [working-directory and safe branch/revision procedure](#owner-executable-powershell-command-delivery), substituting the repository's actual test entry point and omitting refresh when checking a pinned revision or uncommitted work. Retain its immediate native exit-code propagation. Do not duplicate a project runner or present this receipt as a runnable test command.
+
 ## Windows shell and native CLI execution
 
 These are portable engineering defaults, not a replacement for stricter repository, client or platform requirements.

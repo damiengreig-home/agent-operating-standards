@@ -41,6 +41,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-OPS-017` | OPS, operator workflows | Close material review impact across callers, runnable examples, fixtures, correction deltas, trust-boundary outputs and affected regression selection without added review ceremony |
 | `AOS-GOV-018` | GOV, governance | Add a succinct plain-English owner summary covering action, rationale, significant choices, actual testing/verification, practical effect and what happens next, before the six evidence-based completion items |
 | `AOS-OPS-019` | OPS, operator workflows | Migrate current Windows PowerShell examples, downloaded-script guidance and regression validation to PowerShell 7.7 while preserving operator controls and historical evidence |
+| `AOS-OPS-020` | OPS, operator workflows | Clarify PR draft-to-ready authority, demonstrate optional contract-to-caller review coverage and truthful overlapping validation evidence without expanding mandatory assurance or downstream scope |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. Any future work requires separate allocation and authority.
 
@@ -170,3 +171,23 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 **Owner-facing execution safeguard:** Decision 51 extends this package: check the actual checkout and upstream before any branch refresh, block dirty or divergent states rather than overwriting local changes, and perform validation and native failure propagation within the same block. A pinned or deliberately uncommitted validation must not be silently moved to another revision.
 
 **Evidence and authority:** Earlier Windows PowerShell 5.1 decisions and test results remain historically accurate; decision 50 supersedes only their current operator-host default. Official 7.7.0 ZIP and release SHA-256 are pinned in CI; no local software installation, downstream rollout, external AWS execution, provider configuration or protected merge is authorised.
+
+## PR readiness, review coverage and validation evidence (2026-11-20)
+
+### AOS-OPS-020 | Clarify Review Readiness and Evidence Coverage
+
+| Attribute | Detail |
+| --- | --- |
+| Objective | Close the small user-generic gaps identified in the consolidated 20 November AOS assessment without adding a review cycle or transposing SSDF-specific controls |
+| Deliverables | Draft-to-ready criteria in [Git permissions](../core/git-permissions.md#draft-to-ready-review-transition); optional producer/direct/outer-caller example and overlapping-test receipt in [development](../core/development.md#optional-worked-review-coverage-example) |
+| Dependencies | AOS-OPS-019 source baseline, existing scope-first review, PowerShell 7.7 operator template, reporting and owner-controlled PR authority |
+| Unlocks | Clearer PR readiness decisions and honest regression evidence across independently governed projects |
+| Relative cost / effort | Low / Small |
+| Primary risk | Treating an illustration as executable validation, creating a new universal assurance gate, bypassing owner review, or destabilising existing PowerShell safety fixture pointers |
+| Exit criteria | A1–A7 reconciled; focused source/Markdown validation plus existing repository CI as applicable; cross-repository read-only relevance check; scoped full-diff review; limitations and owner gates reported |
+
+**Assessment disposition by authority:** A1: clarify allowed readiness transitions at the Git-permission source; no automatic approval or merge. A2: add an *optional* three-outcome caller-coverage illustration in existing development guidance. A3: show distinct-case accounting, profile overlap, skips, inherited failures and evidence provenance, linking the existing one-paste PowerShell 7.7 command rather than duplicating it. A4: **retain** AWS authentication and multiline Python examples in their current source for this bounded package: the live development file is approximately 43 KB, but moving the marked synthetic Python helper or AWS gate without preserving validator parity, entry-point retrieval and linked safety instructions would add behavioural risk. Any deeper progressive-disclosure refactor needs its own later impact-controlled work package, not an assumption that shorter guidance is safer. A5: **no change**; current merge-stable HANDOFF/ROADMAP and owner-request-only transfers are already authoritative. A6: **no change**; project-required assurance already overrides proportionate shared defaults. A7: **no change**; schema distribution, service/permit design, trusted traces, custody, test selection and provider authority remain locally owned.
+
+**Read-only portability sampling:** At the time of source assessment, SSDF's security gate in `src/services/security/pilot.py` and MKE's screenshot-reference validation in `src/media_knowledge_extraction/visual_index.py`, together with `tests/test_visual_index.py`, provide distinct producer/caller/failure surfaces. These are **source-inspected examples only**, not executed downstream regressions or proof that the illustrative names exist there. No downstream files, PR states, environments, credentials or workflow settings are in AOS-OPS-020 scope.
+
+**Evidence and authority:** Source guidance is not native provider conformance or a permission enforcement boundary. Owner approval, protected merge and downstream adoption remain separately controlled. Record exact-head CI and review status in the actual PR rather than freezing them into this roadmap.
