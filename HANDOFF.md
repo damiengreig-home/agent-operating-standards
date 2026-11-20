@@ -43,7 +43,7 @@
 - **Working tree and branch visibility:** Starting `main@4c5340a` and historical merged PRs verified remotely; owner's local checkout not inspected. The current live head must be checked on resumption.
 - **PR / CI / review:** AOS-GOV-018 [PR #29](https://github.com/damiengreig-home/agent-operating-standards/pull/29) and AOS-OPS-019 [PR #30](https://github.com/damiengreig-home/agent-operating-standards/pull/30) are historical merged prerequisites. Current review/check states for later work are verified in GitHub, not frozen in this checkpoint.
 - **Merge / deployment:** No deployment in scope.
-- **Evidence limitations:** PowerShell 7.7 runtime and pinned-CI acceptance are not established until checks pass. Static parsing and the synthetic fixture cannot establish real downloaded-script execution-policy, AWS or native client security; historical provider limitations remain.
+- **Evidence limitations:** Actual PowerShell 7.7 runtime and CI outcomes are revision-specific and must be confirmed from their own run records; no result is inferred from this checkpoint. Static parsing and the synthetic fixture cannot establish real downloaded-script execution-policy, AWS or native client security; historical provider limitations remain.
 
 ## Resumption instructions
 
