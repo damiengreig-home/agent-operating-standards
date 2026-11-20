@@ -39,17 +39,17 @@ Use this proportionate method for consequential implementation changes, particul
 
 These are portable engineering defaults, not a replacement for stricter repository, client or platform requirements.
 
-### PowerShell 5.1 baseline
+### PowerShell 7.7 baseline
 
-- Unless the actual Windows shell is explicitly established otherwise, write Windows commands for **Windows PowerShell 5.1**. Check available executables and CLI versions rather than assuming PowerShell 7, Bash, WSL or a particular tool option.
+- Use the owner's verified **PowerShell 7.7 or newer 7.x** through `pwsh.exe` as the Windows baseline. Check the exact executable and `$PSVersionTable` before providing operator commands; do not silently fall back to an unverified legacy shell or assume Bash/WSL behaviour.
 - Provide **complete, labelled, directly executable** command blocks with a clear working directory, inputs and expected side effects. Do not rely on prior variables or a fragment of a previous block. Never present JavaScript, Python, Bash syntax or JSON as executable PowerShell; save the source to a file or invoke its actual runtime.
-- Use PowerShell block syntax: `if (condition) { ... } elseif (condition) { ... } else { ... }`; define functions with `function Name { ... }` and keep variables in their intended scope. Do not use PowerShell 7-only operators such as `&&`, `||`, `??`, `?.` or the ternary operator without verified support.
+- Use PowerShell block syntax: `if (condition) { ... } elseif (condition) { ... } else { ... }`; define functions with `function Name { ... }` and keep variables scoped. PowerShell 7.7 supports modern operators such as `&&`, `||` and `??`; use them only when their error and null-handling semantics fit the task.
 - Set the working directory explicitly with `Set-Location -LiteralPath`. Quote paths containing spaces, prefer `-LiteralPath` for filesystem cmdlets, and use the call operator `&` for executable paths. Pass native arguments as separate array elements rather than constructing a command string to evaluate. Check quoting and interpolation at the **PowerShell-to-native-process boundary**, not as if Bash rules applied.
-- For PowerShell cmdlets, use `-ErrorAction Stop` or appropriately scoped `$ErrorActionPreference = 'Stop'` when errors must terminate. For **native executables**, capture and check `$LASTEXITCODE` immediately after the invocation; PowerShell 5.1 does not reliably convert non-zero native exit codes into terminating exceptions. Do not treat `$ErrorActionPreference` or a later `$?` as a substitute.
+- For cmdlets, use `-ErrorAction Stop` or scoped `$ErrorActionPreference = 'Stop'` when errors must terminate. For native executables, capture and check `$LASTEXITCODE` immediately, even in PowerShell 7.7; do not infer success from `$?` or preference variables alone.
 
 - For dependent operator commands, enclose the entire dependency chain in one `& { ... }` block or a verified script. An earlier exception in separately pasted statements does not reliably prevent later statements from executing. No terminal PASS unless all required steps succeed.
 
-A minimal, read-only Windows PowerShell 5.1 example (requires Git on `PATH`):
+A minimal, read-only PowerShell 7.7 example (requires Git on `PATH`):
 
 ```powershell
 & {
@@ -79,13 +79,14 @@ For owner-executable AWS procedures, including read-only resource inspection, id
 1. Verify the selected profile, actual source and intended region, then first attempt a non-mutating `aws sts get-caller-identity` using that context. Immediately check the native exit status, parse a complete response and compare the returned account plus the **effective ARN** to established account and relevant role/principal constraints. Reuse an already valid, correctly scoped session.
 2. If a recognised expiry/absent-session diagnostic and the **verified provider** support renewal, use only its established command. Console-login requires AWS CLI **2.32.0 or later** and `aws login --profile PROFILE`; `--remote` is available for a cross-device browser flow and the overall session is finite (up to 12 hours). IAM Identity Center instead uses `aws sso login --profile PROFILE`. Another provider requires its own approved route. Do not silently switch credentials, use long-lived keys as a workaround or blindly retry after access denial.
 3. After renewal, repeat the STS and credential-source checks. Stop before resource access on login failure, malformed/failed STS, unexpected account/role or ambiguous source/region. Recheck identity immediately before separately authorised consequential mutations, and on any role, environment or profile switch. Read-only diagnosis must **never** flow automatically into a write operation.
-4. Execute dependent PowerShell 5.1 statements inside **one `& { ... }` block** (or a verified script), with `$ErrorActionPreference = 'Stop'` and immediate `$LASTEXITCODE` handling for each native command. A `throw` from a separately pasted interactive statement does not prevent later pasted statements from running. Stop after a failed prerequisite; never print PASS for failed or partial work, incomplete pagination or an unverified response. Preserve an uncertain mutation failure rather than retrying it automatically.
+4. Execute dependent PowerShell 7.7 statements inside **one `& { ... }` block** (or a verified script), with `$ErrorActionPreference = 'Stop'` and immediate `$LASTEXITCODE` handling for each native command. A `throw` from a separately pasted interactive statement does not prevent later pasted statements from running. Stop after a failed prerequisite; never print PASS for failed or partial work, incomplete pagination or an unverified response. Preserve an uncertain mutation failure rather than retrying it automatically.
 
-**PowerShell 5.1, existing console-login profile, read-only example.** Replace all four uppercase placeholders with verified existing values, and use only if a permitted read-only bucket metadata check is intended. If the operation is role-constrained, set `$expectedRole` to its exact expected assumed-role name; otherwise leave it empty only when a role constraint is genuinely unnecessary. This example does **not** configure credentials, inventory objects, authorise mutations or apply to an SSO profile.
+**PowerShell 7.7, existing console-login profile, read-only example.** Replace all four uppercase placeholders with verified existing values, and use only if a permitted read-only bucket metadata check is intended. If the operation is role-constrained, set `$expectedRole` to its exact expected assumed-role name; otherwise leave it empty only when a role constraint is genuinely unnecessary. This example does **not** configure credentials, inventory objects, authorise mutations or apply to an SSO profile.
 
 ```powershell
 & {
     $ErrorActionPreference = 'Stop'
+    $PSNativeCommandUseErrorActionPreference = $false # Expected native failures are checked through $LASTEXITCODE.
     $profile = 'EXISTING_LOGIN_PROFILE'
     $expectedAccount = 'EXPECTED_12_DIGIT_ACCOUNT'
     $expectedRegion = 'EXPECTED_REGION'
@@ -113,13 +114,8 @@ For owner-executable AWS procedures, including read-only resource inspection, id
         throw 'The selected profile has no established console login_session.'
     }
 
-    # Windows PowerShell 5.1 can treat redirected native stderr as an error.
-    $ErrorActionPreference = 'Continue'
-    try {
-        $identityOutput = @(& aws sts get-caller-identity --profile $profile --region $expectedRegion --output json 2>&1)
-        $identityExit = $LASTEXITCODE
-    }
-    finally { $ErrorActionPreference = 'Stop' }
+    $identityOutput = @(& aws sts get-caller-identity --profile $profile --region $expectedRegion --output json 2>&1)
+    $identityExit = $LASTEXITCODE
 
     if ($identityExit -ne 0) {
         $diagnostic = $identityOutput | Out-String
@@ -128,12 +124,8 @@ For owner-executable AWS procedures, including read-only resource inspection, id
         }
         # An expired environment/shared credential can also report ExpiredToken.
         # Confirm the effective source before attempting a console-login renewal.
-        $ErrorActionPreference = 'Continue'
-        try {
-            $priorSource = @(& aws configure list --profile $profile 2>&1)
-            $priorSourceExit = $LASTEXITCODE
-        }
-        finally { $ErrorActionPreference = 'Stop' }
+        $priorSource = @(& aws configure list --profile $profile 2>&1)
+        $priorSourceExit = $LASTEXITCODE
         if ($priorSourceExit -eq 0) {
             $priorKeys = @($priorSource | Where-Object { $_ -match '^\s*access_key\s+' })
             if ($priorKeys.Count -ne 1 -or $priorKeys[0] -notmatch '\slogin\s*(:|$)') {
@@ -181,15 +173,15 @@ For owner-executable AWS procedures, including read-only resource inspection, id
 
 `head-bucket` returns no object inventory. A successful login is not STS verification, an STS check is not successful resource discovery, and read-only discovery is not restoration assurance. States such as `AUTHENTICATION_REQUIRED`, `AUTHENTICATION_FAILED`, `AUTHENTICATED_IDENTITY_VERIFIED`, `READ_ONLY_DISCOVERY_COMPLETED`, `OPERATION_BLOCKED` and `MUTATION_NOT_AUTHORISED` are useful descriptions, **not** a mandatory new evidence schema. Preserve observed versus owner-attested evidence and report only outcomes actually achieved.
 
-**Validation boundary:** Source review and synthetic checks are not Windows PowerShell 5.1 runtime acceptance or AWS access evidence. Test the valid/expired console-login and SSO paths, effective credential precedence, wrong account/role, login/STS/discovery failure, blocked signing policies and misleading sequential interactive continuation on synthetic fixtures where safe. Do not authenticate against or mutate production AWS just to test this generic guidance.
+**Validation boundary:** Source review and synthetic checks are not PowerShell 7.7 runtime acceptance or AWS access evidence. Test the valid/expired console-login and SSO paths, effective credential precedence, wrong account/role, login/STS/discovery failure, blocked signing policies and misleading sequential interactive continuation on synthetic fixtures where safe. Do not authenticate against or mutate production AWS just to test this generic guidance.
 
-### Multiline Python from Windows PowerShell 5.1
+### Multiline Python from PowerShell 7.7
 
 - For **substantial multiline Python**, especially source containing quotes, nested strings, replacement templates or generated code, **prefer a temporary BOM-free UTF-8 `.py` file executed by path**. Do not forward such text via `python -c $variable` unless that exact form has been verified in the supported environment. Simple one-line `-c` commands remain acceptable when reliably quoted. In MKE-QA-007, multiline `-c` lost embedded quotation marks and produced a Python `SyntaxError`; the temporary-file correction succeeded. This is an observed case, not proof that every `-c` invocation fails.
 - Use a **single-quoted PowerShell here-string** for literal source; avoid additional escaping or interpolation. Preserve backslashes, single/double quotes, nested Python triple quotes, indentation and Unicode. Choose the Python interpreter explicitly, and never depend on an earlier command block's variables.
 - Use a uniquely named temporary file with **exclusive creation** so another file cannot be silently overwritten. Write UTF-8 **without BOM**, invoke the interpreter using `&`, capture `$LASTEXITCODE` immediately, propagate failure, and delete the temporary file in `finally` for success and failure **only after this invocation successfully created it**. A failed exclusive open must never authorise deletion of an existing file. Do not report success after a Python syntax, patch or test failure. Use a repository script instead of a temporary file when the script is a maintained project artefact.
 
-Copy this complete Windows PowerShell 5.1 pattern, replacing `C:\Path\To\Repository` and `python` with the verified directory and interpreter (for example an explicit virtual-environment executable). The example creates only a temporary file, prints one value and deletes the file.
+Copy this complete PowerShell 7.7 pattern, replacing `C:\Path\To\Repository` and `python` with the verified directory and interpreter (for example an explicit virtual-environment executable). The example creates only a temporary file, prints one value and deletes the file.
 
 ```powershell
 & {
@@ -249,14 +241,14 @@ print(nested)
 
 A collision from exclusive creation **must fail rather than overwrite**. Do not retry a potentially mutating script automatically. When editing repository Python source, first check the expected source pattern (including uniqueness) before replacement; compile the generated text before writing where practical. `compile()` checks syntax only, **not behaviour**. Keep patch-application results distinct from test results, and check each native command's exit code before another native invocation overwrites `$LASTEXITCODE`.
 
-**Owner-executable PowerShell 5.1 regression check:** The [maintained synthetic fixture](../tests/temporary-file-ownership.ps1), invoked by the [repository validator](../scripts/validate.py), checks source fidelity, BOM-free encoding, successful cleanup, a deliberately pre-existing file's exact byte preservation, non-zero Python exit propagation, cleanup on failure and suppression of dependent work. The helper in the fixture must match the example above; the validator compares the marked source without executing extracted Markdown commands. The fixture creates only exclusively owned temporary files and runs synthetic Python, not owner workloads.
+**Owner-executable PowerShell 7.7 regression check:** The [maintained synthetic fixture](../tests/temporary-file-ownership.ps1), invoked by the [repository validator](../scripts/validate.py), checks source fidelity, BOM-free encoding, successful cleanup, a deliberately pre-existing file's exact byte preservation, non-zero Python exit propagation, cleanup on failure and suppression of dependent work. The helper in the fixture must match the example above; the validator compares the marked source without executing extracted Markdown commands. The fixture creates only exclusively owned temporary files and runs synthetic Python, not owner workloads.
 
-**Acceptance evidence:** The MKE-QA-007 owner-reported recovery applied the intended patch and passed 22/22 tests, with `git diff --check` passing. That observation does not establish execution of the generic example above. On a Windows PowerShell 5.1 host, use the maintained synthetic fixture to validate source fidelity, deliberate non-zero Python failure, owned cleanup on both paths, preservation of pre-existing files and dependent-step suppression. Record host/runtime versions and actual results; without that host test, label the example **static-reviewed, runtime acceptance outstanding**.
+**Acceptance evidence:** The MKE-QA-007 owner-reported recovery applied the intended patch and passed 22/22 tests, with `git diff --check` passing. That observation does not establish execution of the generic example above. On a confirmed PowerShell 7.7 host, use the maintained synthetic fixture to validate source fidelity, deliberate non-zero Python failure, owned cleanup on both paths, preservation of pre-existing files and dependent-step suppression. Record host/runtime versions and actual results; without that host test, label the example **static-reviewed, runtime acceptance outstanding**.
 
 ### Structured data and subprocess boundaries
 
 - For structured GitHub CLI or other native CLI payloads, build data objects and serialise JSON with `ConvertTo-Json -Depth` set for the actual nesting. Prefer a documented JSON file or stdin interface where it avoids fragile nested escaping; use individual CLI flags when their installed-version behaviour is verified. Do not assume all commands accept the same `--input`, stdin or JSON flags.
-- On Windows PowerShell 5.1, `Set-Content -Encoding utf8` writes a UTF-8 BOM. When a tool requires BOM-free UTF-8, use `[System.IO.File]::WriteAllText($path, $json, (New-Object -TypeName System.Text.UTF8Encoding -ArgumentList $false))` with an explicitly chosen path. Secure and clean up temporary payload files; avoid putting secrets in command lines, persisted files or diagnostic logs.
+- PowerShell 7.7 supports `Set-Content -Encoding utf8NoBOM` for BOM-free UTF-8 output; for byte-exact output, `[System.IO.File]::WriteAllText($path, $json, [System.Text.UTF8Encoding]::new($false))` is also suitable. Check the downstream encoding contract and protect temporary payload files.
 - If Node.js or Python is required, show the runtime invocation (for example, `& node 'script.mjs'` or `& python 'script.py'`), not source statements at a PowerShell prompt. In child processes, prefer argument-array execution without a shell (for example, Node.js `execFile` or Python `subprocess.run` with `shell=False`), explicit exit handling, bounded timeouts and restrained diagnostics.
 
 ### Encodings, integrity and safe operation
@@ -271,15 +263,14 @@ A collision from exclusive creation **must fail rather than overwrite**. Do not 
 **Mandatory pre-delivery review gate (AOS-OPS-008):** Apply this checklist **before producing an owner-executable command block** for every downloaded or ZIP-extracted `.ps1`, including scripts created by the agent. Do not rely on a link, a later apology, the script's embedded checks or the downstream repository remembering this rule.
 
 1. **Verify trust:** Identify source and delivery mechanism, ask the owner to inspect the actual downloaded script, supply/check an independent raw-file SHA-256 where available, and identify the concrete action authorised. A matching checksum proves byte identity, not safety or permission.
-2. **Resolve host and policy:** Select the actual application executable (`powershell.exe` for Windows PowerShell 5.1, or `pwsh.exe` for confirmed PowerShell 7). Resolve its path, invoke that exact executable for read-only version and execution-policy inspection with `-NoProfile -NonInteractive -Command`, and immediately check its native exit code. Establish the target host's version and effective policy, including both `MachinePolicy` and `UserPolicy`, in the same user and execution environment as the intended invocation. Do not substitute policy output from the calling shell. Missing, ambiguous or failed preflight is a **stop condition**. An enforced policy is never grounds to defeat Group Policy or enterprise restrictions.
-3. **Use the applicable approved invocation route:** Decisions 37 and 41 require the deliberate new-process `powershell.exe -NoProfile -ExecutionPolicy Bypass -File ...` (or confirmed `pwsh.exe` equivalent) for verified, inspected and authorised downloaded scripts when this process-scoped route is permitted. Use the same resolved executable as in the preflight. Do not use this route when either Group Policy scope is defined or any enterprise restriction disallows it. If an organisation-approved signed or otherwise policy-compliant execution route applies, explicitly document that route, verify its signing/trust and policy prerequisites, and invoke the selected host without circumventing those restrictions (for example, a verified signed script under the existing effective policy with `-NoProfile -File`). Never fall back to a bare script call, dot-sourcing, permanent policy changes or unapproved elevation. A process-scoped switch is not proof of safety, permission to defeat organisational policy or a privilege increase.
+2. **Resolve host and policy:** Resolve the selected `pwsh.exe` application for **PowerShell 7.7 or newer 7.x**, then inspect that exact executable using `-NoProfile -NonInteractive -Command`. Check its native exit code, `Major = 7`, `Minor >= 7`, `PSEdition = Core` and policy scopes including `MachinePolicy` and `UserPolicy` for the intended execution environment. An ambiguous, missing or failed preflight is a stop condition. Never circumvent Group Policy or enterprise restrictions.
+3. **Use the applicable approved invocation route:** Decisions 37/41 retain the deliberate new-process, source-checked, process-scoped rule, now using resolved `pwsh.exe -NoProfile -ExecutionPolicy Bypass -File ...` for inspected, authorised scripts **only where permitted**. When Group Policy scopes are defined or restrictions forbid that route, stop or use a separately verified organisation-approved signed/compliant route without circumventing policy. Never use a bare script call, dot-sourcing, permanent policy relaxation or unapproved elevation.
 4. **Preserve the operation boundary:** If the script implements an audit-by-default mode, use its actual audit invocation. Only show `-WhatIf` if it supports that switch. Separate read-only inspection from mutation, require the applicable owner authority for apply, and do not automatically chain them after one download.
-5. **Propagate errors:** Invoke external `powershell.exe`/`pwsh.exe` through a self-contained guarded PowerShell block, capture `$LASTEXITCODE` immediately after each native invocation, and stop on non-zero exit. A command blocked before execution has performed **no audit or apply**; do not print a manual PASS or run subsequent steps as though it succeeded.
+5. **Propagate errors:** Invoke the resolved `pwsh.exe` through a self-contained guarded block, capture `$LASTEXITCODE` immediately after each native invocation and stop on non-zero status. A command blocked before execution has performed no audit or apply; do not print a false PASS or run dependent work.
 6. **Final output check:** Re-read each proposed runnable command block before sending. Confirm host, source, hash, policy/least-privilege boundary, `-NoProfile`, the approved process-scoped route or independently established compliant route, exact script path and arguments, immediate `$LASTEXITCODE`, clear stage separation and no unconditional success text. If the host/policy or script origin is unresolved, supply a read-only diagnostic instead of an executable mutation command.
 
-**PowerShell 7 read-only example (only after confirming PowerShell 7 is installed and appropriate):** This deliberately stops until the operator replaces the placeholder with a trusted, independently supplied SHA-256 and inspects the downloaded script. Confirm that the process-scoped trusted-script route is permitted under all applicable enterprise restrictions before running this example. It assumes the script's documented default behaviour is read-only. The example does **not** authorise any apply operation.
+**PowerShell 7.7 read-only example (after confirming the selected 7.7-or-newer 7.x host is installed and appropriate):** This deliberately stops until the operator replaces the placeholder with a trusted, independently supplied SHA-256 and inspects the downloaded script. Confirm that the process-scoped trusted-script route is permitted under all applicable enterprise restrictions before running this example. It assumes the script's documented default behaviour is read-only. The example does **not** authorise any apply operation.
 
-<!-- aos-powershell-host: 7 -->
 ```powershell
 & {
     $ErrorActionPreference = 'Stop'
@@ -310,7 +301,7 @@ $ErrorActionPreference = 'Stop'
     if ($policyExit -ne 0) { throw "Target-host policy preflight failed (exit $policyExit)." }
     $policy = ($policyOutput -join [Environment]::NewLine) | ConvertFrom-Json -ErrorAction Stop
     $validPolicies = @('Undefined', 'Restricted', 'AllSigned', 'RemoteSigned', 'Unrestricted', 'Bypass', 'Default')
-    if ($policy.Major -ne 7 -or $policy.Edition -ne 'Core' -or
+    if ($policy.Major -ne 7 -or $policy.Minor -lt 7 -or $policy.Edition -ne 'Core' -or
         $policy.MachinePolicy -notin $validPolicies -or $policy.UserPolicy -notin $validPolicies -or
         $policy.EffectivePolicy -notin $validPolicies) {
         throw 'Target-host version or policy evidence is missing or unexpected.'
@@ -326,9 +317,9 @@ $ErrorActionPreference = 'Stop'
 }
 ```
 
-For Windows PowerShell 5.1 use the resolved `powershell.exe` application and require `Major = 5`, `Minor = 1`, and `Edition = Desktop` in the same target-host probe. Reconfirm the approved method for the effective policy and applicable organisational requirements; a successful probe alone is not permission to execute a script.
+For PowerShell 7.7-or-newer `pwsh.exe`, require `Major = 7`, `Minor >= 7` and `Edition = Core` in the target-host probe. Reconfirm permitted policy and organisational requirements; a successful probe alone does not authorise executing a script.
 
-**Separately authorised apply:** If, and only if, the inspected script documents an `-Apply` mode and the owner has explicitly authorised that exact mutation, construct a **new self-contained** invocation repeating all source, checksum, host, policy and exit-code checks above, with the separately authorised `-Apply` argument. Never append an apply call to the audit block, reuse prior variables as proof of trust, or treat a successful read-only audit as proof that a mutation happened. For Windows PowerShell 5.1, use the established `powershell.exe` host, not `pwsh.exe` without confirmation.
+**Separately authorised apply:** Only when the inspected script documents `-Apply` and the owner expressly authorises that mutation, construct a **new self-contained** PowerShell 7.7 invocation repeating source, checksum, host, policy and exit-code checks, with `-Apply`. Never append mutation to the read-only audit or treat that result as proof that apply ran.
 
 **Why this is generic:** A downloaded PowerShell script may be blocked by local execution policy. A process-scoped override is an invocation choice for an already trusted and authorised script, not a signature, a security guarantee, an elevation mechanism or permission to defeat enforced organisational policy.
 
