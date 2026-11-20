@@ -1,8 +1,8 @@
 # Synthetic test only: no operational workload, cloud calls or policy changes.
 param([Parameter(Mandatory = $true)][string] $Python)
 $ErrorActionPreference = 'Stop'
-if ($PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1) {
-    throw 'Windows PowerShell 5.1 is required.'
+if ($PSVersionTable.PSVersion.Major -ne 7 -or $PSVersionTable.PSVersion.Minor -lt 7 -or $PSVersionTable.PSEdition -ne 'Core') {
+    throw 'PowerShell 7.7 or newer PowerShell 7 is required.'
 }
 $null = Get-Command -Name $Python -CommandType Application -ErrorAction Stop
 
