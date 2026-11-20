@@ -11,6 +11,8 @@ import sys
 import textwrap
 from urllib.parse import unquote, urlsplit
 
+import yaml  # Pinned in requirements-validation.txt; safe YAML frontmatter parsing.
+
 ROOT = Path(__file__).resolve().parents[1]
 FENCE = re.compile(r"^ {0,3}(\x60{3,}|~{3,})(.*)$")
 PIPE = re.compile(r"^\s*\|")
@@ -100,25 +102,96 @@ def scan_markdown(path, source, inventory):
     return errors, scripts
 
 
-def check_skill(path, source):
+class UniqueKeyLoader(yaml.SafeLoader):
+    """Safe YAML loader that refuses duplicate mapping keys at every depth."""
+
+
+def _unique_mapping(loader, node):
+    mapping = {}
+    for key_node, value_node in node.value:
+        key = loader.construct_object(key_node, deep=True)
+        if not isinstance(key, str) or key in mapping:
+            raise yaml.constructor.ConstructorError(
+                "while reading frontmatter", node.start_mark,
+                "duplicate or non-text metadata key", key_node.start_mark,
+            )
+        mapping[key] = loader.construct_object(value_node, deep=True)
+    return mapping
+
+
+UniqueKeyLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _unique_mapping)
+
+
+def read_frontmatter(path, source):
+    """Return parsed YAML metadata and errors; never execute YAML object tags."""
     lines = source.splitlines()
-    if not lines or lines[0] != "---" or "---" not in lines[1:]:
-        return [f"{path}: missing or unclosed skill front matter"]
-    end = lines.index("---", 1)
-    fields = {}
-    errors = []
-    for line in lines[1:end]:
-        if not line.strip() or line.lstrip().startswith("#"):
-            continue
-        match = re.fullmatch(r"([a-zA-Z][\w-]*):\s*(.+)", line)
-        if not match or match[1] in fields:
-            errors.append(f"{path}: malformed or duplicate scalar skill metadata")
-        else:
-            fields[match[1]] = match[2].strip()
-    if fields.get("name") != PurePosixPath(path).parent.name or not fields.get("description"):
-        errors.append(f"{path}: skill name must match directory and description must be present")
+    if not lines or lines[0] != "---":
+        return None, [f"{path}: missing opening YAML frontmatter delimiter"]
+    try:
+        end = lines.index("---", 1)
+    except ValueError:
+        return None, [f"{path}: missing closing YAML frontmatter delimiter"]
     if not any(line.strip() for line in lines[end + 1:]):
-        errors.append(f"{path}: missing skill body")
+        return None, [f"{path}: missing instruction body"]
+    try:
+        metadata = yaml.load("\n".join(lines[1:end]), Loader=UniqueKeyLoader)
+    except yaml.YAMLError as exc:
+        return None, [f"{path}: invalid YAML frontmatter ({type(exc).__name__})"]
+    if not isinstance(metadata, dict):
+        return None, [f"{path}: YAML frontmatter must be a mapping"]
+    return metadata, []
+
+
+def _text(value, maximum):
+    return isinstance(value, str) and 0 < len(value.strip()) <= maximum
+
+
+def check_skill(path, source):
+    """Validate Agent Skills metadata without inventing provider permissions."""
+    metadata, errors = read_frontmatter(path, source)
+    if metadata is None:
+        return errors
+    name = metadata.get("name")
+    if (not _text(name, 64) or
+            re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name) is None or
+            name != PurePosixPath(path).parent.name):
+        errors.append(f"{path}: skill name must be a 1-64 character lowercase slug matching its directory")
+    if not _text(metadata.get("description"), 1024):
+        errors.append(f"{path}: skill description must contain 1-1024 characters")
+    if "compatibility" in metadata and not _text(metadata["compatibility"], 500):
+        errors.append(f"{path}: compatibility must be a non-empty string of at most 500 characters")
+    for key in ("license", "allowed-tools"):
+        if key in metadata and not _text(metadata[key], 4096):
+            errors.append(f"{path}: {key} must be a non-empty string")
+    if "metadata" in metadata and (
+            not isinstance(metadata["metadata"], dict)
+            or any(not isinstance(k, str) or not isinstance(v, str)
+                   for k, v in metadata["metadata"].items())):
+        errors.append(f"{path}: optional metadata must map text keys to text values")
+    return errors
+
+
+def check_copilot_instructions(path, source):
+    """Validate auto-matched GitHub Copilot repository instruction metadata."""
+    if not path.endswith(".instructions.md"):
+        return [f"{path}: Copilot path-scoped file must end in .instructions.md"]
+    metadata, errors = read_frontmatter(path, source)
+    if metadata is None:
+        return errors
+    for field in ("name", "description"):
+        if field in metadata and not _text(metadata[field], 4096):
+            errors.append(f"{path}: optional {field} must be non-empty text")
+    patterns = metadata.get("applyTo")
+    if not _text(patterns, 4096):
+        errors.append(f"{path}: auto-matched Copilot instructions require a non-empty applyTo glob string")
+    else:
+        for pattern in patterns.split(","):
+            glob = pattern.strip()
+            if (not glob or glob.startswith("/") or "\\" in glob or
+                    any(piece in (".", "..") for piece in glob.split("/")) or
+                    any(char in glob for char in ("\x00", "\r", "\n"))):
+                errors.append(f"{path}: applyTo contains an empty, absolute or unsafe glob")
+                break
     return errors
 
 
@@ -180,8 +253,37 @@ def static_self_test():
         raise RuntimeError("PowerShell fences must target 7.7")
     if check_skill("skills/test/SKILL.md", "---\nname: test\ndescription: Example\n---\nBody"):
         raise RuntimeError("valid skill fixture rejected")
-    if not check_skill("skills/test/SKILL.md", "---\nname: wrong\n---\nBody"):
-        raise RuntimeError("invalid skill fixture accepted")
+    folded = "---\nname: test\ndescription: >-\n  Use when handling\n  source evidence.\nmetadata:\n  owner: example\n---\nBody"
+    if check_skill("skills/test/SKILL.md", folded):
+        raise RuntimeError("valid YAML folded description and metadata mapping rejected")
+    invalid_skills = (
+        ("skills/bad--name/SKILL.md", "---\nname: bad--name\ndescription: Example\n---\nBody"),
+        ("skills/test/SKILL.md", "---\nname: test\ndescription: " + "x" * 1025 + "\n---\nBody"),
+        ("skills/test/SKILL.md", "---\nname: test\ndescription: 'unclosed\n---\nBody"),
+        ("skills/test/SKILL.md", "---\nname: test\nname: test\ndescription: Example\n---\nBody"),
+        ("skills/test/SKILL.md", "---\nname: test\ndescription: !!python/object/apply:os.system ['echo unsafe']\n---\nBody"),
+        ("skills/test/SKILL.md", "---\nname: test\ndescription: 3\n---\nBody"),
+        ("skills/test/SKILL.md", "---\nname: test\ndescription: Example\ncompatibility: " + "x" * 501 + "\n---\nBody"),
+        ("skills/test/SKILL.md", "---\nname: test\ndescription: Example\nmetadata:\n  owner: [wrong-type]\n---\nBody"),
+        ("skills/test/SKILL.md", "---\nname: test\ndescription: Example\n---\n"),
+    )
+    for path, bad in invalid_skills:
+        if not check_skill(path, bad):
+            raise RuntimeError("negative skill frontmatter fixture missed: " + path)
+    instruction_path = ".github/instructions/python-tests.instructions.md"
+    if check_copilot_instructions(
+            instruction_path, "---\napplyTo: 'tests/**/*.py, src/**/*.py'\n---\nUse tests."):
+        raise RuntimeError("valid Copilot applyTo frontmatter rejected")
+    invalid_instructions = (
+        "Use tests.",
+        "---\ndescription: Test guidance\n---\nUse tests.",
+        "---\napplyTo: 'tests/**/*.py,'\n---\nUse tests.",
+        "---\napplyTo: ../outside/*.py\n---\nUse tests.",
+        "---\napplyTo: [tests/**/*.py]\n---\nUse tests.",
+    )
+    for bad in invalid_instructions:
+        if not check_copilot_instructions(instruction_path, bad):
+            raise RuntimeError("negative Copilot frontmatter fixture missed")
     if not check_themes("", inv):
         raise RuntimeError("missing theme inventory accepted")
     if not check_helper("unmarked", "unmarked"):
@@ -252,8 +354,10 @@ def main():
         found, examples = scan_markdown(path, source, inventory)
         errors.extend(found)
         scripts.extend(examples)
-        if path.startswith("skills/") and PurePosixPath(path).name == "SKILL.md":
+        if PurePosixPath(path).name == "SKILL.md":
             errors.extend(check_skill(path, source))
+        if path.startswith(".github/instructions/") and path.endswith(".md"):
+            errors.extend(check_copilot_instructions(path, source))
     if "skills/handoff/SKILL.md" not in sources:
         errors.append("missing canonical handoff skill")
     entry = sources.get("core/operating-principles.md", "")
@@ -273,7 +377,7 @@ def main():
         for error in errors:
             print("FAIL:", error, file=sys.stderr)
         return 1
-    print(f"PASS: Markdown fences, pipe tables, local paths, skill metadata, canonical themes and fixture parity ({len(sources)} Markdown files)")
+    print(f"PASS: Markdown fences, pipe tables, local paths, YAML skill/Copilot metadata, canonical themes and fixture parity ({len(sources)} Markdown files)")
     if args.static_only:
         print("PARTIAL ONLY: PowerShell syntax and ownership runtime checks NOT RUN")
         return 0

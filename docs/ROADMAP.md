@@ -42,6 +42,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-GOV-018` | GOV, governance | Add a succinct plain-English owner summary covering action, rationale, significant choices, actual testing/verification, practical effect and what happens next, before the six evidence-based completion items |
 | `AOS-OPS-019` | OPS, operator workflows | Migrate current Windows PowerShell examples, downloaded-script guidance and regression validation to PowerShell 7.7 while preserving operator controls and historical evidence |
 | `AOS-OPS-020` | OPS, operator workflows | Clarify PR draft-to-ready authority, demonstrate optional contract-to-caller review coverage and truthful overlapping validation evidence without expanding mandatory assurance or downstream scope |
+| `AOS-OPS-021` | OPS, operator workflows | Mandate provider-aware frontmatter for project-owned skills and automatically matched Copilot instructions, with source validation and no general Markdown mandate |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. Any future work requires separate allocation and authority.
 
@@ -191,3 +192,21 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 **Read-only portability sampling:** At the time of source assessment, SSDF's security gate in `src/services/security/pilot.py` and MKE's screenshot-reference validation in `src/media_knowledge_extraction/visual_index.py`, together with `tests/test_visual_index.py`, provide distinct producer/caller/failure surfaces. These are **source-inspected examples only**, not executed downstream regressions or proof that the illustrative names exist there. No downstream files, PR states, environments, credentials or workflow settings are in AOS-OPS-020 scope.
 
 **Evidence and authority:** Source guidance is not native provider conformance or a permission enforcement boundary. Owner approval, protected merge and downstream adoption remain separately controlled. Record exact-head CI and review status in the actual PR rather than freezing them into this roadmap.
+
+## Provider-aware frontmatter standard (2026-11-20)
+
+### AOS-OPS-021 | Validate Skill and Scoped Instruction Metadata
+
+| Attribute | Detail |
+| --- | --- |
+| Objective | Implement the owner's approved tiered frontmatter policy so discovery metadata is correct without imposing unnecessary headers on ordinary Markdown |
+| Deliverables | [Tiered authoring policy](../guidance/frontmatter.md), canonical development trigger, safe YAML frontmatter validation and negative cases, pinned parser dependency and non-deploying CI integration, decision and change history |
+| Dependencies | Owner approval of the recommendation, current AOS main baseline, existing handoff skill and validator; AOS-OPS-020 was separately integrated through PR #31 at `c6bdd4fa22e9f7e56453bfec2ce714a85a40e3c9` |
+| Unlocks | Consistent metadata contracts for new or materially edited project-owned skills and automatically matched Copilot path-specific instructions; clearer provider acceptance criteria |
+| Relative cost / effort | Low / Small–Medium |
+| Primary risk | Treating valid YAML as proof that a provider discovered instructions, applying GitHub-specific keys to unrelated clients, or adding a dependency without proper CI/runtime checks |
+| Exit criteria | Existing source checks and PowerShell 7.7 regression remain passing on the exact implementation revision; positive/negative skill and Copilot metadata cases pass; documentation and scope reviewed; owner approves and integrates separately |
+
+**Scope and portability:** The [Agent Skills specification](https://agentskills.io/specification) governs `SKILL.md` names, descriptions and optional metadata. GitHub.com path-scoped Copilot guidance uses `applyTo`, and VS Code can also select manually or by description under its own rules. Neither mechanism is universal across Codex, Claude or project documentation. AOS includes only a development-triggered policy pointer, not a twelfth core theme, new reusable skill or provider configuration. AOS validation covers the actual tracked files and synthetic fixtures, not native provider discovery or downstream adoption.
+
+**Boundaries:** No downstream repositories, platform/provider settings, scripts outside the existing validator, credentials, runtime execution policy, publication, protected merge or deployment are authorised. Decision 52 records the owner-approved policy. Source validation and any CI success must be attributed to the exact checked revision, with owner acceptance and actual provider behaviour recorded separately.
