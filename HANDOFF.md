@@ -41,7 +41,7 @@
 ## Git, PR and acceptance state
 
 - **Working tree and branch visibility:** Verified remote integration baseline `main@c6bdd4fa` (20 November 2026); owner's local checkout not inspected. Live branch/PR revisions must be checked on resumption.
-- **PR / CI / review:** AOS-GOV-018 [PR #29](https://github.com/damiengreig-home/agent-operating-standards/pull/29) AOS-OPS-019 [PR #30](https://github.com/damiengreig-home/agent-operating-standards/pull/30) and AOS-OPS-020 [PR #31](https://github.com/damiengreig-home/agent-operating-standards/pull/31) are historical merged prerequisites. For subsequent changes, reconcile any parallel branch allocations and current PR checks from live GitHub before merging.
+- **PR / CI / review:** AOS-GOV-018 [PR #29](https://github.com/damiengreig-home/agent-operating-standards/pull/29), AOS-OPS-019 [PR #30](https://github.com/damiengreig-home/agent-operating-standards/pull/30) and AOS-OPS-020 [PR #31](https://github.com/damiengreig-home/agent-operating-standards/pull/31) are historical merged prerequisites. For subsequent changes, reconcile any parallel branch allocations and current PR checks from live GitHub before merging.
 - **Merge / deployment:** No deployment in scope.
 - **Evidence limitations:** Safe YAML parsing and static fixtures establish source-contract properties, not actual provider selection or enforcement; runtime and CI success are attributable only to their own revisions. PowerShell synthetic fixtures do not establish real AWS, downloaded-script policy or native client security; historical provider limitations remain.
 
