@@ -160,11 +160,13 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 | Attribute | Detail |
 | --- | --- |
 | Objective | Replace the owner's outdated Windows shell baseline with confirmed PowerShell 7.7 |
-| Deliverables | PowerShell 7.7 operator examples, native-error and UTF-8 guidance, policy checks, maintained fixture, validator and pinned official PowerShell 7.7.0 Windows CI |
+| Deliverables | PowerShell 7.7 operator examples, native-error and UTF-8 guidance, policy checks, maintained fixture, validator and pinned official PowerShell 7.7.0 Windows CI; one-paste owner command blocks with explicit working-directory selection and guarded fast-forward-only branch refresh when required for validation |
 | Dependencies | AOS-GOV-018 PR #29 is the stacked base; owner-confirmed 7.7 availability and unchanged downloaded-script safety rules |
 | Unlocks | One current Windows shell baseline, reduced obsolete dual-host validation and checks against the owner's installed version |
 | Relative cost / effort | Low / Medium |
 | Primary risk | Changed native-error behaviour, policy bypass mistakes or misrepresenting historical testing as new 7.7 assurance |
 | Exit criteria | Source and Markdown checks, exact-head Windows 7.7 syntax/negative-parser and synthetic runtime regression, scoped review and owner-controlled merge |
+
+**Owner-facing execution safeguard:** Decision 51 extends this package: check the actual checkout and upstream before any branch refresh, block dirty or divergent states rather than overwriting local changes, and perform validation and native failure propagation within the same block. A pinned or deliberately uncommitted validation must not be silently moved to another revision.
 
 **Evidence and authority:** Earlier Windows PowerShell 5.1 decisions and test results remain historically accurate; decision 50 supersedes only their current operator-host default. Official 7.7.0 ZIP and release SHA-256 are pinned in CI; no local software installation, downstream rollout, external AWS execution, provider configuration or protected merge is authorised.
