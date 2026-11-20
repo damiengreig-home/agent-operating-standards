@@ -13,6 +13,23 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Stage pinned PowerShell 7.7.0 for validation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $release = 'https://github.com/PowerShell/PowerShell/releases/download/v7.7.0/PowerShell-7.7.0-win-x64.zip'
+          $expectedSha256 = '7c74e03b20a75b59715847439d046a6214b1863ee79b187872980f139bb4a05f'
+          $archive = Join-Path $env:RUNNER_TEMP 'PowerShell-7.7.0-win-x64.zip'
+          $directory = Join-Path $env:RUNNER_TEMP 'aos-pwsh-7.7.0'
+          Invoke-WebRequest -Uri $release -OutFile $archive -ErrorAction Stop
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ine $expectedSha256) { throw 'Pinned PowerShell archive digest mismatch.' }
+          Expand-Archive -LiteralPath $archive -DestinationPath $directory -ErrorAction Stop
+          $executable = Join-Path $directory 'pwsh.exe'
+          if (-not (Test-Path -LiteralPath $executable -PathType Leaf)) { throw 'PowerShell executable missing from verified archive.' }
+          & $executable -NoProfile -NonInteractive -Command 'if ($PSVersionTable.PSVersion.ToString() -ne "7.7.0") { throw "PowerShell 7.7.0 is required." }'
+          $exitCode = $LASTEXITCODE
+          if ($exitCode -ne 0) { throw "Pinned PowerShell validation failed (exit $exitCode)." }
+          $directory | Out-File -LiteralPath $env:GITHUB_PATH -Append -Encoding utf8
       - name: Validate guidance and synthetic safety fixtures
         shell: pwsh
         run: python scripts/validate.py
