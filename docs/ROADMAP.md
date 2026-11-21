@@ -43,6 +43,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-OPS-019` | OPS, operator workflows | Migrate current Windows PowerShell examples, downloaded-script guidance and regression validation to PowerShell 7.7 while preserving operator controls and historical evidence |
 | `AOS-OPS-020` | OPS, operator workflows | Clarify PR draft-to-ready authority, demonstrate optional contract-to-caller review coverage and truthful overlapping validation evidence without expanding mandatory assurance or downstream scope |
 | `AOS-OPS-021` | OPS, operator workflows | Mandate provider-aware frontmatter for project-owned skills and automatically matched Copilot instructions, with source validation and no general Markdown mandate |
+| `AOS-GOV-022` | GOV, governance | Align product-aware sessions, document/skill ownership and version-aware model guidance without expanding delegation or downstream authority |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. Any future work requires separate allocation and authority.
 
@@ -210,3 +211,35 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 **Scope and portability:** The [Agent Skills specification](https://agentskills.io/specification) governs `SKILL.md` names, descriptions and optional metadata. GitHub.com path-scoped Copilot guidance uses `applyTo`, and VS Code can also select manually or by description under its own rules. Neither mechanism is universal across Codex, Claude or project documentation. AOS includes only a development-triggered policy pointer, not a twelfth core theme, new reusable skill or provider configuration. AOS validation covers the actual tracked files and synthetic fixtures, not native provider discovery or downstream adoption.
 
 **Boundaries:** No downstream repositories, platform/provider settings, scripts outside the existing validator, credentials, runtime execution policy, publication, protected merge or deployment are authorised. Decision 52 records the owner-approved policy. Source validation and any CI success must be attributed to the exact checked revision, with owner acceptance and actual provider behaviour recorded separately.
+
+## Product-aware sessions and document ownership (2026-11-21)
+
+### AOS-GOV-022 | Align Provider-Aware Sessions and Skill/Document Ownership
+
+| Attribute | Detail |
+| --- | --- |
+| Objective | Apply the owner’s explicit product/session and document-ownership decisions to generic AOS sources without importing consuming-project controls |
+| Deliverables | Product-aware coordination/reporting and handoff template 2.4; canonical document responsibilities and single-workflow guidance; dated Matt/Superpowers source reconciliation; model-selection principles and durable records |
+| Dependencies / authority | Owner execution request dated 21 November 2026; clean main safely refreshed to `af1bc9b182ce92c548fce6f07d397d0a57058dc3`; roadmap through 021, no open AOS PR or remote feature-branch allocation observed before allocating 022; decisions 53–54 |
+| Unlocks | Direct Codex/ChatGPT Work next-activity advice; compatible skill practices using accepted project records without duplicate plans or new execution authority |
+| Relative cost / effort | Low / Medium |
+| Primary risk | Confusing session coordination with tool delegation, skill proposals with approved design, or source checks with native provider acceptance |
+| Exit criteria | Relevant source/cross-reference review, requested scenario walkthrough, current AOS validator and whitespace checks on the implementation revision; one scoped feature PR for separate owner review/integration |
+| Technical outcome | Generic session and document ownership aligned; source comparison and model guidance qualified by date/provenance. Exact revision, executed commands and check results belong to the carrying PR; this package does not claim native acceptance or owner integration |
+
+**Read-only reference reconciliation (21 November 2026):** SSDF [PR #51](https://github.com/damiengreig-home/self-service-agentic-framework/pull/51) was open, non-draft and unmerged at head `f1ed3edf1b18eca62ea3ef37343dc41681a5138a`, targeting `0f7b38b3c710df45d001b8cd1719ae6fdcccab60`. Its current fourteen-file diff was inspected for ownership/session context. These are dated observations, not future status or AOS validation; SSDF and installed plugin sources remained read-only. [Compatibility guidance](../guidance/external-skills.md#dated-local-source-reconciliation--21-november-2026) owns the skill comparison and its limits.
+
+**Assignment-specific model advice (21 November 2026):** Owner-confirmed options are GPT-6 Luna High, GPT-6.1 Sol Light/Medium and GPT-6 Astra Light/Medium. Prefer Astra Medium for architecture/governance judgement, Sol Medium for engineering/tests and Luna High for settled mechanical documentation. This is task advice, not a permanent ranking or an observation that each model ran here. OpenAI’s [GPT-6 family guide](https://openai.com/index/practical-guide-building-gpt-6/) distinguishes demanding reasoning, coding and efficient routine workloads; its [Work/Codex usage guidance](https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex) describes product-dependent choices, while the [Luna model reference](https://developers.openai.com/api/docs/models/gpt-6-luna) documents supported effort settings. Public documentation supports capability guidance, not this account’s actual availability; API effort names need not match UI labels. Effort labels do not reverse model-family strengths. Generic principles remain in [cost efficiency](../core/cost-efficiency.md#model-and-effort-selection).
+
+**Source scenario walkthrough:** All six cases below reconciled against the edited sources on 21 November 2026 with no material inconsistency found in self-review. This is source-level reasoning, not executed provider behaviour or an independent review. The existing validator does not enforce session semantics; no synthetic agent tests were added to imply behavioural coverage.
+
+| Scenario | Source-level expected result / review focus |
+| --- | --- |
+| Owner-coordinated ChatGPT Web child completes | Preserve master → child → master, no child chaining; normal six-part report, dedicated handback only if requested |
+| Ordinary Codex or ChatGPT Work continuation | Complete authorised scope and recommend next bounded work directly; no ceremonial master return or child-only restriction |
+| Owner requests a next-ticket handover prompt in Codex/Work | Generate only the requested bounded prompt; no automatic chat creation or agent dispatch |
+| Session recommendation or skill calls for reviewer/subagents/worktrees | Recommendation/skill grants no authority; actual owner/project/provider restrictions remain binding |
+| Small, read-only or terminal completion | Plain-English opening plus all six items and a justified product-appropriate session disposition remain required |
+| Existing project uses an accepted plan and established artefacts | Reuse and cross-link project-owned records; preserve approval provenance, package/spec/ticket roles and stricter controls; no duplicate plan tree or retrospective tickets |
+
+**Exclusions:** No plugin install/upgrade/configuration, settings/hooks/global instruction changes, provider execution, independent reviewer dispatch, live infrastructure, downstream writes, worktree creation, protected merge or release. Historical assessments retain original rules and evidence dates; they are not retrospectively certified against this change.

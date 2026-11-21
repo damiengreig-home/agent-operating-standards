@@ -11,18 +11,18 @@
 
 ## Model and effort selection
 
-Use capability tiers, then map them to the models actually available. Do not assume a named model or its cost is available; if unknown, state the tier and that a named selection needs confirmation.
+Use capability tiers, then map them to the models actually available in the selected product. Verify current primary-source model guidance before publishing named-model claims; distinguish owner-confirmed available options from observed runtime identity. Effort labels tune a model and do not reverse model-family strengths. Do not establish a permanent named-model hierarchy; if availability is unknown, state the tier and that a named selection needs confirmation.
 
-| Tier | Use for | Example mapping (Claude, as at 2026-10-30; confirm availability) |
-|---|---|---|
-| Standard, medium effort (default) | Mechanical edits where tests or a diff are the check: renames, revision tables, change logs, templates, generators | Sonnet 5.5, medium |
-| High capability, high effort | Core contract or architecture decision drafting, specification rewrites, cross-document consistency, security or confidentiality wording, recommendations with real trade-offs | Opus 5.5, high |
-| Escalation | Only when the triggers below apply and the lower tier has been tried | Fable 5.1, xhigh |
-| Light, low or medium effort | Simple, low-risk listing or template work | Haiku 5.5, low or medium |
+| Capability | Use for | Effort selection |
+| --- | --- | --- |
+| Routine efficient model | Mechanical documentation, listings and focused repetitive edits with a clear diff/check | Lowest supported effort that reliably meets the task |
+| Engineering model | Implementation, debugging and tests across interacting files | Medium by default; raise for unexplained failures |
+| Strong reasoning model | Architecture, governance, core contracts and consequential trade-offs | Medium or higher as evidence and risk warrant |
+| Escalation | Unresolved contradictions or repeated failures after investigation | Increase capability or effort deliberately; maximum only on owner request |
 
 - Use the maximum effort setting only when the owner asks for it.
 - **Raise** the model or effort when the same fix fails twice, failures are unexplained after one investigation, two sources contradict without an obvious cause, the work changes a core contract, decision record, governance, security or confidentiality text, or the output is a recommendation the owner will decide on.
 - **Lower** it when a decision is recorded and the remaining work is mechanical, or once the contract or decision text is settled.
-- **Start a fresh session** at a work-package boundary, when moving between design and mechanical work, or when context is heavily used. Carry durable **current execution state** through the project `HANDOFF.md`, with roadmap, decision records, changelog and PRs remaining authoritative for their own purposes rather than relying on session memory.
+- **Consider a fresh bounded session** at a work-package boundary, when moving between design and mechanical work, or when context is heavily used; reuse reliable useful context when more efficient. Apply [product-aware coordination](prompting.md#product-aware-session-coordination) without automatic transfer prompts or delegation. Carry durable **current execution state** through the project `HANDOFF.md`, with roadmap, decision records, changelog and PRs remaining authoritative for their own purposes rather than relying on session memory.
 - For core contract or decision-record changes, prefer an independent review in a separate session at high effort.
 - Handover prompts state the tier, model and effort per work package, with the escalation trigger, in line with the reporting item on recommended model and effort.

@@ -11,14 +11,19 @@
 - Execution mode and practical tool/environment assumptions, including a read-only mode when review only is authorised.
 - Proportional acceptance checks and an expected concise completion report, rather than a blanket full test suite.
 
-## Master-managed session transfers
+## Product-aware session coordination
 
-- **Every prompt completion must recommend a session disposition**, not merely a model or thinking effort: reuse the existing session, recommend a fresh master-managed child for a specific bounded purpose, or state that no additional session is required. Give a short context/independence/cost rationale. A child recommends subsequent work *to the master* instead of opening or handing over to another child.
-- The **master session** always orchestrates work, including selecting bounded child activities, sequencing dependencies, reconciling results and deciding what to propose to the owner. Only the master may initiate a child-session handover, and only after an **explicit owner request** for that handover.
-- Recommend a **new child session** when repository isolation, independent review, safety boundaries or context quality justify it. The recommendation can appear in the ordinary completion report; **do not generate the handover prompt automatically**.
-- A **handover** is the owner-requested, bounded transfer of activity from the master to one child. Include the child objective, exclusions, authorised repository, inputs, acceptance criteria, authority boundaries and how to return results.
-- A **handback** is the owner-requested transfer of child findings and outcomes to the master. Children must complete each prompt with the standard six-part completion report, but must **not** automatically generate a handback or initiate another child. Any further child activity is recommended to the master, not chained (`master → child → master`).
-- Source-controlled `HANDOFF.md` is a separate repository checkpoint; refreshing it within authorised scope never automatically requests or creates either session-transfer artefact.
+- **Every prompt completion must recommend a session disposition:** reuse the current session, recommend a new bounded session, or no further session required. Give a short context, independence or cost reason. A recommendation does not create a chat or dispatch an agent.
+- **Codex and ChatGPT Work:** complete authorised scope and recommend the next bounded activity directly. No ceremonial return to a master or child-only next-session restriction applies. A request for a handover prompt to begin the next task or ticket requests the prompt only, not chat creation or agent dispatch.
+- **ChatGPT Web:** preserve the owner’s explicitly used `master → child → master` construct. The master coordinates bounded children, sequences dependencies and reconciles results. Only the master initiates an owner-requested child handover; a child recommends further work to the master and never chains another child.
+- In every product, generate an owner-facing **handover or handback only on explicit owner request**. Include the bounded objective or result, exclusions, repository/write boundary, inputs/evidence, acceptance, authority and next action. Use master/child and return-path language only where the Web construct applies.
+- Source-controlled `HANDOFF.md` is a separate repository checkpoint; refreshing it within authorised scope never requests or creates a transfer prompt.
+- **Tool delegation is separate:** these session rules grant no automatic subagents, reviewer fan-out, worktrees, additional writable repositories, protected merges or production action. Explicit authority and actual provider/project restrictions remain binding; a skill or handover request cannot expand them.
+
+<!-- Preserve existing links while scoping the former universal construct. -->
+<a id="master-managed-session-transfers"></a>
+
+The former universal master-managed transfer rule is superseded by the product-aware rule above; its topology remains applicable to owner-coordinated ChatGPT Web sessions.
 
 ## Prompt discipline
 

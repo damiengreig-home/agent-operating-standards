@@ -8,6 +8,8 @@ Original pilot approach (future material changes only): configure the smallest n
 
 Do not alter the six existing source repositories to compensate for an unverified mechanism.
 
+**Session coordination:** Apply [product-aware coordination](../core/prompting.md#product-aware-session-coordination). Ordinary Codex work may complete authorised scope and recommend the next bounded activity without a master return. Requested handover text does not create a chat or dispatch an agent. Provider adapters and skill tool mappings cannot authorise subagents, worktrees, configuration changes or another writable repository; actual tools and owner/project restrictions control those actions. This is source guidance, not a new native conformance result.
+
 **Selective-loading verification reference for future material changes:** Confirm that the configured user-level entry point is actually seen, that all six mandatory themes are retrieved, and that a documentation-only task does not require the unrelated specialist themes. Then test a downloaded PowerShell-script instruction scenario to confirm `core/development.md` is consulted **before** providing a runnable command; test a task-specific project security rule and the six-part completion/session recommendation. Record the client/version, observed files, checks and gaps; distinguish explicit manual lookup from native loading. Do not infer completion from historical eleven-theme traversal alone.
 
 ## External skills (AOS-GOV-015)
