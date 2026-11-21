@@ -1,6 +1,6 @@
 # Project handoff
 
-> Template version: 2.3
+> Template version: 2.4
 > Purpose: Context-rich, source-controlled **operational checkpoint** for initial resumption, not a substitute for authoritative design, roadmap, decisions, changelog or live verification.
 > Replace template guidance and example placeholders before committing.
 > Terminal checkpoints must survive their own PR merge: retain historical evidence, not claims about live HEAD or the carrying PR's pending integration, including indirect wording such as 'feature-branch implementation pending owner merge'.
@@ -52,7 +52,7 @@
 - **Next authorised action:** `first concrete safe action, or None for a closed implementation scope. Administrative review of the PR carrying this checkpoint belongs in its PR description/owner report, not as a permanent implementation action`
 - **Minimum verification:** `mutable facts to recheck before action; no unnecessary full audits`
 - **When to consult deeper sources:** `specific roadmap/design/decision sections when required by task or mandatory controls`
-- **Session and model:** `reuse or new session; least-cost capable model and effort, or Not applicable when idle`
+- **Session and model:** `reuse / recommend a new bounded session / no further session, with reason; least-cost capable confirmed model and effort, or Not applicable when idle. Master-managed-child wording only for the owner’s explicitly used ChatGPT Web construct; no automatic transfer prompt, chat creation or delegation`
 - **Closure condition if no active work:** `what was completed and what actual new authorisation would reopen execution; do not reopen solely to acknowledge this checkpoint's merge`
 
 ## Execution checkpoints (optional, newest first)

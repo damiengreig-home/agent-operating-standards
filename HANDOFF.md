@@ -1,57 +1,57 @@
 # Project handoff
 
-> Template version: 2.3
+> Template version: 2.4
 > Context-rich, source-controlled operational checkpoint. Not an authority grant, current-HEAD assertion, session-transfer artefact or substitute for live verification.
 
 ## Project context
 
 - **Purpose / current capabilities:** Provider-neutral shared agent standards: six mandatory and five task-triggered themes, scope-first material review, optional governed external skills, AOS-GOV-018 plain-English completion reporting, a PowerShell 7.7 operator baseline under AOS-OPS-019, AOS-OPS-020 review-readiness and evidence-coverage guidance, and AOS-OPS-021 tiered frontmatter guidance. Linked instructions require actual retrieval.
-- **Architecture / operating model:** Native Codex/Copilot pointers reference the canonical entry; [optional handoff skill](skills/handoff/SKILL.md) maintains the source-controlled checkpoint. [Plain-English completion summary plus six evidence-focused items](core/reporting.md#required-completion-report-every-prompt) is separate from owner-requested handover/handback; master → child → master. External skills are assessed, selectively invoked or manually applied from pinned read-only local/remote source, not new authority or mandatory runtime dependencies. Offline local resolution is described in the external skill guidance; actual owner-host access is unverified. The focused validator uses pinned safe YAML parsing for skills and automatically matched Copilot instructions, alongside Markdown and synthetic safety checks; it does not enforce native provider permissions or discovery.
+- **Architecture / operating model:** Native Codex/Copilot pointers reference the canonical entry; [optional handoff skill](skills/handoff/SKILL.md) maintains the checkpoint. [Plain-English opening plus six completion items](core/reporting.md#required-completion-report-every-prompt) remains distinct from explicit-request transfer prompts and tool delegation. [Product-aware coordination](core/prompting.md#product-aware-session-coordination) preserves the owner’s ChatGPT Web master → child → master construct; ordinary Codex/ChatGPT Work sessions may complete scope and recommend the next bounded activity directly. [Process governance](core/process-governance.md#document-lifecycle-and-responsibilities) owns distinct roadmap/specification/ticket/approved-design roles and accepted-plan reuse. Source validation does not enforce native provider permissions or discovery.
 - **Current maturity / consequential constraints:** Historical eleven-theme reading, 2026-11-03 dbt handoff pilot PASS and 17 November AOS-GOV-013 assessment are preserved. Owner-supplied 18 November evidence shows both providers' initial six-theme retrieval and observable reuse PASS, native mechanism PASS WITH LIMITATIONS; technical enforcement NOT VERIFIED, accepted as procedural governance under decision 47. Historical Copilot S4-1 FAIL, specialist retrieval limitations, native handoff skill discovery and automatic write-back remain documented. New external skill native invocation and bootstrap compatibility NOT VERIFIED; see [provider assurance reconciliation](docs/DESIGN.md#aos-ops-014-provider-assurance-reconciliation) and [external skill guidance](guidance/external-skills.md).
 - **Source of context:** [Design](docs/DESIGN.md), [Roadmap](docs/ROADMAP.md), [Decisions](docs/DECISIONS.md), [Change history](docs/CHANGELOG.md).
 
 ## Current execution state
 
 - **Repository:** `damiengreig-home/agent-operating-standards`
-- **Observed at:** 2026-11-20 (Australia/Perth), remote GitHub evidence; mutable PR and CI status requires live reconciliation.
-- **Branch / observed implementation baseline:** AOS-OPS-021 reconciles against verified `main@c6bdd4fa22e9f7e56453bfec2ce714a85a40e3c9`, including merged AOS-OPS-020 PR #31; this dated baseline is not a current-HEAD assertion.
-- **Current or last completed work package:** AOS-OPS-021 | Validate Skill and Scoped Instruction Metadata.
-- **Status:** `no-active-work` within the bounded source implementation; exact-head CI evidence, owner review and protected integration are verified independently from live GitHub records.
-- **Last contributing agent/session:** GPT-6, owner-approved tiered metadata guidance and validator changes.
-- **Scope and exclusions:** AOS frontmatter guidance and entry-point pointer, validator, pinned validation dependency, CI installation step and durable records only; no change to PowerShell fixture, downstream repository, provider configuration, AWS action, protected merge or release authority.
+- **Observed at:** 2026-11-21 (Australia/Perth); mutable PR and CI state requires live reconciliation.
+- **Branch / observed implementation baseline:** Clean main safely fast-forwarded from `4c5340a22183d97ee98e0c59eecdb710f7391e11` to remote `af1bc9b182ce92c548fce6f07d397d0a57058dc3` before branching; this dated starting baseline is not a current-HEAD assertion.
+- **Current or last completed work package:** AOS-GOV-022 | Align Provider-Aware Sessions and Skill/Document Ownership.
+- **Status:** `no-active-work` in the bounded source implementation; verify mutable PR/check state independently.
+- **Last contributing agent/session:** Codex, owner-requested AOS-only implementation.
+- **Scope and exclusions:** Generic instructions, relevant provider/skill guidance and durable records only; SSDF and installed plugin sources read-only. No worktrees, automatic delegation, plugin/configuration changes, infrastructure, downstream writes, protected merge or release.
 
 ## Completed and verified
 
-- **Delivered outcome:** [AOS-OPS-021](docs/ROADMAP.md#aos-ops-021--validate-skill-and-scoped-instruction-metadata) establishes [tiered frontmatter authoring](guidance/frontmatter.md), required Agent Skills YAML and automatically matched Copilot `applyTo` metadata with explicit repository-wide Markdown exclusions. The [validator](scripts/validate.py) safely parses YAML, rejects duplicate keys and validates negative fixtures; [Windows CI](.github/workflows/validate.yml) installs the pinned [parser dependency](requirements-validation.txt). Development guidance links the policy for new/edited applicable files. Existing [AOS-OPS-020 review-readiness guidance](docs/ROADMAP.md#aos-ops-020--clarify-review-readiness-and-evidence-coverage), six mandatory/five task-triggered themes, reporting, handoff topology and PowerShell 7.7 safety remain intact.
-- **Validation and acceptance:** Source history confirms AOS PR #29 integrated at `642d44915895e67d836d2dd7d77f0e5ed6471cca`, PR #30 at `4c5340a22183d97ee98e0c59eecdb710f7391e11`, and PR #31 at `c6bdd4fa22e9f7e56453bfec2ce714a85a40e3c9`. Any AOS-OPS-021 source/CI test success belongs to the exact tested revision in its GitHub PR record, not this durable snapshot. Source validation does not demonstrate Codex/Copilot discovery, inclusion, compliance or owner acceptance.
+- **Delivered outcome:** Product-aware session/reporting rules, distinct document ownership and accepted-plan reuse, handoff template 2.4, [dated skill-source reconciliation](guidance/external-skills.md#dated-local-source-reconciliation--21-november-2026) and capability-based model principles. Existing six-plus-five loading, metadata and PowerShell safety contracts remain intact. Decisions 53–54 preserve earlier decision/evidence history while refining current rules.
+- **Validation and acceptance:** Full AOS validator PASS on 21 November 2026 using Python 3.12.10, pinned PyYAML 6.0.3 and PowerShell 7.7.0 Core: 29 Markdown sources, static positive/negative fixtures, seven PowerShell syntax examples and synthetic file-ownership runtime checks. Two initial table-continuity failures were corrected before the successful run. Exact tested revision, commands and final check results belong in the implementation PR. Verified host: `C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe\pwsh.exe`; bundled 7.6.9 was unsuitable. Manual source/application evidence is not native invocation, provider conformance, owner acceptance or independent review.
 
 ## Remaining work and dependencies
 
-- **Remaining in source implementation scope:** None once the scoped source and validation changes meet their actual PR checks. Correct an evidenced CI/review failure on the same feature branch; owner integration and any downstream pilot remain separately controlled.
+- **Remaining in source implementation scope:** None in completed source scope. Correct evidenced CI/review failures on the same branch under existing authority; separate provider acceptance and downstream adoption remain outside this assignment.
 - **Blockers / waiting conditions:** Native client skill acceptance remains an evidence limitation, not a new mandatory runtime dependency or a grant to configure a client.
 - **Other roadmap work:** AOS-GOV-013 and AOS-OPS-014 historical outcomes preserved. REC-03–REC-06 conditional/deferred, REC-07 rejected.
 - **Deferred work:** Actual provider-native conformance and any downstream pilot require applicable authority and capability; no downstream package allocated.
 
 ## Consequential decisions and authority
 
-- **Constraints and rationale affecting resumption:** Decision 52 approves tiered metadata rather than universal frontmatter; source YAML correctness does not override instruction precedence or authority. Earlier decisions 40/42/44–51 and the PowerShell 7.7 one-paste operator safeguards remain applicable. The previously omitted decision 50/51 register entries are now reconciled from owner-approved PR #30 evidence; they retain historical 5.1 evidence and current 7.7 safeguards.
+- **Constraints and rationale affecting resumption:** Decisions 53–54 scope universal topology wording in decisions 40/48 and clarify document ownership without importing SSDF taxonomy. Plain-English plus six-item reporting, explicit-request transfers, project controls, original design approval provenance, decision 52 metadata and PowerShell safeguards remain binding. Session advice and skills grant no execution/delegation authority.
 - **Owner questions / approvals:** No unresolved design decision within the source scope. This checkpoint asserts no owner acceptance or integration decision.
 - **Current permission boundaries:** No new Git, provider configuration, delegation, downstream, release or production authority from this checkpoint or any external skill.
 
 ## Git, PR and acceptance state
 
-- **Working tree and branch visibility:** Verified remote integration baseline `main@c6bdd4fa` (20 November 2026); owner's local checkout not inspected. Live branch/PR revisions must be checked on resumption.
-- **PR / CI / review:** AOS-GOV-018 [PR #29](https://github.com/damiengreig-home/agent-operating-standards/pull/29), AOS-OPS-019 [PR #30](https://github.com/damiengreig-home/agent-operating-standards/pull/30) and AOS-OPS-020 [PR #31](https://github.com/damiengreig-home/agent-operating-standards/pull/31) are historical merged prerequisites. For subsequent changes, reconcile any parallel branch allocations and current PR checks from live GitHub before merging.
+- **Working tree and branch visibility:** Initial main verified clean; no remote AOS feature branches or open PRs observed before allocating 022. Current branch/diff must be verified on resumption.
+- **PR / CI / review:** Live carrying-PR metadata owns current head, checks and review timing. Historical main includes AOS-OPS-021 through `af1bc9b`; verify mutable state independently.
 - **Merge / deployment:** No deployment in scope.
-- **Evidence limitations:** Safe YAML parsing and static fixtures establish source-contract properties, not actual provider selection or enforcement; runtime and CI success are attributable only to their own revisions. PowerShell synthetic fixtures do not establish real AWS, downloaded-script policy or native client security; historical provider limitations remain.
+- **Evidence limitations:** Existing validator covers Markdown/YAML, theme inventory, PowerShell syntax and synthetic file ownership, not session semantics. Six requested session/ownership cases are source walkthroughs. No provider-native test, independent reviewer or downstream regression was run; historical assurance limits remain.
 
 ## Resumption instructions
 
-- **Next authorised implementation action:** None in completed source scope; verify live state and applicable authority before any further action.
+- **Next authorised implementation action:** None in completed source scope; verify live state and applicable authority before further work.
 - **Minimum verification:** Read [AGENTS.md](AGENTS.md), this checkpoint and [canonical entry](core/operating-principles.md); inspect live branch/PR evidence, the YAML validator result and full Windows PowerShell 7.7 regression.
 - **When to consult deeper sources:** Roadmap for scope, decisions for authority, external skill guidance when relevant, design for evidence, change history for material evolution.
-- **Session and model:** Reuse the currently authorised session for AOS-OPS-021 CI/review corrections; GPT-6 Medium, High for material provider/authority conflicts. No child chaining or automatic handback.
-- **Closure condition if no active work:** Tiered metadata policy, validator and durable records delivered in scope; any separate provider acceptance, downstream rollout or broad documentation uplift requires applicable authority. No merge-acknowledgement-only PR.
+- **Session and model:** Reuse this session for in-scope corrections because context remains useful. Owner-confirmed Astra Medium for governance, Sol Medium for engineering/checks and Luna High for settled mechanical edits; assignment-specific advice, not runtime identities or a permanent hierarchy. No automatic transfer or dispatch.
+- **Closure condition if no active work:** Scoped sources and proportionate checks reconciled; separate provider acceptance, downstream rollout or further implementation requires applicable authority. No merge-acknowledgement-only PR.
 
 ## Execution checkpoints (optional, newest first)
 
@@ -63,4 +63,4 @@
 - **ROADMAP:** [ROADMAP.md](docs/ROADMAP.md)
 - **DECISIONS:** [DECISIONS.md](docs/DECISIONS.md)
 - **CHANGELOG:** [CHANGELOG.md](docs/CHANGELOG.md)
-- **Design / specifications / evidence:** [DESIGN.md](docs/DESIGN.md), [external skill guidance](guidance/external-skills.md), [validator](scripts/validate.py), [handoff skill](skills/handoff/SKILL.md), [template v2.3](skills/handoff/references/HANDOFF.template.md).
+- **Design / specifications / evidence:** [DESIGN.md](docs/DESIGN.md), [external skill guidance](guidance/external-skills.md), [validator](scripts/validate.py), [handoff skill](skills/handoff/SKILL.md), [template v2.4](skills/handoff/references/HANDOFF.template.md).
