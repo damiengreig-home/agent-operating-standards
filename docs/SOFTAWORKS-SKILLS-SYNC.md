@@ -1,0 +1,53 @@
+# AOS-GOV-023: Selective softaworks Agent Skills synchronisation
+
+## Outcome and scope
+
+The AOS owner can select upstream skill directory names through a GitHub Environment variable. An external detector notices changes on [softaworks/agent-toolkit](https://github.com/softaworks/agent-toolkit) `main` and dispatches the **only** trigger of the [AOS update workflow](../.github/workflows/sync-softaworks-skills.yml). The workflow opens or refreshes one owner-review PR when the selected source content changes. It cannot merge, deploy, update providers, execute imported helper scripts, or touch downstream repositories.
+
+The AOS-owned [custom handoff skill](../skills/custom/handoff/SKILL.md) is in `skills/custom/handoff/`. The third-party managed snapshot root is `skills/softaworks/agent-toolkit/`; when selected, each upstream `skills/<name>/` becomes `skills/softaworks/agent-toolkit/<name>/`, accompanied by `LICENSE`, `manifest.json` and `README.md` at the snapshot root. AOS custom and imported namespaces are independent.
+
+This is a controlled **vendored snapshot** maintained by automation, not reference-only loading, live upstream execution, provider installation, or a native multi-provider skill registry. The last merged snapshot remains in force until a later owner-approved PR is merged.
+
+## GitHub setup, owner actions
+
+1. Review and approve this implementation PR, with satisfactory AOS CI; **do not merge automatically**. GitHub requires the `repository_dispatch` workflow definition on the default branch before events can run it.
+2. In **AOS → Settings → Environments → New environment**, create **`external-skills-sync`**. Choose environment protection rules appropriate to a workflow that only proposes PRs; adding reviewer protection here requires extra approval before the update PR can be generated.
+3. In that Environment's **Variables**, create **`SOFTAWORKS_SKILLS`**. Supply a comma-separated list of upstream folder slugs, for example `mermaid-diagrams,c4-architecture`. This is a GitHub Environment variable, not a repository-level variable. The list can be changed without updating the workflow code; changing it alone will **not** trigger a run.
+4. In the same Environment's **Secrets**, create **`AOS_SKILLS_SYNC_TOKEN`**. Prefer a short-lived, AOS-scoped fine-grained PAT with **Contents: read and write** and **Pull requests: read and write**. Use the minimum scopes permitted by the organisation. A stored GitHub App installation token is inappropriate because its expiry is too short; a separately authorised runtime token-minting implementation would be needed instead.
+5. Ensure a PAT-created PR triggers the existing AOS `pull_request` validation; verify CI, required reviews, bot credentials, permitted GitHub Actions, required branch permissions and token expiry/renewal. Protect `main`; preserve owner-only merge authority and do not grant bypass rights to the bot.
+6. The imported snapshot will only be created after a genuine upstream change is detected and processed. No selection is pre-imported by this PR, and no empty selection silently imports the whole toolkit.
+
+**State at implementation authoring:** The connected GitHub operations can write branches and PRs, but **cannot create Environments, their variables or their secrets**. No Environment/secret/variable is assumed to exist until verified in GitHub Settings. The workflow is not activated by this PR alone.
+
+## External change detector, owner setup
+
+AOS cannot subscribe directly to push events in a third-party repository without upstream webhook installation or a separate bridge. The supplied [Cloudflare Worker](../bridge/worker.mjs) polls the upstream `main` commit on a 15-minute cron and uses a Workers KV namespace to remember the last successfully dispatched SHA.
+
+1. Decide whether using Cloudflare Workers/KV is acceptable, including account policy, credential custody, possible quotas/costs and an operational owner. The Worker code is supplied but no service has been created or deployed.
+2. Create a Workers KV namespace and put its actual namespace ID into [wrangler.toml](../bridge/wrangler.toml). Do not commit private credentials or tenant-specific IDs unnecessarily.
+3. Create a **separate** fine-grained PAT (or supported runtime GitHub App credential) scoped to the AOS repository with **Contents: read and write**, sufficient for repository dispatch. Store it as Cloudflare Worker secret **`GITHUB_DISPATCH_TOKEN`**, not in code.
+4. Deploy the Worker using your authorised Cloudflare deployment workflow, configure cron `*/15 * * * *` (UTC), KV binding `SYNC_STATE`, and verify its execution logs. See the current Cloudflare Workers docs before running environment-specific commands.
+5. On first successful poll, the detector **baselines** upstream SHA without dispatching. Every subsequent SHA change triggers a single `repository_dispatch` request. An unchanged SHA does not dispatch. On API failure before the dispatch is accepted, KV retains the last SHA and the next poll retries.
+6. Run one controlled acceptance using a newer upstream SHA (or a separately approved synthetic dispatch), inspect the GitHub Actions run, manifest, bot branch and resulting PR. Do not claim actual upstream trigger acceptance from unit tests alone.
+
+Cloudflare KV is eventually consistent and cron checks are not an immutable event stream. A short-lived intermediate upstream commit may never be observed if main advances between polls; the watcher detects **revision state change**, not every push. If GitHub accepts dispatch but subsequent workflow execution fails, the watcher does not automatically retry the same SHA. Monitoring and explicit incident recovery must cover that case. Use a stronger event source if every upstream commit must be processed.
+
+## Review and risk boundaries
+
+- A source SHA and per-file SHA-256 digest identify provenance, but **hashes do not prove trustworthiness**.
+- The fetch is limited to a verified exact `main` revision and selected skill slugs. Missing, duplicate, invalid, symlinked or oversized sources fail closed.
+- GitHub Actions imports files **as inert data**. It does not run executable helpers, install dependencies, evaluate hooks or process arbitrary upstream command instructions. Inspect helpers, transitive references, external access, licensing and provider compatibility **before approving** the generated PR.
+- The existing AOS source validator checks tracked Markdown paths, link targets, YAML skill metadata and other standards. An upstream skill whose sources violate the AOS contract will fail validation and must not be merged without resolving the incompatibility under owner authority.
+- `SOFTAWORKS_SKILLS` is the only source selection. Removing a slug removes its managed folder in the next change-driven PR. The workflow never edits `skills/custom/`.
+- The bot force-updates only `automation/softaworks-skills-sync` using a revision lease and checks the previous commit authoring convention. **Do not commit human changes to that branch.** Review proposed content using the PR rather than working on the generated branch.
+- The source path in `manifest.json` is an immutable SHA; AOS documentation/policy remains owned by AOS. Imported skills never override AOS, project, provider, organisation or owner authority.
+- Native discovery **is unverified**: Codex, Copilot, Claude Code/Desktop and ChatGPT Web/Work have different installation/discovery contracts. Test a single selected skill in a representative consuming project for each supported client, distinguishing *readable source*, *native discovery*, *invocation* and *authority enforcement*. Some clients may not consume this repository path without separately approved configuration.
+- This integration is limited to `softaworks/agent-toolkit`. Prior governed, reference-only `obra/superpowers` guidance is unchanged; no Superpowers update mechanism is implied.
+
+## Validation and acceptance
+
+Offline tests: `python -m unittest discover -s tests -p test_sync_softaworks_skills.py -v` and `node --test bridge/worker.test.mjs` (requires suitable local Python and Node). Run existing `python scripts/validate.py` with the required pinned dependencies and PowerShell 7.7 host. The AOS Windows PR validation remains authoritative for integrated source checks.
+
+Required owner external acceptance: Environment presence and variable/secret scope; Worker KV and dispatch credential; negative invalid/missing selection; no-op upstream changes; selected change opens exactly one owner PR; deleted selected skill proposal; CI pass; no human branch overwritten; no merge by automation. Confirm whether the 15-minute delay, token renewal and Cloudflare service are acceptable.
+
+**Status:** Implemented on a feature branch for owner review; cloud Environment, Worker deployment, live dispatch, provider-native acceptance and downstream usage are **not** asserted.
