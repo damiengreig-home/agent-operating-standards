@@ -1,0 +1,164 @@
+name: Propose selective softaworks skill updates
+
+# Deliberately dispatch-only. The remote watcher tracks upstream main.
+on:
+  repository_dispatch:
+    types: [softaworks-toolkit-updated]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: softaworks-skills-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: >-
+      github.event.client_payload.source_repository == 'softaworks/agent-toolkit' &&
+      github.event.client_payload.source_ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: external-skills-sync
+    timeout-minutes: 10
+    env:
+      SELECTED_SKILLS: ${{ vars.SOFTAWORKS_SKILLS }}
+      SOURCE_SHA: ${{ github.event.client_payload.after }}
+      BRANCH: automation/softaworks-skills-sync
+    steps:
+      - name: Checkout AOS default branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          token: ${{ secrets.AOS_SKILLS_SYNC_TOKEN }}
+          persist-credentials: true
+
+      - name: Validate event and configuration
+        shell: bash
+        env:
+          TOKEN_PRESENT: ${{ secrets.AOS_SKILLS_SYNC_TOKEN != '' }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo 'Invalid source SHA'; exit 1; }
+          [[ -n "$SELECTED_SKILLS" ]] || { echo 'Missing SOFTAWORKS_SKILLS environment variable'; exit 1; }
+          [[ "$TOKEN_PRESENT" == 'true' ]] || { echo 'Missing AOS_SKILLS_SYNC_TOKEN secret'; exit 1; }
+
+      - name: Verify importer with offline fixtures
+        shell: bash
+        run: python3 -m unittest discover -s tests -p test_sync_softaworks_skills.py -v
+
+      - name: Fetch remote main, read-only
+        id: upstream
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth=1 --branch main --single-branch \
+            https://github.com/softaworks/agent-toolkit.git "$RUNNER_TEMP/softaworks-source"
+          actual="$(git -C "$RUNNER_TEMP/softaworks-source" rev-parse HEAD)"
+          if [[ "$actual" != "$SOURCE_SHA" ]]; then
+            echo "Remote main advanced since notification: event=$SOURCE_SHA current=$actual"
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Stage selected content against AOS main
+        if: steps.upstream.outputs.stale == 'false'
+        id: stage
+        shell: bash
+        run: |
+          set -euo pipefail
+          git switch -C "$BRANCH" origin/main
+          python3 scripts/sync_softaworks_skills.py \
+            --upstream "$RUNNER_TEMP/softaworks-source" \
+            --destination skills/external/softaworks \
+            --skills "$SELECTED_SKILLS" \
+            --commit "$SOURCE_SHA"
+          git add -- skills/external/softaworks
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            echo 'No selected skill or licence changes against AOS main.'
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and update bot-owned branch
+        if: steps.stage.outputs.changed == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'aos-skills-sync[bot]'
+          git config user.email 'aos-skills-sync[bot]@users.noreply.github.com'
+          git commit -m "chore(skills): propose softaworks update $SOURCE_SHA"
+          remote_sha="$(git ls-remote --heads origin "refs/heads/$BRANCH" | cut -f1)"
+          if [[ -n "$remote_sha" ]]; then
+            git fetch --quiet --depth=1 origin "refs/heads/$BRANCH"
+            last_message="$(git log -1 --format=%s FETCH_HEAD)"
+            if [[ "$remote_sha" != "$(git rev-parse origin/main)" && "$last_message" != "chore(skills): propose softaworks update "* ]]; then
+              echo 'Refusing to overwrite a non-bot-owned branch.' >&2
+              exit 1
+            fi
+            git push --force-with-lease="refs/heads/$BRANCH:$remote_sha" \
+              origin "HEAD:refs/heads/$BRANCH"
+          else
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
+
+      - name: Invalidate obsolete proposal if upstream matches main
+        if: steps.stage.outputs.changed == 'false'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.AOS_SKILLS_SYNC_TOKEN }}
+        run: |
+          set -euo pipefail
+          number="$(gh pr list --state open --head "$BRANCH" --base main --json number --jq '.[0].number // empty')"
+          if [[ -n "$number" ]]; then
+            remote_sha="$(git ls-remote --heads origin "refs/heads/$BRANCH" | cut -f1)"
+            if [[ -n "$remote_sha" ]]; then
+              git fetch --quiet --depth=1 origin "refs/heads/$BRANCH"
+              last_message="$(git log -1 --format=%s FETCH_HEAD)"
+              if [[ "$remote_sha" != "$(git rev-parse origin/main)" && "$last_message" != "chore(skills): propose softaworks update "* ]]; then
+                echo 'Refusing to overwrite a non-bot-owned branch.' >&2
+                exit 1
+              fi
+              git push --force-with-lease="refs/heads/$BRANCH:$remote_sha" \
+                origin "HEAD:refs/heads/$BRANCH"
+              gh pr comment "$number" --body 'Selected upstream content matches AOS main. This proposal is empty and may be closed by the owner.'
+            fi
+          fi
+
+      - name: Open or refresh one owner-review PR
+        if: steps.stage.outputs.changed == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.AOS_SKILLS_SYNC_TOKEN }}
+        run: |
+          set -euo pipefail
+          body="$RUNNER_TEMP/softaworks-pr.md"
+          python3 - <<'PYBODY'
+          import os
+          from pathlib import Path
+          sha = os.environ["SOURCE_SHA"]
+          selected = os.environ["SELECTED_SKILLS"]
+          body = f"""## Proposed upstream skill refresh
+
+          - Source: https://github.com/softaworks/agent-toolkit
+          - Upstream main commit: \`{sha}\`
+          - Selected names (Environment variable \`SOFTAWORKS_SKILLS\`): \`{selected}\`
+          - Managed location: \`skills/external/softaworks/\`
+          - Complete selected directories, upstream MIT licence and source-file hashes are included.
+
+          **Review gate:** Inspect upstream instruction changes, executable helpers, transitive instructions,
+          provider compatibility, AOS authority rules and licensing. Do not auto-merge.
+          Existing AOS PR validation must pass. Provider-native discovery needs separate verification.
+          """
+          Path(os.environ["RUNNER_TEMP"], "softaworks-pr.md").write_text(body, encoding="utf-8")
+          PYBODY
+          number="$(gh pr list --state open --head "$BRANCH" --base main --json number --jq '.[0].number // empty')"
+          if [[ -n "$number" ]]; then
+            gh pr edit "$number" --body-file "$body"
+          else
+            gh pr create --base main --head "$BRANCH" \
+              --title 'chore(skills): review softaworks selected skills' \
+              --body-file "$body"
+          fi
