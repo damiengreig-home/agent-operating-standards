@@ -15,14 +15,14 @@
 - **Repository:** `damiengreig-home/agent-operating-standards`
 - **Observed at:** 2026-11-21 (Australia/Perth); mutable PR and CI state requires live reconciliation.
 - **Branch / observed implementation baseline:** Clean main safely fast-forwarded from `4c5340a22183d97ee98e0c59eecdb710f7391e11` to remote `af1bc9b182ce92c548fce6f07d397d0a57058dc3` before branching; this dated starting baseline is not a current-HEAD assertion.
-- **Current or last completed work package:** AOS-GOV-022 | Align Provider-Aware Sessions and Skill/Document Ownership.
-- **Status:** `no-active-work` in the bounded source implementation; verify mutable PR/check state independently.
+- **Current or last completed work package:** AOS-GOV-023 | Separate Custom and Selective Upstream Skills.
+- **Status:** `no-active-work` for the bounded AOS source implementation; current CI and PR review require independent verification; cloud deployment and native discovery are separate owner decisions.
 - **Last contributing agent/session:** Codex, owner-requested AOS-only implementation.
 - **Scope and exclusions:** Generic instructions, relevant provider/skill guidance and durable records only; SSDF and installed plugin sources read-only. No worktrees, automatic delegation, plugin/configuration changes, infrastructure, downstream writes, protected merge or release.
 
 ## Completed and verified
 
-- **Delivered outcome:** Product-aware session/reporting rules, distinct document ownership and accepted-plan reuse, handoff template 2.4, [dated skill-source reconciliation](guidance/external-skills.md#dated-local-source-reconciliation--21-november-2026) and capability-based model principles. Existing six-plus-five loading, metadata and PowerShell safety contracts remain intact. Decisions 53–54 preserve earlier decision/evidence history while refining current rules.
+- **Delivered outcome:** Custom handoff skill relocated under `skills/custom/handoff/`; selective softaworks import and remote-dispatch PR proposal implemented as source only; product-aware session/reporting rules, distinct document ownership and accepted-plan reuse, handoff template 2.4, [dated skill-source reconciliation](guidance/external-skills.md#dated-local-source-reconciliation--21-november-2026) and capability-based model principles. Existing six-plus-five loading, metadata and PowerShell safety contracts remain intact. Decisions 53–54 preserve earlier decision/evidence history while refining current rules.
 - **Validation and acceptance:** Full AOS validator PASS on 21 November 2026 using Python 3.12.10, pinned PyYAML 6.0.3 and PowerShell 7.7.0 Core: 29 Markdown sources, static positive/negative fixtures, seven PowerShell syntax examples and synthetic file-ownership runtime checks. Two initial table-continuity failures were corrected before the successful run. Exact tested revision, commands and final check results belong in the implementation PR. Verified host: `C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe\pwsh.exe`; bundled 7.6.9 was unsuitable. Manual source/application evidence is not native invocation, provider conformance, owner acceptance or independent review.
 
 ## Remaining work and dependencies
@@ -47,7 +47,7 @@
 
 ## Resumption instructions
 
-- **Next authorised implementation action:** None in completed source scope; verify live state and applicable authority before further work.
+- **Next authorised implementation action:** None beyond correcting evidenced validation failures in this bounded source change. Cloud Environment, watcher deployment and provider conformance require separate owner action; verify live Git/CI state.
 - **Minimum verification:** Read [AGENTS.md](AGENTS.md), this checkpoint and [canonical entry](core/operating-principles.md); inspect live branch/PR evidence, the YAML validator result and full Windows PowerShell 7.7 regression.
 - **When to consult deeper sources:** Roadmap for scope, decisions for authority, external skill guidance when relevant, design for evidence, change history for material evolution.
 - **Session and model:** Reuse this session for in-scope corrections because context remains useful. Owner-confirmed Astra Medium for governance, Sol Medium for engineering/checks and Luna High for settled mechanical edits; assignment-specific advice, not runtime identities or a permanent hierarchy. No automatic transfer or dispatch.
