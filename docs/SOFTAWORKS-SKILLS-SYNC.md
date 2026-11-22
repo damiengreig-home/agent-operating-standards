@@ -120,6 +120,18 @@ This **owner-executed**, single-block command creates the GitHub Environment if 
 Do not paste credentials into chat or commit them to the repository. Provision `AOS_SKILLS_SYNC_TOKEN` separately through **Settings → Environments → external-skills-sync → Environment secrets**, or through an authenticated `gh secret set` operation. The command is provided for owner execution and **has not run in this ChatGPT session**.
 
 
+## Upstream-only dependency audit (AOS-GOV-026)
+
+AOS-GOV-026 adds a repository-scoped dependency audit to the existing **downloaded** `softaworks/agent-toolkit` checkout before staging or proposing selected skills. Only explicit repository-relative Markdown/image/reference links and path-shaped inline code outside fenced examples are inspected. The importer never follows URLs, contacts a dependency's origin or executes helpers. All files within each owner-selected skill directory, plus the upstream `LICENSE`, are copied in full as before.
+
+The generated `skills/softaworks/agent-toolkit/dependency-audit.json` records the source file, reference, resolved path, status and counts. `included` means an identified file/dir is within the approved snapshot; `outside-selection` is an existing artifact in the upstream repository that is not in an approved selected skill tree, and **fails the import** rather than silently expanding it; `absent-upstream` means that the referenced file does not exist in the supplied upstream repository and is a **non-blocking review observation**; out-of-repository references and malformed paths are recorded without fetching. An upstream symlink reference fails closed.
+
+For example, the seven translation links in the imported `crafting-effective-readmes/references/art-of-readme.md` are **absent from the original upstream skill tree**, so the sync records them as informational. A valid in-repository reference to `skills/<unselected>/SKILL.md` instead blocks the proposal and identifies the dependency for the owner to consider adding to `SOFTAWORKS_SKILLS`. References elsewhere in the same remote repository but outside selected directories also block until explicitly resolved; they are never automatically copied into an unapproved location.
+
+**Limitations:** This is deterministic reference-closure assurance, not a complete runtime dependency analysis. Dependencies declared implicitly in prose, dynamically constructed paths, package manifests or code may require further human or tool-specific review. Files absent upstream cannot be integrated by a remote-repository-only check. None of the results alone establishes native agent compatibility, permission safety or trustworthiness.
+
+**Acceptance:** After merging AOS-GOV-026, run the GitHub native sync manually. It should update **existing PR #36** with the dependency report, or fail clearly if it detects an existing same-repository dependency outside the approved 22 skills. Require both PR checks to pass and inspect findings before approving the import.
+
 ## Imported snapshot validation and review gates
 
 The first GitHub-native manual synchronisation succeeded in creating [PR #36](https://github.com/damiengreig-home/agent-operating-standards/pull/36) with 22 selected upstream skills at `softaworks/agent-toolkit main@3027f20f3181758385a1bb8c022d4041dfb4de84`. Its initial Windows validator failed on missing targets in upstream example links, foreign pipe-table syntax and the `humanizer` provider-specific `allowed-tools` YAML list. The authenticated fetch and generated PR succeeded.
