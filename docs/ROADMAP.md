@@ -11,7 +11,7 @@
 | Enriched-content validation | Complete for read-only scenarios and final wording recheck | Codex and Copilot scenario checks passed; three wording clarifications subsequently verified in Codex |
 | Wider adoption | Conditional | Focused 2026-11-14 audit of eight consuming `AGENTS.md` entry points found stale reporting anchors and substantive-only wording; AOS adds compatibility and clarity, but downstream source corrections and behavioural checks require independently authorised repository scope |
 | Claude Desktop integration | Deferred | No current product access requirement |
-| Maintenance | Ongoing | One canonical definition per rule, concise evidence-led updates, no custom infrastructure |
+| Maintenance | Ongoing | One canonical definition per rule and concise evidence-led updates; optional external watcher infrastructure only for separately authorised remote-change skill sync |
 | Selective instruction loading | Initial retrieval and observable reuse PASS; accepted with limitations | Both providers showed all six mandatory reads and observable reuse on 2026-11-18; native mechanism accepted with limitations, technical enforcement unverified. See [follow-up](DESIGN.md#aos-ops-014-provider-assurance-reconciliation). |
 | Universal handoff, reporting and co-location | Merged via PR #8 | Root entry documents plus docs planning/decisions/history, context-rich HANDOFF, distinct owner reporting and selective bootstrap |
 | Cross-provider handoff pilot | Accepted and complete | dbt-agentic-framework PRs #3–#5 merged; Codex/Copilot read-only resumption and terminal reasoning observed; owner-supplied final fresh-session check on merged PR #5 PASS. Automatic native skill discovery remains unverified and is not a required acceptance gate |
