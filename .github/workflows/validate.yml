@@ -15,8 +15,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify selective import boundary fixtures
         run: python3 -m unittest discover -s tests -p test_sync_softaworks_skills.py -v
-      - name: Verify upstream change detector fixtures
-        run: node --test bridge/worker.test.mjs
+      - name: Verify GitHub-native scheduling and review boundaries
+        run: python3 -m unittest discover -s tests -p test_sync_workflow.py -v
 
   validate:
     runs-on: windows-latest
