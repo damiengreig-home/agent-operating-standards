@@ -13,17 +13,17 @@
 ## Current execution state
 
 - **Repository:** `damiengreig-home/agent-operating-standards`
-- **Observed at:** 2026-11-21 (Australia/Perth); mutable PR and CI state requires live reconciliation.
-- **Branch / observed implementation baseline:** Clean main safely fast-forwarded from `4c5340a22183d97ee98e0c59eecdb710f7391e11` to remote `af1bc9b182ce92c548fce6f07d397d0a57058dc3` before branching; this dated starting baseline is not a current-HEAD assertion.
+- **Observed at:** 2026-11-22 (Australia/Perth); mutable PR and CI state requires live reconciliation.
+- **Branch / observed implementation baseline:** Remote main verified at `af40fb19a7610c578a2cad52518e8337338a3394` before AOS-GOV-023 feature branch creation on 2026-11-22; this is a dated baseline, not permanent current HEAD.
 - **Current or last completed work package:** AOS-GOV-023 | Separate Custom and Selective Upstream Skills.
 - **Status:** `no-active-work` for the bounded AOS source implementation; current CI and PR review require independent verification; cloud deployment and native discovery are separate owner decisions.
-- **Last contributing agent/session:** Codex, owner-requested AOS-only implementation.
-- **Scope and exclusions:** Generic instructions, relevant provider/skill guidance and durable records only; SSDF and installed plugin sources read-only. No worktrees, automatic delegation, plugin/configuration changes, infrastructure, downstream writes, protected merge or release.
+- **Last contributing agent/session:** ChatGPT Web via connected GitHub repository operations, owner-requested AOS-GOV-023 implementation.
+- **Scope and exclusions:** AOS custom skill relocation, selective importer, dispatch-only workflow, external detector source, offline test fixtures and policy records. No cloud provisioning, credentials, provider settings, downstream writes, protected merge, source execution or release.
 
 ## Completed and verified
 
 - **Delivered outcome:** Custom handoff skill relocated under `skills/custom/handoff/`; selective softaworks import and remote-dispatch PR proposal implemented as source only; product-aware session/reporting rules, distinct document ownership and accepted-plan reuse, handoff template 2.4, [dated skill-source reconciliation](guidance/external-skills.md#dated-local-source-reconciliation--21-november-2026) and capability-based model principles. Existing six-plus-five loading, metadata and PowerShell safety contracts remain intact. Decisions 53–54 preserve earlier decision/evidence history while refining current rules.
-- **Validation and acceptance:** Full AOS validator PASS on 21 November 2026 using Python 3.12.10, pinned PyYAML 6.0.3 and PowerShell 7.7.0 Core: 29 Markdown sources, static positive/negative fixtures, seven PowerShell syntax examples and synthetic file-ownership runtime checks. Two initial table-continuity failures were corrected before the successful run. Exact tested revision, commands and final check results belong in the implementation PR. Verified host: `C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe\pwsh.exe`; bundled 7.6.9 was unsuitable. Manual source/application evidence is not native invocation, provider conformance, owner acceptance or independent review.
+- **Validation and acceptance:** The full AOS validator PASS on 21 November 2026 applies to earlier AOS-GOV-022 revision only, not this feature branch. AOS-GOV-023 adds offline importer and watcher tests to PR CI, whose actual results must be verified on the carrying PR; no remote workflow, Environment, Worker, imported skill or provider-native runtime validation has occurred in this implementation. Earlier validation used Python 3.12.10, pinned PyYAML 6.0.3 and PowerShell 7.7.0 Core: 29 Markdown sources, static positive/negative fixtures, seven PowerShell syntax examples and synthetic file-ownership runtime checks. Two initial table-continuity failures were corrected before the successful run. Exact tested revision, commands and final check results belong in the implementation PR. Verified host: `C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe\pwsh.exe`; bundled 7.6.9 was unsuitable. Manual source/application evidence is not native invocation, provider conformance, owner acceptance or independent review.
 
 ## Remaining work and dependencies
 
