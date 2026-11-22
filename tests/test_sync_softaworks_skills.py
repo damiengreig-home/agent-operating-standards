@@ -26,15 +26,15 @@ class SyncTests(unittest.TestCase):
             "A", encoding="utf-8"
         )
         (self.upstream / "LICENSE").write_text("MIT fixture", encoding="utf-8")
-        self.dest = self.root / "aos" / "skills" / "external" / "softaworks"
-        (self.root / "aos" / "skills" / "handoff").mkdir(parents=True)
-        (self.root / "aos" / "skills" / "handoff" / "SKILL.md").write_text(
+        self.dest = self.root / "aos" / "skills" / "softaworks" / "agent-toolkit"
+        (self.root / "aos" / "skills" / "custom" / "handoff").mkdir(parents=True)
+        (self.root / "aos" / "skills" / "custom" / "handoff" / "SKILL.md").write_text(
             "untouched", encoding="utf-8"
         )
 
     def test_first_import_and_idempotence(self):
         self.assertTrue(run(self.upstream, self.dest, "one", self.SHA1))
-        self.assertTrue((self.dest / "skills" / "one" / "references" / "readme.md").exists())
+        self.assertTrue((self.dest / "one" / "references" / "readme.md").exists())
         self.assertEqual(
             json.loads((self.dest / "manifest.json").read_text())["source_commit"],
             self.SHA1,
@@ -45,7 +45,7 @@ class SyncTests(unittest.TestCase):
             self.SHA1,
         )
         self.assertEqual(
-            (self.root / "aos" / "skills" / "handoff" / "SKILL.md").read_text(),
+            (self.root / "aos" / "skills" / "custom" / "handoff" / "SKILL.md").read_text(),
             "untouched",
         )
 
