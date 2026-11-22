@@ -143,9 +143,9 @@ jobs:
           body = f"""## Proposed upstream skill refresh
 
           - Source: https://github.com/softaworks/agent-toolkit
-          - Upstream main commit: \`{sha}\`
-          - Selected names (Environment variable \`SOFTAWORKS_SKILLS\`): \`{selected}\`
-          - Managed location: \`skills/softaworks/agent-toolkit/\`
+          - Upstream main commit: `{sha}`
+          - Selected names (Environment variable `SOFTAWORKS_SKILLS`): `{selected}`
+          - Managed location: `skills/softaworks/agent-toolkit/`
           - Complete selected directories, upstream MIT licence and source-file hashes are included.
 
           **Review gate:** Inspect upstream instruction changes, executable helpers, transitive instructions,
