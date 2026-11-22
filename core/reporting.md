@@ -59,7 +59,7 @@ For multi-repository work, show status and PR review timing per repository and g
 
 **Product boundary:** [Product-aware coordination](prompting.md#product-aware-session-coordination) owns the rule. Preserve `master → child → master` when the owner explicitly uses coordinated ChatGPT Web sessions; the master is sole orchestrator and children return subsequent proposals without chaining children. Codex and ChatGPT Work have no ceremonial master return or child-only next-session restriction. In every product, do not automatically issue transfer artefacts upon completion, PR merge, a fresh-session recommendation or a repository `HANDOFF.md` update. Tool delegation remains separately authority-gated.
 
-The repository's source-controlled `HANDOFF.md` is a **durable operational checkpoint**, not either owner-facing session-transfer artefact. It may be updated within the authorised repository scope at meaningful boundaries under the [handoff skill](../skills/handoff/SKILL.md); no chat handover or handback is implied. Apply the [shared merge-stable HANDOFF and ROADMAP guidance](../skills/handoff/SKILL.md#merge-stable-handoff-and-roadmap-outcomes) when an authorised PR updates either durable project record; transient PR review/merge status belongs in PR metadata and this owner-facing report, not as a lasting project state.
+The repository's source-controlled `HANDOFF.md` is a **durable operational checkpoint**, not either owner-facing session-transfer artefact. It may be updated within the authorised repository scope at meaningful boundaries under the [handoff skill](../skills/custom/handoff/SKILL.md); no chat handover or handback is implied. Apply the [shared merge-stable HANDOFF and ROADMAP guidance](../skills/custom/handoff/SKILL.md#merge-stable-handoff-and-roadmap-outcomes) when an authorised PR updates either durable project record; transient PR review/merge status belongs in PR metadata and this owner-facing report, not as a lasting project state.
 
 ## Consistent owner-facing output template
 
@@ -72,7 +72,7 @@ For each prompt completion, lead with **In plain English** (actual action, ratio
 5. **Next tasks:** `ordered actions, authority boundary and session continuation/handover`
 6. **Recommended LLM / thinking effort:** `capability/model, effort; explicit session disposition (reuse / recommend new bounded session / no further session), one-sentence reason and escalation trigger; master-managed-child terminology only where the Web construct applies`
 
-The [shared handoff skill](../skills/handoff/SKILL.md) separately maintains durable repository execution context when relevant and authorised. Do not require a file update for every conversational status report, do not replace completion with a checkpoint link, and do not generate a session handover or handback without the owner's explicit request.
+The [shared handoff skill](../skills/custom/handoff/SKILL.md) separately maintains durable repository execution context when relevant and authorised. Do not require a file update for every conversational status report, do not replace completion with a checkpoint link, and do not generate a session handover or handback without the owner's explicit request.
 
 ## During execution
 
