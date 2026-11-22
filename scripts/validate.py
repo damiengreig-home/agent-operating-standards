@@ -450,6 +450,49 @@ def validate_vendor_snapshot(root, tracked_files):
                 except OSError as exc:
                     errors.append(f"{tracked}: cannot hash imported source ({type(exc).__name__})")
 
+    report_path = VENDOR_PREFIX + "dependency-audit.json"
+    if report_path in imported:
+        try:
+            report = json.loads((root / report_path).read_text(encoding="utf-8"))
+        except (ValueError, OSError) as exc:
+            errors.append(f"{report_path}: unreadable dependency audit ({type(exc).__name__})")
+        else:
+            if not isinstance(report, dict) or report.get("format") != "repo-dependencies-1.0":
+                errors.append(f"{report_path}: unexpected report format")
+            elif not isinstance(report.get("references"), list):
+                errors.append(f"{report_path}: missing dependency reference inventory")
+            else:
+                for record in report["references"]:
+                    keys = ("source", "reference", "target", "kind", "status")
+                    if not isinstance(record, dict) or any(
+                        not isinstance(record.get(key), str) for key in keys
+                    ):
+                        errors.append(f"{report_path}: malformed dependency record")
+                        continue
+                    source, target, status = (
+                        record["source"], record["target"], record["status"]
+                    )
+                    if not any(source.startswith(f"skills/{name}/") for name in selected_set):
+                        errors.append(f"{report_path}: source outside approved selection: {source}")
+                    if status == "included":
+                        if target != "LICENSE" and not any(
+                            target == f"skills/{name}" or target.startswith(f"skills/{name}/")
+                            for name in selected_set
+                        ):
+                            errors.append(f"{report_path}: target outside selection: {target}")
+                        elif target != "LICENSE":
+                            relative = target[len("skills/"):]
+                            if relative not in declared and not any(
+                                key.startswith(relative.rstrip("/") + "/") for key in declared
+                            ):
+                                errors.append(f"{report_path}: included target missing from snapshot: {target}")
+                    elif status in ("outside-selection", "unsafe-upstream-symlink"):
+                        errors.append(f"{report_path}: unapproved dependency: {source} -> {target}")
+                    elif status not in (
+                        "absent-upstream", "outside-repo", "invalid-repo-path"
+                    ):
+                        errors.append(f"{report_path}: unknown dependency status: {status}")
+
     for name in selected:
         skill_path = VENDOR_PREFIX + name + "/SKILL.md"
         if skill_path not in actual_files:
