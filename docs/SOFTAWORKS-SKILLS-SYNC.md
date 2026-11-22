@@ -12,16 +12,26 @@ This is a controlled **vendored snapshot** maintained by automation, not referen
 
 1. Review and approve this implementation PR, with satisfactory AOS CI; **do not merge automatically**. GitHub requires the `repository_dispatch` workflow definition on the default branch before events can run it.
 2. In **AOS → Settings → Environments → New environment**, create **`external-skills-sync`**. Choose environment protection rules appropriate to a workflow that only proposes PRs; adding reviewer protection here requires extra approval before the update PR can be generated.
-3. In that Environment's **Variables**, create **`SOFTAWORKS_SKILLS`**. Supply the **owner-confirmed** comma-separated list of upstream folder slugs. `mermaid-diagrams,c4-architecture` is an illustration only, **not an authorised selection**. This is a GitHub Environment variable, not a repository-level variable. The list can be changed without updating workflow code; changing it alone will **not** trigger a run. An empty value intentionally fails validation rather than importing all skills.
+3. In that Environment's **Variables**, create **`SOFTAWORKS_SKILLS`** using the **22 owner-approved slugs** recorded below and embedded in the one-paste setup command. All 22 directories were confirmed present in the upstream repository on 2026-11-22. This is a GitHub Environment variable, not a repository-level variable. It can be changed without modifying the workflow code, but changing it alone will **not** trigger a run. An empty value intentionally fails validation rather than importing all skills.
 4. In the same Environment's **Secrets**, create **`AOS_SKILLS_SYNC_TOKEN`**. Prefer a short-lived, AOS-scoped fine-grained PAT with **Contents: read and write** and **Pull requests: read and write**. Use the minimum scopes permitted by the organisation. A stored GitHub App installation token is inappropriate because its expiry is too short; a separately authorised runtime token-minting implementation would be needed instead.
 5. Ensure a PAT-created PR triggers the existing AOS `pull_request` validation; verify CI, required reviews, bot credentials, permitted GitHub Actions, required branch permissions and token expiry/renewal. Protect `main`; preserve owner-only merge authority and do not grant bypass rights to the bot.
 6. The imported snapshot will only be created after a genuine upstream change is detected and processed. No selection is pre-imported by this PR, and no empty selection silently imports the whole toolkit.
 
 **Environment administration boundary:** The available connected GitHub operations can write branches and PRs, but **cannot create Environments, variables or secrets**. The owner must provision and confirm them through authenticated GitHub Settings or the GitHub CLI. No Environment, variable or secret is assumed to exist until verified. The workflow is not activated by this PR alone.
 
+### Owner-approved skill selection (22 skills, 2026-11-22)
+
+The `SOFTAWORKS_SKILLS` GitHub Environment variable must contain exactly the following comma-separated value initially:
+
+```text
+agent-md-refactor,c4-architecture,commit-work,crafting-effective-readmes,daily-meeting-update,database-schema-designer,difficult-workplace-conversations,draw-io,excalidraw,feedback-mastery,game-changing-features,humanizer,lesson-learned,mermaid-diagrams,naming-analyzer,professional-communication,qa-test-planner,reducing-entropy,requirements-clarity,session-handoff,skill-judge,writing-clearly-and-concisely
+```
+
+Each slug has been verified against `softaworks/agent-toolkit/skills/`. The selection is documented for provenance, but **the GitHub Environment variable is the runtime source of truth**. This documentation does not itself populate the Environment or import skill files.
+
 ### One-paste owner provisioning (PowerShell 7.7 and GitHub CLI)
 
-This **owner-executed**, single-block command creates the GitHub Environment if missing, then populates its sole required Environment variable. It prompts for the approved skill selection and verifies slugs against the upstream inventory. It preserves existing Environment protection rules and does not create a secret, deploy the watcher, merge the PR or execute imported skills. Authenticate the GitHub CLI (`gh`) with sufficient repository rights first.
+This **owner-executed**, single-block command creates the GitHub Environment if missing, then populates its sole required Environment variable. It sets the approved 22-skill selection shown above and verifies every slug against the upstream inventory. It preserves existing Environment protection rules and does not create a secret, deploy the watcher, merge the PR or execute imported skills. Authenticate the GitHub CLI (`gh`) with sufficient repository rights first.
 
 ```powershell
 & {
@@ -35,8 +45,31 @@ This **owner-executed**, single-block command creates the GitHub Environment if 
     & gh auth status --hostname github.com
     if ($LASTEXITCODE -ne 0) { throw 'GitHub CLI authentication is required.' }
 
-    $selection = Read-Host 'Enter approved softaworks skill slugs, separated by commas'
-    $skills = @($selection.Split(',') | ForEach-Object { $_.Trim() })
+    # Exact owner-approved selection, 2026-11-22.
+    $skills = @(
+        'agent-md-refactor',
+        'c4-architecture',
+        'commit-work',
+        'crafting-effective-readmes',
+        'daily-meeting-update',
+        'database-schema-designer',
+        'difficult-workplace-conversations',
+        'draw-io',
+        'excalidraw',
+        'feedback-mastery',
+        'game-changing-features',
+        'humanizer',
+        'lesson-learned',
+        'mermaid-diagrams',
+        'naming-analyzer',
+        'professional-communication',
+        'qa-test-planner',
+        'reducing-entropy',
+        'requirements-clarity',
+        'session-handoff',
+        'skill-judge',
+        'writing-clearly-and-concisely'
+    )
     if ($skills.Count -eq 0 -or @($skills | Where-Object {
         $_ -cnotmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$'
     }).Count -gt 0) { throw 'Invalid or empty skill selection.' }
