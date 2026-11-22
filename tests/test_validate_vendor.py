@@ -25,7 +25,7 @@ class VendorSnapshotValidationTests(unittest.TestCase):
             "allowed-tools:\n  - Read\n  - Write\n---\n\n"
             "## Deliberately foreign examples\n\n"
             "| Not a canonical AOS table |\n"
-            "[not in imported snapshot](missing-upstream-resource.md)\n",
+            "[not in imported snapshot](missing-upstream-resource.md)\n"
         ).encode("utf-8"))
         (skill / "reference.md").write_text(
             "Reference linked from another upstream repository.\n", encoding="utf-8"
