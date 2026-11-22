@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { checkForChange } from './worker.mjs';
 const A = 'a'.repeat(40);
 const B = 'b'.repeat(40);
@@ -53,4 +54,9 @@ test('failed dispatch leaves checkpoint for retry', async () => {
   };
   await assert.rejects(checkForChange(f.env, failing), /403/);
   assert.equal(f.state.get('softaworks-main-last-dispatched'), A);
+});
+
+test('external watcher is scheduled daily, not every fifteen minutes', () => {
+  const wrangler = readFileSync(new URL('./wrangler.toml', import.meta.url), 'utf8');
+  assert.match(wrangler, /^crons\s*=\s*\["0 0 \* \* \*"]\s*$/m);
 });
