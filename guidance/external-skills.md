@@ -2,6 +2,14 @@
 
 **Scope:** User-generic guidance for AOS-governed engineering work. The [canonical selection rule](../core/agent-behaviour.md#external-engineering-skills) owns activation and conflict behaviour; the [engineering practices](../core/development.md#engineering-practices) own portable engineering expectations. This guidance records an assessed external capability, not a new universally loaded theme, runtime dependency, installer, skill registry or blanket authorisation. Project instructions and provider/organisation restrictions continue to apply.
 
+## Selectively imported softaworks skills: scoped exception (AOS-GOV-023)
+
+The previous **reference-only** default remains appropriate for `obra/superpowers` and other unassessed sources. The owner has authorised a separate, review-gated **snapshot synchronisation mechanism** specifically for [`softaworks/agent-toolkit`](https://github.com/softaworks/agent-toolkit). The [operator instructions](../docs/SOFTAWORKS-SKILLS-SYNC.md) define its configuration, external change detector, PR-only update and current validation limitations.
+
+AOS-owned skills live under `skills/custom/<name>/`. Selected softaworks snapshots live under `skills/softaworks/agent-toolkit/<name>/`. A recorded upstream commit, per-file hashes, licence and approved selection preserve provenance and change visibility, **not** trust, whole-project approval or native provider invocation. The importer never executes imported files. Each PR must be reviewed for behavioural conflicts, transitive requirements, helper execution, dependency installation, data disclosure and security before owner approval; the source validator is necessary but not sufficient. A newly selected skill is **unassessed** until that review. The six mandatory and five task-triggered AOS themes, owner permissions, provider precedence and project-specific restrictions are unchanged.
+
+Selected imported skills are optional and contextually resolved; placement in Git does not grant automatic discovery across Codex, Copilot, Claude Desktop/Code, ChatGPT Web/Work or downstream projects. Any required provider-native installation, path adapter, global settings update or downstream rollout is a separately authorised task with real client evidence. This exception does not change the Superpowers assessment/pin, introduce an automatic update for Superpowers, or turn third-party skill instructions into AOS governance policy.
+
 ## Assessed capability
 
 - Upstream: [obra/superpowers](https://github.com/obra/superpowers), source revision [`22f0b463e7a5e579904dd6211a520321035526f7`](https://github.com/obra/superpowers/commit/22f0b463e7a5e579904dd6211a520321035526f7), release v7.0.2, revision dated 2026-11-03; assessed 2026-11-18 against AOS-OPS-014 baseline.
