@@ -53,6 +53,9 @@ jobs:
       - name: Validate imported snapshot boundary fixtures
         shell: pwsh
         run: python -m unittest discover -s tests -p test_validate_vendor.py -v
+      - name: Verify raw vendor checkout bytes on Windows-style Git configuration
+        shell: pwsh
+        run: python -m unittest discover -s tests -p test_vendor_checkout_fidelity.py -v
       - name: Validate AOS GFM and tool metadata fixtures
         shell: pwsh
         run: python -m unittest discover -s tests -p test_aos_format.py -v
