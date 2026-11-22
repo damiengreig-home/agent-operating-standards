@@ -71,10 +71,10 @@ jobs:
           git switch -C "$BRANCH" origin/main
           python3 scripts/sync_softaworks_skills.py \
             --upstream "$RUNNER_TEMP/softaworks-source" \
-            --destination skills/external/softaworks \
+            --destination skills/softaworks/agent-toolkit \
             --skills "$SELECTED_SKILLS" \
             --commit "$SOURCE_SHA"
-          git add -- skills/external/softaworks
+          git add -- skills/softaworks/agent-toolkit
           if git diff --cached --quiet; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             echo 'No selected skill or licence changes against AOS main.'
@@ -145,7 +145,7 @@ jobs:
           - Source: https://github.com/softaworks/agent-toolkit
           - Upstream main commit: \`{sha}\`
           - Selected names (Environment variable \`SOFTAWORKS_SKILLS\`): \`{selected}\`
-          - Managed location: \`skills/external/softaworks/\`
+          - Managed location: \`skills/softaworks/agent-toolkit/\`
           - Complete selected directories, upstream MIT licence and source-file hashes are included.
 
           **Review gate:** Inspect upstream instruction changes, executable helpers, transitive instructions,
