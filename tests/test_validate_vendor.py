@@ -54,9 +54,10 @@ class VendorSnapshotValidationTests(unittest.TestCase):
         self.assertEqual(self.validate(), [])
         source = (self.dest / "example" / "SKILL.md").read_text()
         # The full AOS-owned policy is not silently weakened.
-        self.assertTrue(check_skill(
+        # Valid YAML tool lists are permitted for AOS-owned skills too.
+        self.assertEqual(check_skill(
             "skills/custom/example/SKILL.md", source
-        ))
+        ), [])
         self.assertTrue(scan_markdown(
             "skills/custom/example/SKILL.md", source, set()
         )[0])

@@ -14,6 +14,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from skill_dependencies import audit_dependencies, enforce_selection
+
 UPSTREAM = "softaworks/agent-toolkit"
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SHA = re.compile(r"^[0-9a-f]{40}$")
@@ -81,6 +83,12 @@ def run(upstream: Path, destination: Path, raw: str, commit: str) -> bool:
     for name in names:
         source_files.extend(files_under(upstream / "skills" / name))
     checks(source_files)
+    audit = audit_dependencies(upstream, names)
+    enforce_selection(audit)
+    print(
+        "UPSTREAM_DEPENDENCIES: "
+        + ", ".join(f"{status}={count}" for status, count in audit["counts"].items())
+    )
     destination.parent.mkdir(parents=True, exist_ok=True)
 
     with tempfile.TemporaryDirectory(prefix="softaworks-stage-", dir=destination.parent) as tmp:
@@ -96,10 +104,17 @@ def run(upstream: Path, destination: Path, raw: str, commit: str) -> bool:
                 current_files = {
                     p.relative_to(destination).as_posix(): digest(p)
                     for p in files_under(destination)
-                    if p.parent != destination or p.name not in {"manifest.json", "README.md"}
+                    if p.parent != destination or p.name not in {"manifest.json", "README.md", "dependency-audit.json"}
                 }
-                if previous.get("selected_skills") == names and current_files == content_hashes:
-                    print("NO_CHANGE: selected skill content and licence match managed copy")
+                if (
+                    previous.get("selected_skills") == names
+                    and current_files == content_hashes
+                    and (destination / "dependency-audit.json").is_file()
+                    and json.loads(
+                        (destination / "dependency-audit.json").read_text(encoding="utf-8")
+                    ) == audit
+                ):
+                    print("NO_CHANGE: selected skill content, licence and dependency audit match")
                     return False
             except (ValueError, OSError, json.JSONDecodeError):
                 pass
@@ -112,6 +127,9 @@ def run(upstream: Path, destination: Path, raw: str, commit: str) -> bool:
         }
         (stage / "manifest.json").write_text(
             json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        (stage / "dependency-audit.json").write_text(
+            json.dumps(audit, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
         (stage / "README.md").write_text(
             "# Managed external Agent Skills: softaworks\n\n"

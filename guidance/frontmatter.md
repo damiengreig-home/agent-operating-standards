@@ -52,3 +52,9 @@ Keep this policy at one source. Link from the canonical development trigger rath
 ## Vendored third-party metadata boundary (AOS-GOV-025)
 
 The AOS authoring conventions above apply to **project-owned** skills. For a selected upstream softaworks snapshot, the [imported skill validator](../docs/SOFTAWORKS-SKILLS-SYNC.md#imported-snapshot-validation-and-review-gates) safely parses YAML, checks the required matching `name` and bounded `description`, and retains upstream optional fields verbatim. Provider-specific `allowed-tools` lists do not grant Git, execution, disclosure or delegation authority. They are not a reason to rewrite vendor content or relax AOS-owned metadata requirements.
+
+## AOS-GOV-026 | Valid metadata and table syntax
+
+For **AOS-owned** `SKILL.md` files, experimental `allowed-tools` may be represented either as a non-empty bounded string or a bounded YAML sequence of non-empty text entries. The structural validator allows up to 64 entries, each at most 128 characters and at most 4,096 characters in aggregate. It does **not** translate metadata into runtime execution authority, nor establish that every consuming provider accepts both encodings. The upstream version is retained verbatim under the independent vendor source rules.
+
+AOS's pipe-led Markdown table checker now accepts GitHub-Flavoured Markdown delimiter cells containing **one or more hyphens**, optionally with alignment colons. Table header/delimiter structure, column consistency under the AOS authored-source convention, fenced code and local links are still checked. This narrow correction does not claim the checker fully implements the entire GFM grammar or verifies actual renderer output.
