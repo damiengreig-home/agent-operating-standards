@@ -1,9 +1,11 @@
 name: Propose selective softaworks skill updates
 
-# Deliberately dispatch-only. The remote watcher tracks upstream main.
+# Daily upstream check, with explicit manual execution for acceptance or recovery.
+# GitHub Actions runs schedule on the default branch; times below are UTC.
 on:
-  repository_dispatch:
-    types: [softaworks-toolkit-updated]
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,15 +16,11 @@ concurrency:
 
 jobs:
   sync:
-    if: >-
-      github.event.client_payload.source_repository == 'softaworks/agent-toolkit' &&
-      github.event.client_payload.source_ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: external-skills-sync
     timeout-minutes: 10
     env:
       SELECTED_SKILLS: ${{ vars.SOFTAWORKS_SKILLS }}
-      SOURCE_SHA: ${{ github.event.client_payload.after }}
       BRANCH: automation/softaworks-skills-sync
     steps:
       - name: Checkout AOS default branch
@@ -39,7 +37,6 @@ jobs:
           TOKEN_PRESENT: ${{ secrets.AOS_SKILLS_SYNC_TOKEN != '' }}
         run: |
           set -euo pipefail
-          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo 'Invalid source SHA'; exit 1; }
           [[ -n "$SELECTED_SKILLS" ]] || { echo 'Missing SOFTAWORKS_SKILLS environment variable'; exit 1; }
           [[ "$TOKEN_PRESENT" == 'true' ]] || { echo 'Missing AOS_SKILLS_SYNC_TOKEN secret'; exit 1; }
 
@@ -47,23 +44,18 @@ jobs:
         shell: bash
         run: python3 -m unittest discover -s tests -p test_sync_softaworks_skills.py -v
 
-      - name: Fetch remote main, read-only
-        id: upstream
+      - name: Resolve current upstream main revision
         shell: bash
         run: |
           set -euo pipefail
           git clone --quiet --depth=1 --branch main --single-branch \
             https://github.com/softaworks/agent-toolkit.git "$RUNNER_TEMP/softaworks-source"
           actual="$(git -C "$RUNNER_TEMP/softaworks-source" rev-parse HEAD)"
-          if [[ "$actual" != "$SOURCE_SHA" ]]; then
-            echo "Remote main advanced since notification: event=$SOURCE_SHA current=$actual"
-            echo "stale=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "stale=false" >> "$GITHUB_OUTPUT"
-          fi
+          [[ "$actual" =~ ^[0-9a-f]{40}$ ]] || { echo 'Invalid upstream SHA'; exit 1; }
+          printf 'SOURCE_SHA=%s\n' "$actual" >> "$GITHUB_ENV"
+          echo "Resolved softaworks/agent-toolkit main at $actual"
 
       - name: Stage selected content against AOS main
-        if: steps.upstream.outputs.stale == 'false'
         id: stage
         shell: bash
         run: |
@@ -78,8 +70,10 @@ jobs:
           if git diff --cached --quiet; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             echo 'No selected skill or licence changes against AOS main.'
+            echo 'No selected skill or licence changes. No PR needed.' >> "$GITHUB_STEP_SUMMARY"
           else
             echo 'changed=true' >> "$GITHUB_OUTPUT"
+            echo 'Selected upstream contents differ from AOS main. Proposing owner-review PR.' >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Commit and update bot-owned branch
