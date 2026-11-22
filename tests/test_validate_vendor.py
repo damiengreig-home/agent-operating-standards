@@ -20,14 +20,13 @@ class VendorSnapshotValidationTests(unittest.TestCase):
         self.upstream = self.root / "upstream"
         skill = self.upstream / "skills" / "example"
         skill.mkdir(parents=True)
-        (skill / "SKILL.md").write_text(
+        (skill / "SKILL.md").write_bytes((
             "---\nname: example\ndescription: An imported example.\n"
             "allowed-tools:\n  - Read\n  - Write\n---\n\n"
             "## Deliberately foreign examples\n\n"
             "| Not a canonical AOS table |\n"
             "[not in imported snapshot](missing-upstream-resource.md)\n",
-            encoding="utf-8",
-        )
+        ).encode("utf-8"))
         (skill / "reference.md").write_text(
             "Reference linked from another upstream repository.\n", encoding="utf-8"
         )
