@@ -8,7 +8,7 @@ AOS imports only the owner-selected skills from [softaworks/agent-toolkit](https
 
 The [synchronisation workflow](../.github/workflows/sync-softaworks-skills.yml) checks upstream `main` on a schedule or when manually requested, stages the selected source against the current AOS `main`, and **opens/refreshes one PR only if managed content differs**. It does not execute imported helpers, install skill dependencies, approve PRs, merge, deploy or configure downstream clients. A changed upstream HEAD with identical selected skill contents/licence must not produce a new PR. The import manifest intentionally does not churn merely because unrelated upstream files changed.
 
-AOS governance and owner authority take precedence over all upstream instructions. A SHA-256 manifest establishes source provenance, not trust or safe execution. Every update must pass AOS CI and owner review; provider-native discovery is a separate unverified capability.
+AOS governance and owner authority take precedence over all upstream instructions. A SHA-256 manifest establishes source provenance, not trust or safe execution. Every update must pass AOS CI and owner review; provider-native discovery is a separate unverified capability. AOS-GOV-025 clarifies the validation boundary following the first imported-skill PR's CI failure.
 
 ## Daily operation and manual execution
 
@@ -119,6 +119,21 @@ This **owner-executed**, single-block command creates the GitHub Environment if 
 
 Do not paste credentials into chat or commit them to the repository. Provision `AOS_SKILLS_SYNC_TOKEN` separately through **Settings → Environments → external-skills-sync → Environment secrets**, or through an authenticated `gh secret set` operation. The command is provided for owner execution and **has not run in this ChatGPT session**.
 
+
+## Imported snapshot validation and review gates
+
+The first GitHub-native manual synchronisation succeeded in creating [PR #36](https://github.com/damiengreig-home/agent-operating-standards/pull/36) with 22 selected upstream skills at `softaworks/agent-toolkit main@3027f20f3181758385a1bb8c022d4041dfb4de84`. Its initial Windows validator failed on missing targets in upstream example links, foreign pipe-table syntax and the `humanizer` provider-specific `allowed-tools` YAML list. The authenticated fetch and generated PR succeeded.
+
+**AOS-GOV-025** divides validation by ownership. AOS-authored files, including `skills/custom/`, retain the **full** Markdown fence, local link, pipe-table, PowerShell and skill metadata checks. For generated `skills/softaworks/agent-toolkit/` snapshots, an independent fail-closed gate checks:
+
+- A manifest declaring the expected upstream repository, `main` ref and 40-character commit SHA, a unique sorted selection, and canonical relative content paths.
+- Exact matches between tracked imported paths and manifest entries, SHA-256 agreement for every source file (including `LICENSE`), and absence of symlinks, unmanifested or missing content.
+- One `SKILL.md` per selected slug and safe YAML parsing with duplicate-key rejection; a matching `name` and non-empty bounded `description` are mandatory.
+- Source is preserved **verbatim**. External example links, different table conventions and optional provider-specific YAML shapes are not rewritten or treated as AOS-owned editorial failures.
+
+**This is an integrity/structural compatibility check, not approval of external instructions.** Examine the actual imported code, shell helpers, transitive instructions, missing references, licensing and permissions during PR review. An untrusted skill never grants execution authority.
+
+**Post-fix recovery:** After reviewing and merging the AOS-GOV-025 validator PR, run **Actions → Propose selective softaworks skill updates → Run workflow → main** again. The managed automation branch will refresh the **existing PR #36** against the new `main`. Require both CI jobs to pass and review all 22 imported skills before accepting/merging PR #36. Then rerun the job to confirm a no-change result. Cloudflare retirement stays gated by these acceptance checks.
 
 ## Post-merge operator acceptance: required sequence
 

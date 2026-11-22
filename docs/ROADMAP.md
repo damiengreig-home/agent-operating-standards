@@ -46,6 +46,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-GOV-022` | GOV, governance | Align product-aware sessions, document/skill ownership and version-aware model guidance without expanding delegation or downstream authority |
 | `AOS-GOV-023` | GOV, governance | Separate AOS-owned skills into `skills/custom/`, govern selected `softaworks/agent-toolkit` imports under `skills/softaworks/agent-toolkit/`, and propose upstream-triggered, owner-reviewed snapshot PRs without automatic merge or provider activation |
 | `AOS-GOV-024` | GOV, governance | Simplify AOS softaworks snapshot proposals to daily/manual GitHub Actions checks, remove retired Cloudflare watcher source and tests, preserve selection/PR review authority, and gate Cloudflare resource retirement on actual GitHub-native acceptance |
+| `AOS-GOV-025` | GOV, governance | Isolate strict AOS-owned authoring validation from verbatim imported softaworks snapshot integrity/YAML checks, with fail-closed provenance/selection/hash tests and owner PR review |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. Any future work requires separate allocation and authority.
 
@@ -261,3 +262,13 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 **Sequenced work:** 1. Source/CI refactor and documentation reconciliation in one AOS feature PR. 2. Owner source review and CI pass. 3. Owner merges (no automated merge). 4. Manual default-branch workflow acceptance, initial snapshot PR, checks and PR branch uniqueness. 5. Owner reviews/merges initial import. 6. Repeat manual run confirming selected-content no-op. 7. Owner retires Cloudflare triggers, Worker, KV namespace and dispatch PAT following the [decommissioning checklist](SOFTAWORKS-SKILLS-SYNC.md#cloudflare-watcher-retirement-owner-executed-after-acceptance). 8. Monitor daily scheduler; provider-native adoption remains a separate decision.
 
 **Evidence boundary:** Source CI verifies importer fixture tests, schedule contract and Windows AOS guidance; it cannot prove live GitHub Environment access, selection compatibility or successful initial PR, which must be evidenced after merge. Current Cloudflare dashboard configuration and credentials are owner-controlled and not modified from the AOS repository. Prior AOS-GOV-023 records remain historical, superseded in current operation by this work package.
+
+## AOS-GOV-025 | Imported-skill validation compatibility
+
+**Cause:** The first GitHub-native manual sync successfully raised PR #36 with 22 skills, but the existing Windows AOS validator rejected vendor Markdown links, foreign table conventions and provider-specific optional YAML metadata. The import and PR mechanism passed; the editor policy had incorrectly been applied to upstream source.
+
+**Scope:** Preserve AOS strict authored Markdown, local links, tables, PowerShell and owned-skill checks; add separate imported snapshot validation for manifest source/ref/revision, exact tracked path list, SHA-256 integrity, required files, symlink prohibition and safe mandatory `SKILL.md` frontmatter. No upstream edits, automatic approvals, independent reviewer, client installation or cloud infrastructure changes.
+
+**Sequence:** 1. Implement corrective validator and synthetic positive/negative fixtures on one AOS feature branch. 2. Owner reviews CI and PR. 3. Owner merges corrective PR. 4. Re-run native GitHub sync to refresh existing PR #36. 5. Validate both CI checks and personally inspect 22 imported skill instructions, optional metadata, broken links and helpers before acceptance. 6. After merging import, require no-change manual run. 7. Retire Cloudflare only after acceptance.
+
+**Evidence:** Source fixture pass does not attest vendor instruction safety, full reference completeness, native discovery or downstream compatibility. [Runbook](SOFTAWORKS-SKILLS-SYNC.md#imported-snapshot-validation-and-review-gates).

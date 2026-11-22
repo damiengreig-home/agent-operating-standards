@@ -48,3 +48,7 @@ The `name` and `description` fields are optional for GitHub Copilot path-based m
 4. **Rollout:** For AOS, the existing [validator](../scripts/validate.py) checks tracked skill files and automatically matched `.github/instructions/` files. Its parser uses the pinned [validation dependency](../requirements-validation.txt), installed by existing [Windows CI](../.github/workflows/validate.yml); its static-only option remains partial. **No downstream bulk migration, external plugin setup or provider configuration** is authorised by this source rule. Adopt downstream only in separately authorised scopes.
 
 Keep this policy at one source. Link from the canonical development trigger rather than repeating the rules in provider entry points.
+
+## Vendored third-party metadata boundary (AOS-GOV-025)
+
+The AOS authoring conventions above apply to **project-owned** skills. For a selected upstream softaworks snapshot, the [imported skill validator](../docs/SOFTAWORKS-SKILLS-SYNC.md#imported-snapshot-validation-and-review-gates) safely parses YAML, checks the required matching `name` and bounded `description`, and retains upstream optional fields verbatim. Provider-specific `allowed-tools` lists do not grant Git, execution, disclosure or delegation authority. They are not a reason to rewrite vendor content or relax AOS-owned metadata requirements.
