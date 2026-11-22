@@ -46,7 +46,7 @@ Prefer **one coherent evidence-and-authority PR** when all required decisions an
 
 Classify the real outcome as **ready for owner decision**, **blocked prerequisite**, **incomplete or uncertain partial execution**, **unverified evidence**, **executed and verified**, or **awaiting owner-controlled external action**; retain project-owned status names when equivalent. These classifications describe evidence, not permission to proceed. Preserve previous failures, interrupted attempts and immutable plans; never rewrite them to manufacture a consolidated success.
 
-The operational evidence handback above is an operation-level outcome and provenance reference, **not** a session transfer prompt. Keep it distinct from the [source-controlled checkpoint](../skills/handoff/SKILL.md) and the [six-part completion report](reporting.md#required-completion-report-every-prompt). Dedicated handover/handback prompts require an explicit owner request in every product; [master/child coordination](prompting.md#product-aware-session-coordination) applies only to the owner’s explicitly used ChatGPT Web construct.
+The operational evidence handback above is an operation-level outcome and provenance reference, **not** a session transfer prompt. Keep it distinct from the [source-controlled checkpoint](../skills/custom/handoff/SKILL.md) and the [six-part completion report](reporting.md#required-completion-report-every-prompt). Dedicated handover/handback prompts require an explicit owner request in every product; [master/child coordination](prompting.md#product-aware-session-coordination) applies only to the owner’s explicitly used ChatGPT Web construct.
 
 ## Documentation discipline
 
@@ -71,7 +71,7 @@ The operational evidence handback above is an operation-level outcome and proven
 - Differentiate **introduction**, **technical implementation**, **PR integration**, **owner acceptance** and **deployment** dates. Define which milestone any roadmap completion-date field means; one date does not establish the other stages.
 - Use Git commits, merged PRs and other authoritative records to substantiate the milestones they actually show. Where material, record the source, event-time basis and time zone; leave dates unknown when evidence is insufficient rather than inventing or inferring completion. A merged PR alone does not establish separate acceptance, execution or release.
 - Preserve earlier historical evidence with its original provenance and scope. An existing historical PASS is not a newly performed check. Prefer links to authoritative acceptance or execution records over embedding transcripts or duplicating approval evidence.
-- Keep roadmap outcomes **merge-stable**, rather than mirroring live PR review status; continue to distinguish implemented, validated, integrated, accepted and deployed states. Apply the existing [merge-stable HANDOFF and ROADMAP rule](../skills/handoff/SKILL.md#merge-stable-handoff-and-roadmap-outcomes) without copying its procedures. Roadmap maintenance itself confers no implementation, merge, publication or deployment authority.
+- Keep roadmap outcomes **merge-stable**, rather than mirroring live PR review status; continue to distinguish implemented, validated, integrated, accepted and deployed states. Apply the existing [merge-stable HANDOFF and ROADMAP rule](../skills/custom/handoff/SKILL.md#merge-stable-handoff-and-roadmap-outcomes) without copying its procedures. Roadmap maintenance itself confers no implementation, merge, publication or deployment authority.
 
 ## Work-package naming and allocation
 
