@@ -21,7 +21,7 @@ This is a controlled **vendored snapshot** maintained by automation, not referen
 
 ### One-paste owner provisioning (PowerShell 7.7 and GitHub CLI)
 
-The following block operates **only** on the authenticated GitHub repository Environment and its `SOFTAWORKS_SKILLS` variable. It does **not** install or deploy the Cloudflare Worker, create tokens/secrets, or merge a PR. It requires the GitHub CLI (`gh`) authenticated with sufficient AOS repository administration rights. It prompts for the **owner-approved** selection before making changes, validates each skill directory against the current public upstream inventory, and preserves existing Environment protection rules.
+This **owner-executed**, single-block command creates the GitHub Environment if missing, then populates its sole required Environment variable. It prompts for the approved skill selection and verifies slugs against the upstream inventory. It preserves existing Environment protection rules and does not create a secret, deploy the watcher, merge the PR or execute imported skills. Authenticate the GitHub CLI (`gh`) with sufficient repository rights first.
 
 ```powershell
 & {
@@ -38,39 +38,7 @@ The following block operates **only** on the authenticated GitHub repository Env
     $selection = Read-Host 'Enter approved softaworks skill slugs, separated by commas'
     $skills = @($selection.Split(',') | ForEach-Object { $_.Trim() })
     if ($skills.Count -eq 0 -or @($skills | Where-Object {
-        $_ -cnotmatch '^[a-z0-9]+(?:-[a-z0-9]+)*
-
-AOS cannot subscribe directly to push events in a third-party repository without upstream webhook installation or a separate bridge. The supplied [Cloudflare Worker](../bridge/worker.mjs) checks the upstream `main` commit once per day at **00:00 UTC (08:00 Australia/Perth)** and uses a Workers KV namespace to remember the last successfully dispatched SHA.
-
-1. Decide whether using Cloudflare Workers/KV is acceptable, including account policy, credential custody, possible quotas/costs and an operational owner. The Worker code is supplied but no service has been created or deployed.
-2. Create a Workers KV namespace and put its actual namespace ID into [wrangler.toml](../bridge/wrangler.toml). Do not commit private credentials or tenant-specific IDs unnecessarily.
-3. Create a **separate** fine-grained PAT (or supported runtime GitHub App credential) scoped to the AOS repository with **Contents: read and write**, sufficient for repository dispatch. Store it as Cloudflare Worker secret **`GITHUB_DISPATCH_TOKEN`**, not in code.
-4. Deploy the Worker using your authorised Cloudflare deployment workflow, configure the daily cron `0 0 * * *` (UTC; 08:00 in Perth), KV binding `SYNC_STATE`, and verify its execution logs. See the current Cloudflare Workers docs before running environment-specific commands.
-5. On first successful poll, the detector **baselines** upstream SHA without dispatching. Every subsequent SHA change triggers a single `repository_dispatch` request. An unchanged SHA does not dispatch. On API failure before the dispatch is accepted, KV retains the last SHA and the next poll retries.
-6. Run one controlled acceptance using a newer upstream SHA (or a separately approved synthetic dispatch), inspect the GitHub Actions run, manifest, bot branch and resulting PR. Do not claim actual upstream trigger acceptance from unit tests alone.
-
-Cloudflare KV is eventually consistent and cron checks are not an immutable event stream. With daily checks, intermediate upstream commits may not be observed if main advances between checks; the watcher detects **revision state change**, not every push. If GitHub accepts dispatch but subsequent workflow execution fails, the watcher does not automatically retry the same SHA. Monitoring and explicit incident recovery must cover that case. Use a stronger event source if every upstream commit must be processed.
-
-## Review and risk boundaries
-
-- A source SHA and per-file SHA-256 digest identify provenance, but **hashes do not prove trustworthiness**.
-- The fetch is limited to a verified exact `main` revision and selected skill slugs. Missing, duplicate, invalid, symlinked or oversized sources fail closed.
-- GitHub Actions imports files **as inert data**. It does not run executable helpers, install dependencies, evaluate hooks or process arbitrary upstream command instructions. Inspect helpers, transitive references, external access, licensing and provider compatibility **before approving** the generated PR.
-- The existing AOS source validator checks tracked Markdown paths, link targets, YAML skill metadata and other standards. An upstream skill whose sources violate the AOS contract will fail validation and must not be merged without resolving the incompatibility under owner authority.
-- `SOFTAWORKS_SKILLS` is the only source selection. Removing a slug removes its managed folder in the next change-driven PR. The workflow never edits `skills/custom/`.
-- The bot force-updates only `automation/softaworks-skills-sync` using a revision lease and checks the previous commit authoring convention. **Do not commit human changes to that branch.** Review proposed content using the PR rather than working on the generated branch.
-- The source path in `manifest.json` is an immutable SHA; AOS documentation/policy remains owned by AOS. Imported skills never override AOS, project, provider, organisation or owner authority.
-- Native discovery **is unverified**: Codex, Copilot, Claude Code/Desktop and ChatGPT Web/Work have different installation/discovery contracts. Test a single selected skill in a representative consuming project for each supported client, distinguishing *readable source*, *native discovery*, *invocation* and *authority enforcement*. Some clients may not consume this repository path without separately approved configuration.
-- This integration is limited to `softaworks/agent-toolkit`. Prior governed, reference-only `obra/superpowers` guidance is unchanged; no Superpowers update mechanism is implied.
-
-## Validation and acceptance
-
-Offline tests: `python -m unittest discover -s tests -p test_sync_softaworks_skills.py -v` and `node --test bridge/worker.test.mjs` (requires suitable local Python and Node). Run existing `python scripts/validate.py` with the required pinned dependencies and PowerShell 7.7 host. The AOS Windows PR validation remains authoritative for integrated source checks.
-
-Required owner external acceptance: Environment presence and variable/secret scope; Worker KV and dispatch credential; negative invalid/missing selection; no-op upstream changes; selected change opens exactly one owner PR; deleted selected skill proposal; CI pass; no human branch overwritten; no merge by automation. Allow for up to approximately 24 hours between upstream checks (plus scheduling delay); confirm token renewal and Cloudflare service ownership.
-
-**Status:** Implemented on a feature branch for owner review; cloud Environment, Worker deployment, live dispatch, provider-native acceptance and downstream usage are **not** asserted.
-
+        $_ -cnotmatch '^[a-z0-9]+(?:-[a-z0-9]+)*$'
     }).Count -gt 0) { throw 'Invalid or empty skill selection.' }
     if (@($skills | Select-Object -Unique).Count -ne $skills.Count) {
         throw 'Duplicate skill names are not allowed.'
@@ -98,11 +66,11 @@ Required owner external acceptance: Environment presence and variable/secret sco
     }
     Write-Output "Verified Environment: $environment"
     Write-Output "Verified SOFTAWORKS_SKILLS: $value"
-    Write-Output 'The AOS_SKILLS_SYNC_TOKEN Environment secret still requires separate secure provisioning.'
+    Write-Output 'AOS_SKILLS_SYNC_TOKEN still requires secure Environment secret provisioning.'
 }
 ```
 
-Do **not** paste a token into chat or put it into a repository file. Set `AOS_SKILLS_SYNC_TOKEN` through GitHub Settings → Environments → `external-skills-sync` → Environment secrets, or use the authenticated `gh secret set` flow. The above command is a proposed owner-executed procedure, **not evidence that the Environment or variable already exists**.
+Do not paste credentials into chat or commit them to the repository. Provision `AOS_SKILLS_SYNC_TOKEN` separately through **Settings → Environments → external-skills-sync → Environment secrets**, or through an authenticated `gh secret set` operation. The command is provided for owner execution and **has not run in this ChatGPT session**.
 
 ## External change detector, owner setup
 
