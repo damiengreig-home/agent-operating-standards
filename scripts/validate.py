@@ -16,7 +16,7 @@ import yaml  # Pinned in requirements-validation.txt; safe YAML frontmatter pars
 ROOT = Path(__file__).resolve().parents[1]
 FENCE = re.compile(r"^ {0,3}(\x60{3,}|~{3,})(.*)$")
 PIPE = re.compile(r"^\s*\|")
-DELIMITER = re.compile(r"^\s*\|(?:\s*:?-{3,}:?\s*\|)+\s*$")
+DELIMITER = re.compile(r"^\s*\|(?:\s*:?-{1,}:?\s*\|)+\s*$")
 LINK = re.compile(r"\[[^\]\n]+\]\(([^)\s]+)(?:\s+[^)]*)?\)")
 REFERENCE = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(\S+)")
 POWERSHELL = {"powershell", "ps1", "pwsh"}
@@ -160,9 +160,21 @@ def check_skill(path, source):
         errors.append(f"{path}: skill description must contain 1-1024 characters")
     if "compatibility" in metadata and not _text(metadata["compatibility"], 500):
         errors.append(f"{path}: compatibility must be a non-empty string of at most 500 characters")
-    for key in ("license", "allowed-tools"):
-        if key in metadata and not _text(metadata[key], 4096):
-            errors.append(f"{path}: {key} must be a non-empty string")
+    if "license" in metadata and not _text(metadata["license"], 4096):
+        errors.append(f"{path}: license must be a non-empty string")
+    if "allowed-tools" in metadata:
+        value = metadata["allowed-tools"]
+        # Metadata structure only: this grants no provider tool permission.
+        valid = (
+            _text(value, 4096) if isinstance(value, str)
+            else (
+                isinstance(value, list) and 0 < len(value) <= 64
+                and all(_text(item, 128) for item in value)
+                and sum(len(item) for item in value if isinstance(item, str)) <= 4096
+            )
+        )
+        if not valid:
+            errors.append(f"{path}: allowed-tools must be non-empty text or a bounded list of non-empty text entries")
     if "metadata" in metadata and (
             not isinstance(metadata["metadata"], dict)
             or any(not isinstance(k, str) or not isinstance(v, str)
@@ -360,6 +372,7 @@ def validate_vendor_snapshot(root, tracked_files):
         VENDOR_PREFIX + "LICENSE",
         VENDOR_PREFIX + "README.md",
         VENDOR_PREFIX + "manifest.json",
+        VENDOR_PREFIX + "dependency-audit.json",
     }
     for missing in sorted(required - imported):
         errors.append(f"imported softaworks snapshot is missing {missing}")
@@ -407,7 +420,7 @@ def validate_vendor_snapshot(root, tracked_files):
         errors.append(f"{manifest_path}: file_sha256 must map canonical relative paths to SHA-256 digests")
         return errors
 
-    actual_files = imported - {VENDOR_PREFIX + "manifest.json", VENDOR_PREFIX + "README.md"}
+    actual_files = imported - {VENDOR_PREFIX + "manifest.json", VENDOR_PREFIX + "README.md", VENDOR_PREFIX + "dependency-audit.json"}
     expected_files = {VENDOR_PREFIX + path for path in declared}
     for missing in sorted(expected_files - actual_files):
         errors.append(f"{manifest_path}: declared file missing: {missing}")
