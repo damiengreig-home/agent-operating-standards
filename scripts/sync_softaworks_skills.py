@@ -85,9 +85,8 @@ def run(upstream: Path, destination: Path, raw: str, commit: str) -> bool:
 
     with tempfile.TemporaryDirectory(prefix="softaworks-stage-", dir=destination.parent) as tmp:
         stage = Path(tmp)
-        (stage / "skills").mkdir()
         for name in names:
-            shutil.copytree(upstream / "skills" / name, stage / "skills" / name)
+            shutil.copytree(upstream / "skills" / name, stage / name)
         shutil.copy2(upstream / "LICENSE", stage / "LICENSE")
         content_hashes = hashes(stage)
         # Ignore movement of upstream HEAD when selected files are identical.
@@ -136,7 +135,7 @@ def run(upstream: Path, destination: Path, raw: str, commit: str) -> bool:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--upstream", type=Path, required=True)
-    parser.add_argument("--destination", type=Path, default=Path("skills/external/softaworks"))
+    parser.add_argument("--destination", type=Path, default=Path("skills/softaworks/agent-toolkit"))
     parser.add_argument("--skills", required=True)
     parser.add_argument("--commit", required=True)
     args = parser.parse_args()
