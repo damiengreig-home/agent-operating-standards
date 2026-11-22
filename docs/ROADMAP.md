@@ -44,6 +44,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-OPS-020` | OPS, operator workflows | Clarify PR draft-to-ready authority, demonstrate optional contract-to-caller review coverage and truthful overlapping validation evidence without expanding mandatory assurance or downstream scope |
 | `AOS-OPS-021` | OPS, operator workflows | Mandate provider-aware frontmatter for project-owned skills and automatically matched Copilot instructions, with source validation and no general Markdown mandate |
 | `AOS-GOV-022` | GOV, governance | Align product-aware sessions, document/skill ownership and version-aware model guidance without expanding delegation or downstream authority |
+| `AOS-GOV-023` | GOV, governance | Separate AOS-owned skills into `skills/custom/`, govern selected `softaworks/agent-toolkit` imports under `skills/softaworks/agent-toolkit/`, and propose upstream-triggered, owner-reviewed snapshot PRs without automatic merge or provider activation |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. Any future work requires separate allocation and authority.
 
@@ -243,3 +244,11 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 | Existing project uses an accepted plan and established artefacts | Reuse and cross-link project-owned records; preserve approval provenance, package/spec/ticket roles and stricter controls; no duplicate plan tree or retrospective tickets |
 
 **Exclusions:** No plugin install/upgrade/configuration, settings/hooks/global instruction changes, provider execution, independent reviewer dispatch, live infrastructure, downstream writes, worktree creation, protected merge or release. Historical assessments retain original rules and evidence dates; they are not retrospectively certified against this change.
+
+## AOS-GOV-023 | Review-gated selective third-party skill synchronisation
+
+**Scope:** AOS feature-branch source implementation only: move the custom handoff skill, migrate references/validator, add an inert selective importer, dispatch-only GitHub Action, external Worker source, targeted offline tests and reconciled skill governance. Full setup and runbook: [softaworks synchronisation](SOFTAWORKS-SKILLS-SYNC.md).
+
+**Sequence and gates:** 1. Review AOS implementation PR and source CI. 2. Owner approves/merges. 3. Owner creates `external-skills-sync` GitHub Environment, selected-slug variable and restricted token. 4. Owner separately authorises and deploys external watcher, KV and dispatch credential. 5. Verify a live upstream change dispatch and generated owner-review PR. 6. Review the selected upstream files/manifest, AOS CI and provider-specific load behaviour before any downstream adoption.
+
+**Explicit exclusions:** No third-party script execution or installation, automatic merge, activation, release or production deployment; no downstream repository changes. Environment provisioning, Worker deployment, remote end-to-end acceptance and provider-native discovery remain unverified until performed and evidenced. No assumption that a GitHub Action can directly receive third-party pushes without an external event sender.
