@@ -47,6 +47,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-GOV-023` | GOV, governance | Separate AOS-owned skills into `skills/custom/`, govern selected `softaworks/agent-toolkit` imports under `skills/softaworks/agent-toolkit/`, and propose upstream-triggered, owner-reviewed snapshot PRs without automatic merge or provider activation |
 | `AOS-GOV-024` | GOV, governance | Simplify AOS softaworks snapshot proposals to daily/manual GitHub Actions checks, remove retired Cloudflare watcher source and tests, preserve selection/PR review authority, and gate Cloudflare resource retirement on actual GitHub-native acceptance |
 | `AOS-GOV-025` | GOV, governance | Isolate strict AOS-owned authoring validation from verbatim imported softaworks snapshot integrity/YAML checks, with fail-closed provenance/selection/hash tests and owner PR review |
+| `AOS-GOV-026` | GOV, governance | Align AOS-authored Markdown delimiter/allowed-tools checks with valid formats and provide remote-repository-only dependency checks for selected vendored skills, without automatic selection expansion or approval |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. Any future work requires separate allocation and authority.
 
@@ -272,3 +273,13 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 **Sequence:** 1. Implement corrective validator and synthetic positive/negative fixtures on one AOS feature branch. 2. Owner reviews CI and PR. 3. Owner merges corrective PR. 4. Re-run native GitHub sync to refresh existing PR #36. 5. Validate both CI checks and personally inspect 22 imported skill instructions, optional metadata, broken links and helpers before acceptance. 6. After merging import, require no-change manual run. 7. Retire Cloudflare only after acceptance.
 
 **Evidence:** Source fixture pass does not attest vendor instruction safety, full reference completeness, native discovery or downstream compatibility. [Runbook](SOFTAWORKS-SKILLS-SYNC.md#imported-snapshot-validation-and-review-gates).
+
+## AOS-GOV-026 | Accepted Markdown formats and upstream dependency closure
+
+**Trigger:** Owner review after AOS-GOV-025 merge: the three-hyphen pipe-table rule rejects shorter GitHub-Flavoured Markdown table delimiters, and skill metadata needlessly restricts `allowed-tools` to a scalar string. The owner also requests checks that selected skills incorporate references to files within `softaworks/agent-toolkit`, excluding files unavailable in the source repository.
+
+**Scope:** Permit one or more delimiter hyphens for AOS-owned pipe tables while retaining structural checks; accept bounded `allowed-tools` text or list of non-empty text entries, without granting execution authority; add deterministic dependency inventory limited to the **downloaded upstream repository**, with local reference closure and fail-closed unselected in-repository dependencies. A vendor-generated `dependency-audit.json` carries inspectable results; examples absent upstream are reported as informational. Never search or import other repositories or automatically add unselected skills.
+
+**Acceptance sequence:** 1. Implement on an isolated AOS feature branch and open one owner-review PR. 2. Validate GFM and metadata positive/negative fixtures; imported manifest and repo-only dependency fixtures; full Windows AOS validator and CI. 3. Owner reviews and merges the corrective PR. 4. Owner manually triggers the daily GitHub sync on `main` to update **existing PR #36** (not raise a parallel import PR). 5. Require both CI jobs to pass on PR #36 and inspect the dependency audit, unresolved upstream examples and all third-party instructions before owner merge. 6. Re-run to establish selected-file no-op; only then finish Cloudflare retirement.
+
+**Out of scope:** Automatic PR approval or merge, external dependency downloads, downstream native provider installation, interpreting provider tool metadata as permission, and changing unrelated Markdown governance rules.
