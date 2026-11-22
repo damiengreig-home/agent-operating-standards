@@ -1,0 +1,5 @@
+# Imported softaworks skills are integrity-checked byte-for-byte against
+# upstream SHA-256. Git must not rewrite their line endings during checkout,
+# including on Windows hosts with core.autocrlf=true.
+# AOS-owned files keep their existing authoring and platform conventions.
+skills/softaworks/agent-toolkit/** -text
