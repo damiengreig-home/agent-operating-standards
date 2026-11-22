@@ -1,0 +1,12 @@
+name = "aos-softaworks-skill-watcher"
+main = "worker.mjs"
+compatibility_date = "2026-11-01"
+
+[triggers]
+# Cloudflare cron expressions are UTC. Only the detector polls.
+crons = ["*/15 * * * *"]
+
+# Replace placeholder with your real Workers KV namespace ID before deployment.
+[[kv_namespaces]]
+binding = "SYNC_STATE"
+id = "PLACEHOLDER_KV_NAMESPACE_ID"
