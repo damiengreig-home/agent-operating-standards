@@ -339,6 +339,130 @@ def tracked_inventory(root):
     return files, inventory
 
 
+VENDOR_PREFIX = "skills/softaworks/agent-toolkit/"
+VENDOR_SOURCE = "softaworks/agent-toolkit"
+
+
+def validate_vendor_snapshot(root, tracked_files):
+    """Validate immutable imported source without imposing AOS editorial rules.
+
+    Upstream references, examples, tables, provider-specific optional metadata,
+    and executable snippets are preserved verbatim, never executed or rewritten.
+    This is a provenance/structural check, not a safety approval of instructions.
+    """
+    import hashlib
+
+    imported = {p for p in tracked_files if p.startswith(VENDOR_PREFIX)}
+    if not imported:
+        return []  # Before first import the managed directory need not exist.
+    errors = []
+    required = {
+        VENDOR_PREFIX + "LICENSE",
+        VENDOR_PREFIX + "README.md",
+        VENDOR_PREFIX + "manifest.json",
+    }
+    for missing in sorted(required - imported):
+        errors.append(f"imported softaworks snapshot is missing {missing}")
+    manifest_path = VENDOR_PREFIX + "manifest.json"
+    if manifest_path not in imported:
+        return errors
+
+    try:
+        manifest = json.loads((root / manifest_path).read_text(encoding="utf-8"))
+    except (ValueError, OSError) as exc:
+        return errors + [f"{manifest_path}: invalid or inaccessible JSON ({type(exc).__name__})"]
+    if not isinstance(manifest, dict):
+        return errors + [f"{manifest_path}: must contain a JSON object"]
+    if manifest.get("source_repository") != VENDOR_SOURCE:
+        errors.append(f"{manifest_path}: unexpected upstream repository")
+    if manifest.get("source_ref") != "refs/heads/main":
+        errors.append(f"{manifest_path}: expected upstream refs/heads/main")
+    sha = manifest.get("source_commit")
+    if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40}", sha):
+        errors.append(f"{manifest_path}: source_commit must be a 40-character SHA")
+
+    selected = manifest.get("selected_skills")
+    valid_selection = (
+        isinstance(selected, list) and 0 < len(selected) <= 100
+        and all(isinstance(name, str)
+                and len(name) <= 64
+                and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name)
+                for name in selected)
+        and selected == sorted(set(selected))
+    )
+    if not valid_selection:
+        errors.append(f"{manifest_path}: invalid, empty, duplicate or unsorted selected_skills")
+        selected = []
+    selected_set = set(selected)
+
+    declared = manifest.get("file_sha256")
+    if not isinstance(declared, dict) or not all(
+        isinstance(path, str) and isinstance(digest, str)
+        and re.fullmatch(r"[0-9a-f]{64}", digest)
+        and path and not path.startswith("/")
+        and "\\" not in path and "//" not in path
+        and all(segment not in ("", ".", "..") for segment in path.split("/"))
+        for path, digest in declared.items()
+    ):
+        errors.append(f"{manifest_path}: file_sha256 must map canonical relative paths to SHA-256 digests")
+        return errors
+
+    actual_files = imported - {VENDOR_PREFIX + "manifest.json", VENDOR_PREFIX + "README.md"}
+    expected_files = {VENDOR_PREFIX + path for path in declared}
+    for missing in sorted(expected_files - actual_files):
+        errors.append(f"{manifest_path}: declared file missing: {missing}")
+    for extra in sorted(actual_files - expected_files):
+        errors.append(f"{manifest_path}: unmanifested file: {extra}")
+    if "LICENSE" not in declared:
+        errors.append(f"{manifest_path}: missing upstream LICENSE digest")
+
+    for tracked in sorted(actual_files):
+        rel = tracked[len(VENDOR_PREFIX):]
+        first = rel.split("/", 1)[0]
+        if first != "LICENSE" and first not in selected_set:
+            errors.append(f"{tracked}: source not included in selected_skills")
+        target = root / tracked
+        node = target
+        while node != root:
+            if node.is_symlink():
+                errors.append(f"{tracked}: symlinked imported source is prohibited")
+                break
+            node = node.parent
+        else:
+            if tracked in expected_files:
+                try:
+                    digest = hashlib.sha256(target.read_bytes()).hexdigest()
+                    if declared[rel] != digest:
+                        errors.append(f"{tracked}: content does not match manifest SHA-256")
+                except OSError as exc:
+                    errors.append(f"{tracked}: cannot hash imported source ({type(exc).__name__})")
+
+    for name in selected:
+        skill_path = VENDOR_PREFIX + name + "/SKILL.md"
+        if skill_path not in actual_files:
+            errors.append(f"{skill_path}: selected skill missing SKILL.md")
+            continue
+        if (root / skill_path).is_symlink():
+            continue
+        try:
+            source = (root / skill_path).read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            errors.append(f"{skill_path}: cannot read frontmatter ({type(exc).__name__})")
+            continue
+        metadata, issues = read_frontmatter(skill_path, source)
+        errors.extend(issues)
+        if metadata is None:
+            continue
+        if metadata.get("name") != name:
+            errors.append(f"{skill_path}: frontmatter name must match the selected slug")
+        if not _text(metadata.get("description"), 1024):
+            errors.append(f"{skill_path}: frontmatter description must be non-empty text of at most 1024 characters")
+        # The source may use a provider-specific list for experimental
+        # allowed-tools. Do not turn it into an AOS execution permission.
+
+    return errors
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--static-only", action="store_true",
@@ -347,8 +471,10 @@ def main():
     static_self_test()
     files, inventory = tracked_inventory(ROOT)
     errors, scripts = [], []
+    errors.extend(validate_vendor_snapshot(ROOT, files))
     sources = {}
-    for path in sorted(p for p in files if p.endswith(".md")):
+    for path in sorted(p for p in files if p.endswith(".md")
+                       and not p.startswith(VENDOR_PREFIX)):
         source = (ROOT / path).read_text(encoding="utf-8")
         sources[path] = source
         found, examples = scan_markdown(path, source, inventory)
@@ -377,7 +503,7 @@ def main():
         for error in errors:
             print("FAIL:", error, file=sys.stderr)
         return 1
-    print(f"PASS: Markdown fences, pipe tables, local paths, YAML skill/Copilot metadata, canonical themes and fixture parity ({len(sources)} Markdown files)")
+    print(f"PASS: AOS-owned Markdown, metadata, canonical themes and fixture parity ({len(sources)} Markdown files); imported snapshot provenance and selected-skill metadata checked separately")
     if args.static_only:
         print("PARTIAL ONLY: PowerShell syntax and ownership runtime checks NOT RUN")
         return 0
