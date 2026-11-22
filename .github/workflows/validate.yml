@@ -8,6 +8,16 @@ permissions:
   contents: read
 
 jobs:
+  test-selective-skills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify selective import boundary fixtures
+        run: python3 -m unittest discover -s tests -p test_sync_softaworks_skills.py -v
+      - name: Verify upstream change detector fixtures
+        run: node --test bridge/worker.test.mjs
+
   validate:
     runs-on: windows-latest
     timeout-minutes: 5
