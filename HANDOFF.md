@@ -15,9 +15,9 @@
 - **Repository:** `damiengreig-home/agent-operating-standards`
 - **Observed at:** 2026-11-22 (Australia/Perth); mutable PR and CI state requires live reconciliation.
 - **Branch / observed implementation baseline:** Remote main verified at `90a6529feeb9b3feff54682732c5fc770e3fbfdd` after AOS-GOV-024 merge (PR #35) on 2026-11-22; dated baseline only.
-- **Current or last completed work package:** AOS-GOV-026 | Remediate GFM/tool metadata and bound upstream dependency closure.
-- **Status:** AOS-GOV-025 PR #37 merged; initial import PR #36 remains open with stale failing checks. AOS-GOV-026 adds bounded GFM and allowed-tools improvements plus upstream-only reference closure; source CI and owner review are still required, followed by a new manual import run and separate owner acceptance.
-- **Last contributing agent/session:** ChatGPT Web via connected GitHub repository operations, owner-directed AOS-GOV-026 accepted-format and upstream dependency checks.
+- **Current or last completed work package:** AOS-GOV-027 | Preserve cross-platform vendored snapshot byte fidelity.
+- **Status:** AOS-GOV-026 PR #38 merged; latest native sync refreshed PR #36 but the Windows validator failed broad imported-file SHA-256 checks. AOS-GOV-027 corrects only Git checkout line-ending conversion for the vendor snapshot, with source CI and a new PR #36 Windows validation still required.
+- **Last contributing agent/session:** ChatGPT Web via connected GitHub repository operations, owner-directed AOS-GOV-027 vendored snapshot checkout-fidelity correction.
 - **Scope and exclusions:** In AOS only: authored-source delimiter and bounded optional tool metadata correction; selected-upstream repository reference audit, deterministic report, import/validator tests, and governance docs. No Cloudflare infrastructure deletion, credential changes, imported skill execution, downstream writes, protected merge or release.
 
 ## Completed and verified
@@ -27,7 +27,7 @@
 
 ## Remaining work and dependencies
 
-- **Remaining in source implementation scope:** Resolve any evidenced CI/review failures on the same feature branch. Owner must review and merge AOS-GOV-026 PR after passing CI, rerun GitHub native sync to refresh existing PR #36 with dependency audit, verify both PR checks and review imported source, then accept/merge initial import and verify post-merge no-op before retiring Cloudflare.
+- **Remaining in source implementation scope:** Resolve any evidenced CI/review failures on the same feature branch. Owner must approve/merge AOS-GOV-027 source PR after passing CI, manually rerun native sync to refresh existing PR #36, require its real Windows hash check PASS, review imported dependencies/source, accept initial import, verify post-merge no-op and only then retire Cloudflare.
 - **Blockers / waiting conditions:** Native client skill acceptance remains an evidence limitation, not a new mandatory runtime dependency or a grant to configure a client.
 - **Other roadmap work:** AOS-GOV-013 and AOS-OPS-014 historical outcomes preserved. REC-03–REC-06 conditional/deferred, REC-07 rejected.
 - **Deferred work:** Actual provider-native conformance and any downstream pilot require applicable authority and capability; no downstream package allocated.

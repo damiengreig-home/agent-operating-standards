@@ -120,6 +120,20 @@ This **owner-executed**, single-block command creates the GitHub Environment if 
 Do not paste credentials into chat or commit them to the repository. Provision `AOS_SKILLS_SYNC_TOKEN` separately through **Settings → Environments → external-skills-sync → Environment secrets**, or through an authenticated `gh secret set` operation. The command is provided for owner execution and **has not run in this ChatGPT session**.
 
 
+## Cross-platform exact-byte checkout (AOS-GOV-027)
+
+The second GitHub-native manual sync after AOS-GOV-026 completed successfully and updated [import PR #36](https://github.com/damiengreig-home/agent-operating-standards/pull/36). Its Linux selected-skills job passed, but the Windows validator failed raw SHA-256 comparisons for nearly all imported files, including upstream `LICENSE`. The repository's LF-formatted licence bytes were independently checked against the manifest digest and matched. A synthetic Git checkout using `core.autocrlf=true` reproduced the platform risk: Git may rewrite LF to CRLF in the working tree even when committed blobs retain the original source bytes.
+
+The source-preserving remedy is the **root-owned** `.gitattributes` rule:
+
+```gitattributes
+skills/softaworks/agent-toolkit/** -text
+```
+
+Git interprets `-text` as **do not perform end-of-line conversion on checkin or checkout** for the scoped paths. This applies to managed root files such as `LICENSE`, all 22 selected skill trees, manifests and the dependency report; it does not alter `skills/custom/` or other AOS-owned files. The raw-byte SHA-256 validator remains strict. The accompanying Windows validation fixture proves preserved checkout bytes with a Windows-style Git configuration and confirms the AOS-owned file remains subject to normal text handling.
+
+**Acceptance:** Owner reviews and merges the corrective PR after its tests pass; then manually reruns **Actions → Propose selective softaworks skill updates → Run workflow → main** so existing PR #36 refreshes against the protected base. Verify both checks on PR #36 PASS, especially the real Windows vendor hash check. The source/manifest is not adjusted merely to silence an error. Owner still reviews the imported instructions and dependency report before approving/merging. Only after a later no-change acceptance should the obsolete Cloudflare watcher be retired.
+
 ## Upstream-only dependency audit (AOS-GOV-026)
 
 AOS-GOV-026 adds a repository-scoped dependency audit to the existing **downloaded** `softaworks/agent-toolkit` checkout before staging or proposing selected skills. Only explicit repository-relative Markdown/image/reference links and path-shaped inline code outside fenced examples are inspected. The importer never follows URLs, contacts a dependency's origin or executes helpers. All files within each owner-selected skill directory, plus the upstream `LICENSE`, are copied in full as before.
