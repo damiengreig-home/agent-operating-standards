@@ -358,7 +358,7 @@ def main():
             errors.extend(check_skill(path, source))
         if path.startswith(".github/instructions/") and path.endswith(".md"):
             errors.extend(check_copilot_instructions(path, source))
-    if "skills/handoff/SKILL.md" not in sources:
+    if "skills/custom/handoff/SKILL.md" not in sources:
         errors.append("missing canonical handoff skill")
     entry = sources.get("core/operating-principles.md", "")
     errors.extend(check_themes(entry, inventory))
