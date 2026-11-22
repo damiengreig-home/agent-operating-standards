@@ -1,0 +1,736 @@
+{
+  "counts": {
+    "absent-upstream": 31,
+    "included": 72,
+    "invalid-repo-path": 0,
+    "outside-repo": 0,
+    "outside-selection": 0,
+    "unsafe-upstream-symlink": 0
+  },
+  "format": "repo-dependencies-1.0",
+  "references": [
+    {
+      "kind": "markdown-link",
+      "reference": "references/advanced-patterns.md",
+      "source": "skills/c4-architecture/SKILL.md",
+      "status": "included",
+      "target": "skills/c4-architecture/references/advanced-patterns.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/c4-syntax.md",
+      "source": "skills/c4-architecture/SKILL.md",
+      "status": "included",
+      "target": "skills/c4-architecture/references/c4-syntax.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/common-mistakes.md",
+      "source": "skills/c4-architecture/SKILL.md",
+      "status": "included",
+      "target": "skills/c4-architecture/references/common-mistakes.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/commit-message-template.md",
+      "source": "skills/commit-work/README.md",
+      "status": "included",
+      "target": "skills/commit-work/references/commit-message-template.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/commit-message-template.md",
+      "source": "skills/commit-work/SKILL.md",
+      "status": "included",
+      "target": "skills/commit-work/references/commit-message-template.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "templates/internal.md",
+      "source": "skills/crafting-effective-readmes/README.md",
+      "status": "included",
+      "target": "skills/crafting-effective-readmes/templates/internal.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "templates/oss.md",
+      "source": "skills/crafting-effective-readmes/README.md",
+      "status": "included",
+      "target": "skills/crafting-effective-readmes/templates/oss.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "templates/personal.md",
+      "source": "skills/crafting-effective-readmes/README.md",
+      "status": "included",
+      "target": "skills/crafting-effective-readmes/templates/personal.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "templates/xdg-config.md",
+      "source": "skills/crafting-effective-readmes/README.md",
+      "status": "included",
+      "target": "skills/crafting-effective-readmes/templates/xdg-config.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "templates/internal.md",
+      "source": "skills/crafting-effective-readmes/SKILL.md",
+      "status": "included",
+      "target": "skills/crafting-effective-readmes/templates/internal.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "templates/oss.md",
+      "source": "skills/crafting-effective-readmes/SKILL.md",
+      "status": "included",
+      "target": "skills/crafting-effective-readmes/templates/oss.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "templates/personal.md",
+      "source": "skills/crafting-effective-readmes/SKILL.md",
+      "status": "included",
+      "target": "skills/crafting-effective-readmes/templates/personal.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "templates/xdg-config.md",
+      "source": "skills/crafting-effective-readmes/SKILL.md",
+      "status": "included",
+      "target": "skills/crafting-effective-readmes/templates/xdg-config.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "README-de-DE.md",
+      "source": "skills/crafting-effective-readmes/references/art-of-readme.md",
+      "status": "absent-upstream",
+      "target": "skills/crafting-effective-readmes/references/README-de-DE.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "README-es-ES.md",
+      "source": "skills/crafting-effective-readmes/references/art-of-readme.md",
+      "status": "absent-upstream",
+      "target": "skills/crafting-effective-readmes/references/README-es-ES.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "README-fr.md",
+      "source": "skills/crafting-effective-readmes/references/art-of-readme.md",
+      "status": "absent-upstream",
+      "target": "skills/crafting-effective-readmes/references/README-fr.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "README-ja-JP.md",
+      "source": "skills/crafting-effective-readmes/references/art-of-readme.md",
+      "status": "absent-upstream",
+      "target": "skills/crafting-effective-readmes/references/README-ja-JP.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "README-pt-BR.md",
+      "source": "skills/crafting-effective-readmes/references/art-of-readme.md",
+      "status": "absent-upstream",
+      "target": "skills/crafting-effective-readmes/references/README-pt-BR.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "README-zh-TW.md",
+      "source": "skills/crafting-effective-readmes/references/art-of-readme.md",
+      "status": "absent-upstream",
+      "target": "skills/crafting-effective-readmes/references/README-zh-TW.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "README-zh.md",
+      "source": "skills/crafting-effective-readmes/references/art-of-readme.md",
+      "status": "absent-upstream",
+      "target": "skills/crafting-effective-readmes/references/README-zh.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "../LICENSE",
+      "source": "skills/crafting-effective-readmes/references/standard-readme-example-maximal.md",
+      "status": "absent-upstream",
+      "target": "skills/crafting-effective-readmes/LICENSE"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "CONTRIBUTING.md",
+      "source": "skills/crafting-effective-readmes/references/standard-readme-example-maximal.md",
+      "status": "absent-upstream",
+      "target": "skills/crafting-effective-readmes/references/CONTRIBUTING.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "assets/text_wordmark_dark.png",
+      "source": "skills/crafting-effective-readmes/references/standard-readme-example-maximal.md",
+      "status": "absent-upstream",
+      "target": "skills/crafting-effective-readmes/references/assets/text_wordmark_dark.png"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "README.md#background",
+      "source": "skills/crafting-effective-readmes/references/standard-readme-spec.md",
+      "status": "absent-upstream",
+      "target": "skills/crafting-effective-readmes/references/README.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "CONTRIBUTING.md",
+      "source": "skills/crafting-effective-readmes/templates/oss.md",
+      "status": "absent-upstream",
+      "target": "skills/crafting-effective-readmes/templates/CONTRIBUTING.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "LICENSE",
+      "source": "skills/crafting-effective-readmes/templates/oss.md",
+      "status": "absent-upstream",
+      "target": "skills/crafting-effective-readmes/templates/LICENSE"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/art-of-readme.md",
+      "source": "skills/crafting-effective-readmes/using-references.md",
+      "status": "included",
+      "target": "skills/crafting-effective-readmes/references/art-of-readme.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/make-a-readme.md",
+      "source": "skills/crafting-effective-readmes/using-references.md",
+      "status": "included",
+      "target": "skills/crafting-effective-readmes/references/make-a-readme.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/standard-readme-example-maximal.md",
+      "source": "skills/crafting-effective-readmes/using-references.md",
+      "status": "included",
+      "target": "skills/crafting-effective-readmes/references/standard-readme-example-maximal.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/standard-readme-example-minimal.md",
+      "source": "skills/crafting-effective-readmes/using-references.md",
+      "status": "included",
+      "target": "skills/crafting-effective-readmes/references/standard-readme-example-minimal.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/standard-readme-spec.md",
+      "source": "skills/crafting-effective-readmes/using-references.md",
+      "status": "included",
+      "target": "skills/crafting-effective-readmes/references/standard-readme-spec.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/conversation-framework.md",
+      "source": "skills/difficult-workplace-conversations/SKILL.md",
+      "status": "included",
+      "target": "skills/difficult-workplace-conversations/references/conversation-framework.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/delivery-scripts.md",
+      "source": "skills/difficult-workplace-conversations/SKILL.md",
+      "status": "included",
+      "target": "skills/difficult-workplace-conversations/references/delivery-scripts.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/emotional-regulation.md",
+      "source": "skills/difficult-workplace-conversations/SKILL.md",
+      "status": "included",
+      "target": "skills/difficult-workplace-conversations/references/emotional-regulation.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/preparation-template.md",
+      "source": "skills/difficult-workplace-conversations/SKILL.md",
+      "status": "included",
+      "target": "skills/difficult-workplace-conversations/references/preparation-template.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/aws-icons.md",
+      "source": "skills/draw-io/README.md",
+      "status": "included",
+      "target": "skills/draw-io/references/aws-icons.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/layout-guidelines.md",
+      "source": "skills/draw-io/README.md",
+      "status": "included",
+      "target": "skills/draw-io/references/layout-guidelines.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/aws-icons.md",
+      "source": "skills/draw-io/SKILL.md",
+      "status": "included",
+      "target": "skills/draw-io/references/aws-icons.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/layout-guidelines.md",
+      "source": "skills/draw-io/SKILL.md",
+      "status": "included",
+      "target": "skills/draw-io/references/layout-guidelines.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "scripts/convert-drawio-to-png.sh",
+      "source": "skills/draw-io/SKILL.md",
+      "status": "included",
+      "target": "skills/draw-io/scripts/convert-drawio-to-png.sh"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "scripts/find_aws_icon.py",
+      "source": "skills/draw-io/SKILL.md",
+      "status": "included",
+      "target": "skills/draw-io/scripts/find_aws_icon.py"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "../scripts/find_aws_icon.py",
+      "source": "skills/draw-io/references/aws-icons.md",
+      "status": "included",
+      "target": "skills/draw-io/scripts/find_aws_icon.py"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/difficult-conversation-scripts.md",
+      "source": "skills/feedback-mastery/README.md",
+      "status": "included",
+      "target": "skills/feedback-mastery/references/difficult-conversation-scripts.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/expectation-alignment.md",
+      "source": "skills/feedback-mastery/README.md",
+      "status": "included",
+      "target": "skills/feedback-mastery/references/expectation-alignment.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/feedback-sbi-model.md",
+      "source": "skills/feedback-mastery/README.md",
+      "status": "included",
+      "target": "skills/feedback-mastery/references/feedback-sbi-model.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/difficult-conversation-scripts.md",
+      "source": "skills/feedback-mastery/SKILL.md",
+      "status": "included",
+      "target": "skills/feedback-mastery/references/difficult-conversation-scripts.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/expectation-alignment.md",
+      "source": "skills/feedback-mastery/SKILL.md",
+      "status": "included",
+      "target": "skills/feedback-mastery/references/expectation-alignment.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/feedback-sbi-model.md",
+      "source": "skills/feedback-mastery/SKILL.md",
+      "status": "included",
+      "target": "skills/feedback-mastery/references/feedback-sbi-model.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/anti-patterns.md",
+      "source": "skills/lesson-learned/README.md",
+      "status": "included",
+      "target": "skills/lesson-learned/references/anti-patterns.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/se-principles.md",
+      "source": "skills/lesson-learned/README.md",
+      "status": "included",
+      "target": "skills/lesson-learned/references/se-principles.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/anti-patterns.md",
+      "source": "skills/lesson-learned/SKILL.md",
+      "status": "included",
+      "target": "skills/lesson-learned/references/anti-patterns.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/se-principles.md",
+      "source": "skills/lesson-learned/SKILL.md",
+      "status": "included",
+      "target": "skills/lesson-learned/references/se-principles.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "SKILL.md",
+      "source": "skills/mermaid-diagrams/README.md",
+      "status": "included",
+      "target": "skills/mermaid-diagrams/SKILL.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/advanced-features.md",
+      "source": "skills/mermaid-diagrams/README.md",
+      "status": "included",
+      "target": "skills/mermaid-diagrams/references/advanced-features.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/architecture-diagrams.md",
+      "source": "skills/mermaid-diagrams/README.md",
+      "status": "included",
+      "target": "skills/mermaid-diagrams/references/architecture-diagrams.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/c4-diagrams.md",
+      "source": "skills/mermaid-diagrams/README.md",
+      "status": "included",
+      "target": "skills/mermaid-diagrams/references/c4-diagrams.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/class-diagrams.md",
+      "source": "skills/mermaid-diagrams/README.md",
+      "status": "included",
+      "target": "skills/mermaid-diagrams/references/class-diagrams.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/erd-diagrams.md",
+      "source": "skills/mermaid-diagrams/README.md",
+      "status": "included",
+      "target": "skills/mermaid-diagrams/references/erd-diagrams.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/flowcharts.md",
+      "source": "skills/mermaid-diagrams/README.md",
+      "status": "included",
+      "target": "skills/mermaid-diagrams/references/flowcharts.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/sequence-diagrams.md",
+      "source": "skills/mermaid-diagrams/README.md",
+      "status": "included",
+      "target": "skills/mermaid-diagrams/references/sequence-diagrams.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/advanced-features.md",
+      "source": "skills/mermaid-diagrams/SKILL.md",
+      "status": "included",
+      "target": "skills/mermaid-diagrams/references/advanced-features.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/architecture-diagrams.md",
+      "source": "skills/mermaid-diagrams/SKILL.md",
+      "status": "included",
+      "target": "skills/mermaid-diagrams/references/architecture-diagrams.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/c4-diagrams.md",
+      "source": "skills/mermaid-diagrams/SKILL.md",
+      "status": "included",
+      "target": "skills/mermaid-diagrams/references/c4-diagrams.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/class-diagrams.md",
+      "source": "skills/mermaid-diagrams/SKILL.md",
+      "status": "included",
+      "target": "skills/mermaid-diagrams/references/class-diagrams.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/erd-diagrams.md",
+      "source": "skills/mermaid-diagrams/SKILL.md",
+      "status": "included",
+      "target": "skills/mermaid-diagrams/references/erd-diagrams.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/flowcharts.md",
+      "source": "skills/mermaid-diagrams/SKILL.md",
+      "status": "included",
+      "target": "skills/mermaid-diagrams/references/flowcharts.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/sequence-diagrams.md",
+      "source": "skills/mermaid-diagrams/SKILL.md",
+      "status": "included",
+      "target": "skills/mermaid-diagrams/references/sequence-diagrams.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/email-templates.md",
+      "source": "skills/professional-communication/README.md",
+      "status": "included",
+      "target": "skills/professional-communication/references/email-templates.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/jargon-simplification.md",
+      "source": "skills/professional-communication/README.md",
+      "status": "included",
+      "target": "skills/professional-communication/references/jargon-simplification.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/meeting-structures.md",
+      "source": "skills/professional-communication/README.md",
+      "status": "included",
+      "target": "skills/professional-communication/references/meeting-structures.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/email-templates.md",
+      "source": "skills/professional-communication/SKILL.md",
+      "status": "included",
+      "target": "skills/professional-communication/references/email-templates.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/jargon-simplification.md",
+      "source": "skills/professional-communication/SKILL.md",
+      "status": "included",
+      "target": "skills/professional-communication/references/jargon-simplification.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "references/meeting-structures.md",
+      "source": "skills/professional-communication/SKILL.md",
+      "status": "included",
+      "target": "skills/professional-communication/references/meeting-structures.md"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "./scripts/create_bug_report.sh",
+      "source": "skills/qa-test-planner/SKILL.md",
+      "status": "included",
+      "target": "skills/qa-test-planner/scripts/create_bug_report.sh"
+    },
+    {
+      "kind": "inline-file-reference",
+      "reference": "./scripts/generate_test_cases.sh",
+      "source": "skills/qa-test-planner/SKILL.md",
+      "status": "included",
+      "target": "skills/qa-test-planner/scripts/generate_test_cases.sh"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/bug_report_templates.md",
+      "source": "skills/qa-test-planner/SKILL.md",
+      "status": "included",
+      "target": "skills/qa-test-planner/references/bug_report_templates.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/figma_validation.md",
+      "source": "skills/qa-test-planner/SKILL.md",
+      "status": "included",
+      "target": "skills/qa-test-planner/references/figma_validation.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/regression_testing.md",
+      "source": "skills/qa-test-planner/SKILL.md",
+      "status": "included",
+      "target": "skills/qa-test-planner/references/regression_testing.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/test_case_templates.md",
+      "source": "skills/qa-test-planner/SKILL.md",
+      "status": "included",
+      "target": "skills/qa-test-planner/references/test_case_templates.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "evals/model-expectations.md",
+      "source": "skills/session-handoff/README.md",
+      "status": "included",
+      "target": "skills/session-handoff/evals/model-expectations.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "evals/test-scenarios.md",
+      "source": "skills/session-handoff/README.md",
+      "status": "included",
+      "target": "skills/session-handoff/evals/test-scenarios.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/handoff-template.md",
+      "source": "skills/session-handoff/README.md",
+      "status": "included",
+      "target": "skills/session-handoff/references/handoff-template.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/resume-checklist.md",
+      "source": "skills/session-handoff/README.md",
+      "status": "included",
+      "target": "skills/session-handoff/references/resume-checklist.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/handoff-template.md",
+      "source": "skills/session-handoff/SKILL.md",
+      "status": "included",
+      "target": "skills/session-handoff/references/handoff-template.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "references/resume-checklist.md",
+      "source": "skills/session-handoff/SKILL.md",
+      "status": "included",
+      "target": "skills/session-handoff/references/resume-checklist.md"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "Dugan,",
+      "source": "skills/writing-clearly-and-concisely/signs-of-ai-writing.md",
+      "status": "absent-upstream",
+      "target": "skills/writing-clearly-and-concisely/Dugan,"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "Example",
+      "source": "skills/writing-clearly-and-concisely/signs-of-ai-writing.md",
+      "status": "absent-upstream",
+      "target": "skills/writing-clearly-and-concisely/Example"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "Ju,",
+      "source": "skills/writing-clearly-and-concisely/signs-of-ai-writing.md",
+      "status": "absent-upstream",
+      "target": "skills/writing-clearly-and-concisely/Ju,"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "Juzek,",
+      "source": "skills/writing-clearly-and-concisely/signs-of-ai-writing.md",
+      "status": "absent-upstream",
+      "target": "skills/writing-clearly-and-concisely/Juzek,"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "Kobak,",
+      "source": "skills/writing-clearly-and-concisely/signs-of-ai-writing.md",
+      "status": "absent-upstream",
+      "target": "skills/writing-clearly-and-concisely/Kobak,"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "Kousha,",
+      "source": "skills/writing-clearly-and-concisely/signs-of-ai-writing.md",
+      "status": "absent-upstream",
+      "target": "skills/writing-clearly-and-concisely/Kousha,"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "Merrill,",
+      "source": "skills/writing-clearly-and-concisely/signs-of-ai-writing.md",
+      "status": "absent-upstream",
+      "target": "skills/writing-clearly-and-concisely/Merrill,"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "Murray,",
+      "source": "skills/writing-clearly-and-concisely/signs-of-ai-writing.md",
+      "status": "absent-upstream",
+      "target": "skills/writing-clearly-and-concisely/Murray,"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "Reinhart,",
+      "source": "skills/writing-clearly-and-concisely/signs-of-ai-writing.md",
+      "status": "absent-upstream",
+      "target": "skills/writing-clearly-and-concisely/Reinhart,"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "Russell,",
+      "source": "skills/writing-clearly-and-concisely/signs-of-ai-writing.md",
+      "status": "absent-upstream",
+      "target": "skills/writing-clearly-and-concisely/Russell,"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "See",
+      "source": "skills/writing-clearly-and-concisely/signs-of-ai-writing.md",
+      "status": "absent-upstream",
+      "target": "skills/writing-clearly-and-concisely/See"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "This",
+      "source": "skills/writing-clearly-and-concisely/signs-of-ai-writing.md",
+      "status": "absent-upstream",
+      "target": "skills/writing-clearly-and-concisely/This"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "[\"10",
+      "source": "skills/writing-clearly-and-concisely/signs-of-ai-writing.md",
+      "status": "absent-upstream",
+      "target": "skills/writing-clearly-and-concisely/[\"10"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "[\"People",
+      "source": "skills/writing-clearly-and-concisely/signs-of-ai-writing.md",
+      "status": "absent-upstream",
+      "target": "skills/writing-clearly-and-concisely/[\"People"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "[\"Unproductive",
+      "source": "skills/writing-clearly-and-concisely/signs-of-ai-writing.md",
+      "status": "absent-upstream",
+      "target": "skills/writing-clearly-and-concisely/[\"Unproductive"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "not",
+      "source": "skills/writing-clearly-and-concisely/signs-of-ai-writing.md",
+      "status": "absent-upstream",
+      "target": "skills/writing-clearly-and-concisely/not"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "{\"attribution\":{\"attributableIndex\":\"1009-1\"}}",
+      "source": "skills/writing-clearly-and-concisely/signs-of-ai-writing.md",
+      "status": "absent-upstream",
+      "target": "skills/writing-clearly-and-concisely/{\"attribution\":{\"attributableIndex\":\"1009-1\"}}"
+    },
+    {
+      "kind": "markdown-link",
+      "reference": "{\"attribution\":{\"attributableIndex\":\"1009-2\"}}",
+      "source": "skills/writing-clearly-and-concisely/signs-of-ai-writing.md",
+      "status": "absent-upstream",
+      "target": "skills/writing-clearly-and-concisely/{\"attribution\":{\"attributableIndex\":\"1009-2\"}}"
+    }
+  ],
+  "scanned_markdown_files": 103,
+  "scope": "softaworks/agent-toolkit at selected upstream revision only"
+}
