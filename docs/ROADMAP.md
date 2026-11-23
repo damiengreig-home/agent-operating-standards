@@ -300,7 +300,7 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 
 **Authority:** The owner approved the [continuity interfaces](DESIGN.md#continuity-contracts-aos-gov-028) and authorised **AOS-GOV-028 only**. The [decision register](DECISIONS.md) owns settled choices. Proposed IDs below are **not allocations**; only AOS-GOV-028 is entered in the repository-wide allocation table. Recheck sequence and concurrent work before allocating any later package.
 
-| Step | Proposed work package | Outcome and dependency | Execution authority |
+| Step | Work package | Outcome and dependency | Execution authority |
 | --- | --- | --- | --- |
 | 1 | `AOS-GOV-028` | Record the two contracts, proof levels, negative cases and local Matt tracker/domain setup. | Bounded source change authorised; owner PR acceptance/merge separate |
 | 2 | `AOS-OPS-029` (proposed) | Improve existing persistence and prove actual no-request, authorised agent write-back; after 028. | Future, not authorised |
