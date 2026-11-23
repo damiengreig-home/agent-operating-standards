@@ -22,7 +22,7 @@
 
 ## Completed and verified
 
-- **Delivered outcome:** Recorded positive/negative continuity conformance at five distinct levels in the established assessment; added discriminating five-guide routing and critical anchor/mutation tests in the existing AOS format suite; retained template/version, six-plus-five and owner authority boundaries. The root checkpoint was refreshed within the substantive authorised QA task, with no separate owner refresh request.
+- **Delivered outcome:** Recorded positive/negative continuity conformance at five distinct levels in the established assessment; added discriminating five-guide routing, critical anchor/mutation and canonical roadmap allocation/negative-case tests in the existing AOS format suite; consolidated continuity packages into the authoritative roadmap table while marking 033 proposed/unallocated; retained template/version, six-plus-five and owner authority boundaries. The root checkpoint was refreshed within the substantive authorised QA task, with no separate owner refresh request.
 - **Validation and acceptance:** AOS-QA-032 source checks at `dd2641ca4a4034423cebd150dd2f85c14a0956cc` passed both Windows `validate` and Linux `test-selective-skills` in [workflow 45110388493](https://github.com/damiengreig-home/agent-operating-standards/actions/runs/45110388493) on 2026-11-23. That historical result is **revision-specific**; later updates must be validated at their own final head. One direct checkpoint write-back is not an independent native client cold start or guaranteed lifecycle hook.
 
 ## Remaining work and dependencies
@@ -43,7 +43,7 @@
 - **Working tree and branch visibility:** The owner's Windows checkout/worktree was not accessible; connected GitHub branch, commits, PR and check results were inspected on 2026-11-23. Reverify mutable details from GitHub before acting.
 - **PR / CI / review:** Historical [PR #43](https://github.com/damiengreig-home/agent-operating-standards/pull/43) was merged at `765cd5ee20f3067cad9931270f5cadd963a7396a`; its [run 45107630618](https://github.com/damiengreig-home/agent-operating-standards/actions/runs/45107630618) applied to an earlier head. QA source revision `dd2641ca4a4034423cebd150dd2f85c14a0956cc` passed [run 45110388493](https://github.com/damiengreig-home/agent-operating-standards/actions/runs/45110388493); future revisions must be checked separately.
 - **Merge / deployment:** No production deployment belongs to this package. Live Git integration and owner acceptance must be verified against their actual records; neither is inferred from a branch, source tests or this checkpoint.
-- **Evidence limitations:** GitHub source and revision-bound CI are observed; native Codex/Copilot discovery, independent agent read-only suppression and guaranteed lifecycle hooks were not run. `git diff --check` on the owner's local checkout was unavailable; the connected PR patch received a bounded whitespace review instead.
+- **Evidence limitations:** GitHub source and revision-bound CI are observed; native Codex/Copilot discovery, independent agent read-only suppression and guaranteed lifecycle hooks were not run. The owner subsequently attested a successful exact-revision local `git diff --check` for the earlier PR head `64cfa18ea28606d7e947e6e55d1c1fd0afb97d20`. That result does not validate later roadmap/fixture corrections. A local owner checkout is still inaccessible to this agent.
 
 ## Resumption instructions
 
