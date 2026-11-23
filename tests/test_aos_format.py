@@ -68,6 +68,7 @@ class HandoffCheckpointContractTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         cls.checkpoint = (root / "HANDOFF.md").read_text(encoding="utf-8")
         cls.skill = (root / "skills/custom/handoff/SKILL.md").read_text(encoding="utf-8")
+        cls.template = (root / "skills/custom/handoff/references/HANDOFF.template.md").read_text(encoding="utf-8")
 
     def test_real_checkpoint_complete(self):
         self.assertEqual(check_handoff_checkpoint(self.checkpoint), [])
@@ -119,6 +120,28 @@ class HandoffCheckpointContractTests(unittest.TestCase):
                        "not native provider skill discovery"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, self.skill)
+
+    def test_refresh_fidelity_instruction_and_template(self):
+        # Source-contract evidence; cannot prove a provider follows the instruction.
+        for clause in ("**Refresh fidelity:**", "Before replacing an existing checkpoint",
+                       "owner-requested transfer", "do not silently drop",
+                       "explain material deletions"):
+            with self.subTest(clause=clause):
+                self.assertIn(clause.casefold(), self.skill.casefold())
+        for clause in ("On refresh, compare", "still-valid material capabilities",
+                       "verified supersession", "owner-report explanation"):
+            with self.subTest(clause=clause):
+                self.assertIn(clause, self.template)
+
+    def test_aos_checkpoint_retains_current_durable_interface_context(self):
+        # Regression for the observed Codex P1 omission, not a general semantic validator.
+        context = self.checkpoint.split("## Project context\n", 1)[1].split(
+            "\n## Current execution state", 1
+        )[0]
+        for marker in ("skills/custom/handoff/SKILL.md",
+                       "skills/custom/session-transfer/SKILL.md", "PowerShell 7.7"):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, context)
 
 
 
