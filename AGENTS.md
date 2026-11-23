@@ -24,6 +24,10 @@ Use local Markdown tickets, not GitHub Issues, following [tracker rules](docs/ag
 
 Use the five default local statuses in [triage configuration](docs/agents/triage-labels.md). Labels do not authorise implementation.
 
+### Owner-requested session transfers
+
+Use [custom/session-transfer](skills/custom/session-transfer/SKILL.md) only for an explicit owner request to generate a [handover](skills/custom/session-transfer/references/HANDOVER.template.md) or [handback](skills/custom/session-transfer/references/HANDBACK.template.md). Root [HANDOFF.md](HANDOFF.md) is separately owned by `custom/handoff`; session recommendations and checkpoint writes do not generate transfer prompts or confer authority.
+
 ### Domain docs
 
 Use a single-context [project index](CONTEXT.md) and [domain reading guidance](docs/agents/domain.md). Preserve the existing design, decisions and roadmap as their authoritative sources.

@@ -121,5 +121,68 @@ class HandoffCheckpointContractTests(unittest.TestCase):
                 self.assertIn(phrase, self.skill)
 
 
+
+from validate import check_session_transfer_contract
+
+
+class SessionTransferSourceContractTests(unittest.TestCase):
+    """Static source evidence only: these tests do not invoke a provider or agent."""
+
+    @classmethod
+    def setUpClass(cls):
+        root = Path(__file__).resolve().parents[1]
+        cls.paths = (
+            "skills/custom/session-transfer/SKILL.md",
+            "skills/custom/session-transfer/references/HANDOVER.template.md",
+            "skills/custom/session-transfer/references/HANDBACK.template.md",
+        )
+        cls.sources = {
+            path: (root / path).read_text(encoding="utf-8") for path in cls.paths
+        }
+
+    def test_real_skill_and_distinct_templates_conform(self):
+        self.assertEqual(check_session_transfer_contract(self.sources), [])
+        skill = self.sources[self.paths[0]]
+        self.assertEqual(check_skill(self.paths[0], skill), [])
+
+    def test_missing_template_or_version_fails(self):
+        for path in self.paths[1:]:
+            with self.subTest(path=path):
+                sources = dict(self.sources)
+                del sources[path]
+                self.assertTrue(check_session_transfer_contract(sources))
+                sources[path] = self.sources[path].replace(
+                    "> Template version: 1.0", "> Template version: Not verified"
+                )
+                self.assertTrue(any("version" in x for x in
+                                    check_session_transfer_contract(sources)))
+
+    def test_missing_required_section_or_field_fails(self):
+        path = self.paths[1]
+        sources = dict(self.sources)
+        sources[path] = self.sources[path].replace(
+            "## Constraints and exclusions", "## Removed heading"
+        )
+        self.assertTrue(any("section" in x for x in
+                            check_session_transfer_contract(sources)))
+        sources[path] = self.sources[path].replace(
+            "- **Applicable skills and compatibility:**",
+            "- **Removed skills:**",
+        )
+        self.assertTrue(any("field" in x for x in
+                            check_session_transfer_contract(sources)))
+
+    def test_no_request_and_side_effect_prohibitions_are_in_source(self):
+        skill = self.sources[self.paths[0]]
+        for phrase in (
+            "No request, no transfer", "ordinary task completion",
+            "checkpoint", "do not create a child", "not an explicit owner request",
+            "No transfer", "never edits it", "native provider discovery",
+            "Do not chain children", "read-only",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase.casefold(), skill.casefold())
+
+
 if __name__ == "__main__":
     unittest.main()

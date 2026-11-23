@@ -51,6 +51,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-GOV-027` | GOV, governance | Preserve byte-for-byte imported softaworks snapshots across Windows/Linux Git checkouts using a narrowly scoped Git attribute, prove checkout fidelity with synthetic Windows-style Git tests, and revalidate PR #36 without weakening SHA-256 assurance |
 | `AOS-GOV-028` | GOV, governance | Establish separate persistence/explicit-request transfer contracts and configure Matt Pocock local Markdown tickets while preserving AOS authoritative records and later acceptance boundaries |
 | `AOS-OPS-029` | OPS, operator workflows | Implement no-extra-request agent-maintained root checkpoint guidance, scope and disclosure safeguards, focused source validation and representative in-task write-back distinct from provider-native acceptance |
+| `AOS-GOV-030` | GOV, governance | Implement explicit-owner-request session-transfer skill, independent versioned handover/handback templates and focused source/negative-case fixtures, with no checkpoint or provider side effects |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. Any future work requires separate allocation and authority.
 
@@ -299,15 +300,21 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 
 ## Agent continuity and instruction simplification (2026-11-23)
 
-**Authority:** The owner approved the [continuity interfaces](DESIGN.md#continuity-contracts-aos-gov-028) and authorised AOS-GOV-028, then separately authorised bounded **AOS-OPS-029** implementation. [Decisions](DECISIONS.md) retain settled choices. Only IDs in the allocation table are allocated; 030–033 remain proposed and unauthorised. Recheck sequence and concurrent work before later allocation.
+**Authority:** The owner approved the [continuity interfaces](DESIGN.md#continuity-contracts-aos-gov-028) and authorised AOS-GOV-028, then separately authorised bounded **AOS-OPS-029** and **AOS-GOV-030** implementations. [Decisions](DECISIONS.md) retain settled choices. Only IDs in the allocation table are allocated; 031–033 remain proposed and unauthorised. Recheck sequence and concurrent work before later allocation.
 
 | Step | Work package | Outcome and dependency | Execution authority |
 | --- | --- | --- | --- |
 | 1 | `AOS-GOV-028` | Record the two contracts, proof levels, negative cases and local Matt tracker/domain setup. | Bounded source change authorised; owner PR acceptance/merge separate |
 | 2 | `AOS-OPS-029` | Strengthen existing persistence with bounded checks and an observed in-task agent write; depends on 028. | Owner-authorised source implementation, independent PR acceptance and merge reserved to owner |
-| 3 | `AOS-GOV-030` (proposed) | Build `custom/session-transfer` with separate versioned handover/handback; after 028. | Future, not authorised |
+| 3 | `AOS-GOV-030` | Build `custom/session-transfer` with independently versioned handover/handback and source/negative-case tests; follows 028 and 029. | Owner-authorised bounded implementation; integration and native-provider acceptance remain separate |
 | 4 | `AOS-GOV-031` (proposed) | Selective refactor with five endorsed guidance artefacts: engineering review, Windows operator commands, AWS CLI preflight, operator evidence, roadmap/artefact responsibilities. | Future, not authorised |
 | 5 | `AOS-QA-032` (proposed) | Integrated negative-case and truthful provider conformance of implemented 029–031. | Future, not authorised |
 | 6 | `AOS-GOV-033` (proposed) | Conditional softaworks `session-handoff` selection retirement, reviewed sync/dependency/hash/CI and owner merge after replacement acceptance. | Future, not authorised |
 
 [Local ticket configuration](agents/issue-tracker.md) stores only actionable slices explicitly tracked for persistence and linked from the owning roadmap/specification where justified, not another programme tracker or copy of package briefs. No retrospective ticket is needed for this bounded package.
+
+## AOS-GOV-030 | Owner-requested session transfer
+
+**Bounded technical outcome:** Add the AOS-owned [session-transfer skill](../skills/custom/session-transfer/SKILL.md) with independently versioned [handover](../skills/custom/session-transfer/references/HANDOVER.template.md) and [handback](../skills/custom/session-transfer/references/HANDBACK.template.md) templates. Its request gate, safe repository authority, evidence classes, proportionate detail and product-specific return path follow the already-approved [Contract B](DESIGN.md#continuity-contracts-aos-gov-028). The [persistence skill](../skills/custom/handoff/SKILL.md) remains sole owner of source-controlled checkpoints.
+
+**Acceptance boundary:** Focused source and negative-fixture tests run under existing AOS validation, including mandatory frontmatter and Markdown link checks; revision-bound CI evidence is reviewed independently of source correctness. Template files and manually loaded Markdown do **not** establish native client discovery or guaranteed lifecycle controls. No automatic transfer, chat, Git mutation, provider configuration, imported-skill change, downstream adoption or protected merge belongs to this package. Further conformance and conditional vendor retirement belong to separately authorised 032 and 033.

@@ -293,6 +293,77 @@ def check_handoff_checkpoint(source):
     return errors
 
 
+
+# AOS-owned session-transfer source contract; no transfer is generated here.
+SESSION_TRANSFER_SKILL = "skills/custom/session-transfer/SKILL.md"
+SESSION_TRANSFER_TEMPLATES = {
+    "skills/custom/session-transfer/references/HANDOVER.template.md": (
+        "Identity and owner", "Goal and bounded outcome",
+        "Verified inputs and prerequisites", "Constraints and exclusions",
+        "Executable plan and acceptance",
+    ),
+    "skills/custom/session-transfer/references/HANDBACK.template.md": (
+        "Identity and scope", "Delivered outcomes and evidence",
+        "Git, review and integration", "Remaining work and decisions",
+    ),
+}
+SESSION_TRANSFER_REQUIRED_FIELDS = {
+    "HANDOVER.template.md": (
+        "Work package / title", "Owner / target session and product", "Objective",
+        "Sole writable repository and paths", "Permitted actions and owner authority",
+        "Baseline and observation date", "Applicable skills and compatibility",
+        "Dependencies and readiness", "Out of scope", "Acceptance criteria",
+        "Validation and evidence", "Return path / next authorised action",
+    ),
+    "HANDBACK.template.md": (
+        "Work package / title", "Authorised scope and exclusions",
+        "Actual completed deliverables", "Evidence and authoritative references",
+        "Tests observed and results", "Assurance level / limitations",
+        "Repository / branch / revision", "PR / CI / review state",
+        "Owner acceptance / merge / deployment", "Remaining / blockers",
+        "Questions for the owner", "Review and authorisation gate",
+        "Recommended next task and session disposition",
+    ),
+}
+
+
+def check_session_transfer_contract(sources):
+    """Bounded structural check; cannot verify owner intent or client behaviour."""
+    errors = []
+    skill = sources.get(SESSION_TRANSFER_SKILL)
+    if skill is None:
+        errors.append(SESSION_TRANSFER_SKILL + ": missing AOS-owned session transfer skill")
+    else:
+        for phrase in (
+            "explicit owner request", "No request, no transfer",
+            "ordinary task completion", "never edits it",
+            "owner-coordinated ChatGPT Web", "Codex or ChatGPT Work",
+        ):
+            if phrase not in skill:
+                errors.append(SESSION_TRANSFER_SKILL + ": missing source gate: " + phrase)
+    for path, headings in SESSION_TRANSFER_TEMPLATES.items():
+        content = sources.get(path)
+        if content is None:
+            errors.append(path + ": missing independently versioned template")
+            continue
+        versions = re.findall(
+            r"(?m)^> Template version: (\\d+\\.\\d+)\\s*$", content
+        )
+        if len(versions) != 1:
+            errors.append(path + ": expected exactly one numeric template version")
+        for heading in headings:
+            if len(re.findall(r"(?m)^## " + re.escape(heading) + r"\\s*$", content)) != 1:
+                errors.append(path + ": missing/repeated section: " + heading)
+        for field in SESSION_TRANSFER_REQUIRED_FIELDS[PurePosixPath(path).name]:
+            matches = re.findall(
+                r"(?m)^- \\*\\*" + re.escape(field) + r":\\*\\*\\s*(.*)$",
+                content,
+            )
+            if len(matches) != 1 or not matches[0].strip():
+                errors.append(path + ": missing/repeated/empty field: " + field)
+    return errors
+
+
 def shared_helper(source):
     pattern = r"(?ms)^([ \t]*# AOS-SYNTHETIC-SHARED-BEGIN\n.*?^[ \t]*# AOS-SYNTHETIC-SHARED-END)[ \t]*$"
     parts = re.findall(pattern, source)
@@ -610,6 +681,7 @@ def main():
             errors.extend(check_copilot_instructions(path, source))
     if "skills/custom/handoff/SKILL.md" not in sources:
         errors.append("missing canonical handoff skill")
+    errors.extend(check_session_transfer_contract(sources))
     if "HANDOFF.md" not in sources:
         errors.append("missing root HANDOFF.md checkpoint")
     else:

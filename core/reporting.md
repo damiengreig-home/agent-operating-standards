@@ -53,6 +53,8 @@ For multi-repository work, show status and PR review timing per repository and g
 
 ## Owner-requested session transfers
 
+Use the separate [AOS-owned session-transfer skill](../skills/custom/session-transfer/SKILL.md) and its [handover](../skills/custom/session-transfer/references/HANDOVER.template.md) or [handback](../skills/custom/session-transfer/references/HANDBACK.template.md) template **only after an explicit owner request**. This does not replace the ordinary plain-English and six-part completion report, and it does not update the root checkpoint.
+
 **Handover** means an owner-requested prompt for a bounded transfer of activity to another session, including the next task or ticket in Codex or ChatGPT Work. It defines scope, repository/write boundaries, prerequisites, authority, acceptance and next action. It requests neither chat creation nor another agent. It is separate from normal completion reporting.
 
 **Handback** means an owner-requested transfer of results to the coordinating session where applicable. It conveys verified outcomes, unfinished work, evidence, owner decisions, PR/review status and recommended next action for independent reconciliation. Generate it only on explicit owner request. Similarity to the six-part completion report does not make the reports interchangeable.
