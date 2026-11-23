@@ -5,6 +5,7 @@
 > Replace template guidance and example placeholders before committing. At a substantive authorised milestone, assess a refresh without another owner request; skip and report for read-only, excluded-file, unsafe or materially unverified conditions.
 > Before writing, check permission, dated live evidence, required sections/fields, local references, privacy, suspected secrets and merge stability. No text check proves native client loading or automatic lifecycle execution.
 > Terminal checkpoints must survive their own PR merge: retain historical evidence, not claims about live HEAD or the carrying PR's pending integration, including indirect wording such as 'feature-branch implementation pending owner merge'.
+> On refresh, compare the previous checkpoint's project context, named interfaces and authoritative references with the proposed replacement. Preserve still-valid material capabilities and operational safeguards even when the current exercise is narrow; remove a consequential item only with verified supersession and an owner-report explanation. Do not retain obsolete PR or work-package detail merely to preserve text.
 
 ## Project context
 
