@@ -403,6 +403,21 @@ def check_roadmap_allocations(source):
     """
     path = "docs/ROADMAP.md"
     lines = source.splitlines()
+    # Markdown code examples are not active allocations or competing tables.
+    # Preserve line numbers for diagnostics while excluding fenced contents.
+    visible = list(lines)
+    opened = None
+    for index, line in enumerate(lines):
+        fence = FENCE.match(line)
+        if opened is None and fence:
+            opened = fence[1]
+            visible[index] = ""
+        elif opened is not None:
+            visible[index] = ""
+            if (fence and fence[1][0] == opened[0]
+                    and len(fence[1]) >= len(opened) and not fence[2].strip()):
+                opened = None
+    lines = visible
     errors = []
     headings = [i for i, line in enumerate(lines)
                 if line.strip() == ALLOCATIONS_HEADING]
