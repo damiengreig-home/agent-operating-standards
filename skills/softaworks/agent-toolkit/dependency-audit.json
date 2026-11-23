@@ -1,7 +1,7 @@
 {
   "counts": {
     "absent-upstream": 31,
-    "included": 72,
+    "included": 66,
     "invalid-repo-path": 0,
     "outside-repo": 0,
     "outside-selection": 0,
@@ -564,48 +564,6 @@
     },
     {
       "kind": "markdown-link",
-      "reference": "evals/model-expectations.md",
-      "source": "skills/session-handoff/README.md",
-      "status": "included",
-      "target": "skills/session-handoff/evals/model-expectations.md"
-    },
-    {
-      "kind": "markdown-link",
-      "reference": "evals/test-scenarios.md",
-      "source": "skills/session-handoff/README.md",
-      "status": "included",
-      "target": "skills/session-handoff/evals/test-scenarios.md"
-    },
-    {
-      "kind": "markdown-link",
-      "reference": "references/handoff-template.md",
-      "source": "skills/session-handoff/README.md",
-      "status": "included",
-      "target": "skills/session-handoff/references/handoff-template.md"
-    },
-    {
-      "kind": "markdown-link",
-      "reference": "references/resume-checklist.md",
-      "source": "skills/session-handoff/README.md",
-      "status": "included",
-      "target": "skills/session-handoff/references/resume-checklist.md"
-    },
-    {
-      "kind": "markdown-link",
-      "reference": "references/handoff-template.md",
-      "source": "skills/session-handoff/SKILL.md",
-      "status": "included",
-      "target": "skills/session-handoff/references/handoff-template.md"
-    },
-    {
-      "kind": "markdown-link",
-      "reference": "references/resume-checklist.md",
-      "source": "skills/session-handoff/SKILL.md",
-      "status": "included",
-      "target": "skills/session-handoff/references/resume-checklist.md"
-    },
-    {
-      "kind": "markdown-link",
       "reference": "Dugan,",
       "source": "skills/writing-clearly-and-concisely/signs-of-ai-writing.md",
       "status": "absent-upstream",
@@ -731,6 +689,6 @@
       "target": "skills/writing-clearly-and-concisely/{\"attribution\":{\"attributableIndex\":\"1009-2\"}}"
     }
   ],
-  "scanned_markdown_files": 103,
+  "scanned_markdown_files": 96,
   "scope": "softaworks/agent-toolkit at selected upstream revision only"
 }
