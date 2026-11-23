@@ -347,16 +347,16 @@ def check_session_transfer_contract(sources):
             errors.append(path + ": missing independently versioned template")
             continue
         versions = re.findall(
-            r"(?m)^> Template version: (\\d+\\.\\d+)\\s*$", content
+            r"(?m)^> Template version: (\d+\.\d+)\s*$", content
         )
         if len(versions) != 1:
             errors.append(path + ": expected exactly one numeric template version")
         for heading in headings:
-            if len(re.findall(r"(?m)^## " + re.escape(heading) + r"\\s*$", content)) != 1:
+            if len(re.findall(r"(?m)^## " + re.escape(heading) + r"\s*$", content)) != 1:
                 errors.append(path + ": missing/repeated section: " + heading)
         for field in SESSION_TRANSFER_REQUIRED_FIELDS[PurePosixPath(path).name]:
             matches = re.findall(
-                r"(?m)^- \\*\\*" + re.escape(field) + r":\\*\\*\\s*(.*)$",
+                r"(?m)^- \*\*" + re.escape(field) + r":\*\*\s*(.*)$",
                 content,
             )
             if len(matches) != 1 or not matches[0].strip():
