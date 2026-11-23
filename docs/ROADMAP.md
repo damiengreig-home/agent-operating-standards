@@ -49,6 +49,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-GOV-025` | GOV, governance | Isolate strict AOS-owned authoring validation from verbatim imported softaworks snapshot integrity/YAML checks, with fail-closed provenance/selection/hash tests and owner PR review |
 | `AOS-GOV-026` | GOV, governance | Align AOS-authored Markdown delimiter/allowed-tools checks with valid formats and provide remote-repository-only dependency checks for selected vendored skills, without automatic selection expansion or approval |
 | `AOS-GOV-027` | GOV, governance | Preserve byte-for-byte imported softaworks snapshots across Windows/Linux Git checkouts using a narrowly scoped Git attribute, prove checkout fidelity with synthetic Windows-style Git tests, and revalidate PR #36 without weakening SHA-256 assurance |
+| `AOS-GOV-028` | GOV, governance | Establish separate persistence/explicit-request transfer contracts and configure Matt Pocock local Markdown tickets while preserving AOS authoritative records and later acceptance boundaries |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. Any future work requires separate allocation and authority.
 
@@ -294,3 +295,18 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 **Owner-controlled acceptance sequence:** 1. Review/merge corrective AOS-GOV-027 PR only with passing CI. 2. Manually rerun the native softaworks workflow from `main` to refresh **existing PR #36** against the new base. 3. Confirm both PR #36 checks PASS including actual Windows hash validation and read its dependency inventory. 4. Review and merge vendor snapshot only after owner approval. 5. Rerun the workflow and require a no-change result, then complete Cloudflare retirement.
 
 **Excluded:** Modifying vendored files or manifest hashes; suppressing SHA-256 checks; broad AOS line-ending conversions; changing skill selection or upstream repo; auto-merge, provider installation and Cloudflare resource deletion. The isolated regression test is not a substitute for a real PR #36 Windows CI PASS.
+
+## Agent continuity and instruction simplification (2026-11-23)
+
+**Authority:** The owner approved the [continuity interfaces](DESIGN.md#continuity-contracts-aos-gov-028) and authorised **AOS-GOV-028 only**. The [decision register](DECISIONS.md) owns settled choices. Proposed IDs below are **not allocations**; only AOS-GOV-028 is entered in the repository-wide allocation table. Recheck sequence and concurrent work before allocating any later package.
+
+| Step | Proposed work package | Outcome and dependency | Execution authority |
+| --- | --- | --- | --- |
+| 1 | `AOS-GOV-028` | Record the two contracts, proof levels, negative cases and local Matt tracker/domain setup. | Bounded source change authorised; owner PR acceptance/merge separate |
+| 2 | `AOS-OPS-029` (proposed) | Improve existing persistence and prove actual no-request, authorised agent write-back; after 028. | Future, not authorised |
+| 3 | `AOS-GOV-030` (proposed) | Build `custom/session-transfer` with separate versioned handover/handback; after 028. | Future, not authorised |
+| 4 | `AOS-GOV-031` (proposed) | Selective refactor with five endorsed guidance artefacts: engineering review, Windows operator commands, AWS CLI preflight, operator evidence, roadmap/artefact responsibilities. | Future, not authorised |
+| 5 | `AOS-QA-032` (proposed) | Integrated negative-case and truthful provider conformance of implemented 029–031. | Future, not authorised |
+| 6 | `AOS-GOV-033` (proposed) | Conditional softaworks `session-handoff` selection retirement, reviewed sync/dependency/hash/CI and owner merge after replacement acceptance. | Future, not authorised |
+
+[Local ticket configuration](agents/issue-tracker.md) stores only actionable slices explicitly tracked for persistence and linked from the owning roadmap/specification where justified, not another programme tracker or copy of package briefs. No retrospective ticket is needed for this bounded package.

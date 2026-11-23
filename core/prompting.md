@@ -31,3 +31,9 @@ The former universal master-managed transfer rule is superseded by the product-a
 - Specify dependencies or stage gates only when a material risk or decision requires them; avoid serial permission requests for tasks already authorised.
 - Distinguish prompts for analysis, implementation and release. A design discussion does not imply permission to modify repositories; an implementation prompt does not imply permission to deploy.
 - Do not imply that a named model, provider or capability is available unless confirmed. Offer a practical supported alternative where necessary.
+
+## Versioned session-transfer contract (approved interface, implementation deferred)
+
+The future AOS-owned `custom/session-transfer` skill will generate separately versioned handover and handback templates **only upon an explicit owner request**. Prompts identify scope, source revision, writable repository/paths, applicable skills and compatibility, exclusions and authority, evidence/prerequisites, acceptance and validation, reporting and the correct product-specific exit path. Complexity determines detail, not a hard length rule: approximately 400–700 words for a small isolated task, 700–1,200 for normal engineering, 1,200–1,800 for consequential governance/architecture and longer when safety/completeness warrants it. These are non-binding guides.
+
+The [approved interface and negative cases](../docs/DESIGN.md#continuity-contracts-aos-gov-028) do not create the future skill, a chat, delegated agent, repository write or consequential authority.

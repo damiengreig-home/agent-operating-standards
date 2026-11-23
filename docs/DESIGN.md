@@ -49,6 +49,43 @@ A handoff is **context-rich but not comprehensive**: a new agent should be able 
 
 The operating instruction and handoff contracts remain Markdown-defined; AOS-OPS-014 adds local deterministic source and synthetic safety validation, not runtime enforcement of agent authority. At first adoption the handoff skill builds an initial checkpoint from verified branch/HEAD/PR/working-tree state, active roadmap work, relevant decisions and changelog history; changelog entries alone are not evidence of current acceptance or deployment. The integrated consuming-repository pilot and owner-reported post-PR-#5 PASS on 2026-11-03 support manual, source-controlled resumption, not native skill loading or automated write-back. An intentional checkpoint may be committed to an authorised feature branch; no handoff itself grants commit, merge, deployment or publication authority. Start/end lifecycle hooks, auto-sync services, concurrency frameworks and compulsory per-repository skill copies remain deferred because no demonstrated need justifies them.
 
+
+## Continuity contracts (AOS-GOV-028)
+
+**Boundary:** Owner-approved interfaces on 23 November 2026, documented by AOS-GOV-028. The package does not implement the later persistence enhancements, new session-transfer skill, selective refactor, or provider behavioural acceptance. The [existing AOS handoff procedure](../skills/custom/handoff/SKILL.md) remains the sole repository persistence mechanism.
+
+### Contract A: agent-maintained repository checkpoint
+
+1. **Owner and output:** Maintain one project-root, source-controlled `HANDOFF.md` through `skills/custom/handoff/`. It is a current-state operational resumption checkpoint, not an owner-facing handover, six-part completion report, roadmap, decision register or changelog. Do not establish parallel `.claude/handoffs/` history or copy the softaworks scaffold.
+2. **Trigger:** During **authorised substantive repository work**, an agent reconciles and refreshes the checkpoint without a separate owner instruction at meaningful outcome/status changes, work-package boundaries, or session/provider transitions. Trivial edits, routine tool calls and a PR-merge acknowledgement do not warrant a write. This procedural expectation does **not** assert guaranteed provider lifecycle hooks.
+3. **Inputs:** Read current repo identity and the **permitted changed-file inventory**; verify mutable Git revision, branch/worktree and relevant PR/check state when accessible, consequential owner decisions, test/acceptance evidence, blockers/dependencies, terminal disposition and next **authorised** action. Reconcile stale checkpoint claims with live evidence.
+4. **Output quality:** Use the [versioned root checkpoint template](../skills/custom/handoff/references/HANDOFF.template.md). Keep content concise, current-state-focused and merge-stable; link to authoritative records and distinguish implemented, tested, owner-accepted, merged and deployed. Exclude secrets, unapproved private content, invented decisions, speculative next work, duplicate histories and the carrying PR's transient review state, including indirect pending-merge wording.
+5. **Exceptions:** Read-only scope; a frozen changed-file list excluding `HANDOFF.md`; higher-priority denial; unknown consequential state; unsafe disclosure; or inaccessible necessary tools means **no checkpoint write**. Continue independent authorised assessment where possible and report the exact limitation; never widen an inventory or create a compensating handoff-only PR.
+6. **Future refinement:** AOS-OPS-029 may adapt proportionate completeness, staleness and sensitive-content checks from softaworks `session-handoff` without executing its scaffold or adding a competing persistence system.
+
+**Separate acceptance evidence levels:**
+
+- **Source-defined:** Documented trigger, interface, authority and exceptions in canonical AOS records.
+- **Static/source-validated:** Revision-specific Markdown/link/metadata and focused fixture results; proves source correctness only.
+- **Representative agent write-back:** A real agent performing substantive **authorised** work updates an allowed checkpoint **without the owner explicitly asking for its refresh**. Observe the diff, revision, accuracy and permission boundary. This is required for later persistence acceptance, and is **not** proven by a source-only test or an explicitly requested handoff-only exercise.
+- **Native client discovery:** Independently observe a supported provider discovering/loading the skill without manually looking up its Markdown.
+- **Guaranteed lifecycle:** Separately demonstrate any claimed native hook or guaranteed automatic event behaviour. A correct checkpoint or one observed write-back does not establish this.
+
+### Contract B: explicit owner-requested session transfer
+
+1. **Owner and gate:** A future AOS-owned `custom/session-transfer` creates a **handover** or **handback** prompt only for an explicit owner request. Ordinary task completion, a session recommendation, checkpoint refresh or PR merge never triggers it.
+2. **Versioned outputs:** Separate versioned handover (bounded next activity) and handback (verified results for coordination) templates cover target/audience, source evidence and revision, bounded write scope, owner decisions and exclusions, applicable skills and actual provider compatibility, dependencies, acceptance/validation, normal reporting, questions and exit/next action. Prompt length follows [complexity guidance](../core/prompting.md#versioned-session-transfer-contract-approved-interface-implementation-deferred), not a mandatory word cap.
+3. **Provider-aware return:** For explicitly owner-coordinated **ChatGPT Web**, use master → child → master. Only the master issues child handovers; children recommend subsequent activity to the master and never chain children. **Codex and ChatGPT Work** may recommend the next bounded task directly, without a ceremonial master return.
+4. **No side effects or expanded authority:** A transfer prompt does not write `HANDOFF.md`, create chats, delegate/dispatch agents, change repositories or provider settings, or grant protected merge, production or other consequential actions. [Plain-English plus the six required completion items](../core/reporting.md#required-completion-report-every-prompt) remains due on every completion, independently of a transfer prompt.
+
+### Negative cases and replacement gate
+
+Later conformance must exercise: read-only tasks leave `HANDOFF.md` unchanged; excluded-path packages preserve their inventory; normal completion creates no unsolicited transfer; an owner-requested handover does not dispatch; and a valid source checkpoint is not described as automatic native invocation. Report source validation, representative agent behaviour, native discovery and lifecycle evidence separately with revision and environment.
+
+**Conditional retirement, not now:** Retain the selected softaworks `session-handoff` until AOS-owned persistence and transfer replacements have suitable source and representative/provider behavioural acceptance. Then recommend owner-approved removal of its slug from the `SOFTAWORKS_SKILLS` selection, using the existing reviewed import/sync, source dependency and hash checks, CI and owner merge. Do not manually delete vendor files or change selection in AOS-GOV-028.
+
+The [roadmap sequence](ROADMAP.md#agent-continuity-and-instruction-simplification-2026-11-23) labels all later packages unauthorised.
+
 ## AOS-GOV-013 provider conformance assessment
 
 Assessment complete on 17 November 2026 (AWST), under decision 45. Evidence comprises the reconciled assessment `AOS-GOV-013-Conformance-Assessment-2026-11-17-Evidence-Reconciled.md`, including owner-supplied desktop screenshots and scenario outputs, and the then-verified merged PR #24 baseline. It does not establish the local checkout or full initial client contexts. Overall full selective-loading acceptance at that assessment date: **NOT VERIFIED**. Preserve this historical assessment independently of subsequent evidence.
