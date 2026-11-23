@@ -18,7 +18,7 @@
 
 ## Work-package allocations
 
-This roadmap is the existing authoritative allocation surface for this repository; recording an ID is **not** authority to implement or merge. New package identifiers follow [the shared convention](../core/process-governance.md#work-package-naming-and-allocation). Use the live linked PR for mutable review/merge status rather than permanently embedding that state here.
+This roadmap is the existing authoritative allocation surface for this repository; recording an ID is **not** authority to implement or merge. New package identifiers follow [the shared convention](../core/process-governance.md#work-package-naming-and-allocation). A row expressly marked **proposed** is an unallocated candidate, not implementation or merge authority. Use the live linked PR for mutable review/merge status rather than permanently embedding that state here.
 
 | Identifier | Workstream | Intended outcome |
 | --- | --- | --- |
@@ -53,6 +53,8 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-OPS-029` | OPS, operator workflows | Implement no-extra-request agent-maintained root checkpoint guidance, scope and disclosure safeguards, focused source validation and representative in-task write-back distinct from provider-native acceptance |
 | `AOS-GOV-030` | GOV, governance | Implement explicit-owner-request session-transfer skill, independent versioned handover/handback templates and focused source/negative-case fixtures, with no checkpoint or provider side effects |
 | `AOS-GOV-031` | GOV, governance | Extract five task-triggered guidance procedures, with canonical theme pointers, preserved authority and published anchors, rule mapping and focused regression protection |
+| `AOS-QA-032` | QA, integrated assurance | Assess continuity and selective-instruction conformance across 028–031 with evidence-level separation, focused positive/negative regression fixtures and an owner-reviewable evidence record, without claiming native provider acceptance |
+| **Proposed:** `AOS-GOV-033` (unallocated) | GOV, governance | Conditional retirement of imported session-handoff selection only after separately authorised replacement acceptance and review of sync, dependency, integrity and CI implications |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. Any future work requires separate allocation and authority.
 
@@ -301,16 +303,9 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 
 ## Agent continuity and instruction simplification (2026-11-23)
 
-**Authority:** The owner approved the [continuity interfaces](DESIGN.md#continuity-contracts-aos-gov-028) and authorised AOS-GOV-028, then separately authorised bounded **AOS-OPS-029** and **AOS-GOV-030** implementations. [Decisions](DECISIONS.md) retain settled choices. AOS-GOV-031 is allocated and owner-authorised for bounded implementation; 032–033 remain proposed and unauthorised. Allocation does not approve integration or establish native provider behaviour. Recheck sequence and concurrent work before later allocation.
+**Authority:** The owner approved the [continuity interfaces](DESIGN.md#continuity-contracts-aos-gov-028) and authorised AOS-GOV-028, then separately authorised bounded **AOS-OPS-029** and **AOS-GOV-030** implementations. [Decisions](DECISIONS.md) retain settled choices. AOS-GOV-031 is integrated at the observed baseline; AOS-QA-032 is owner-authorised and allocated for bounded source/representative conformance; AOS-GOV-033 remains proposed and unauthorised. Allocation does not approve integration or establish native provider behaviour. Recheck sequence and concurrent work before later allocation.
 
-| Step | Work package | Outcome and dependency | Execution authority |
-| --- | --- | --- | --- |
-| 1 | `AOS-GOV-028` | Record the two contracts, proof levels, negative cases and local Matt tracker/domain setup. | Bounded source change authorised; owner PR acceptance/merge separate |
-| 2 | `AOS-OPS-029` | Strengthen existing persistence with bounded checks and an observed in-task agent write; depends on 028. | Owner-authorised source implementation, independent PR acceptance and merge reserved to owner |
-| 3 | `AOS-GOV-030` | Build `custom/session-transfer` with independently versioned handover/handback and source/negative-case tests; follows 028 and 029. | Owner-authorised bounded implementation; integration and native-provider acceptance remain separate |
-| 4 | `AOS-GOV-031` | Selective refactor with five endorsed guidance artefacts: engineering review, Windows operator commands, AWS CLI preflight, operator evidence, roadmap/artefact responsibilities. | Owner-authorised bounded source implementation; separate owner-reviewed integration and later provider assurance |
-| 5 | `AOS-QA-032` (proposed) | Integrated negative-case and truthful provider conformance of implemented 029–031. | Future, not authorised |
-| 6 | `AOS-GOV-033` (proposed) | Conditional softaworks `session-handoff` selection retirement, reviewed sync/dependency/hash/CI and owner merge after replacement acceptance. | Future, not authorised |
+**Delivery order and dependencies:** `AOS-GOV-028` → `AOS-OPS-029` → `AOS-GOV-030` → `AOS-GOV-031` → `AOS-QA-032`. The proposed `AOS-GOV-033` is conditional on sufficient replacement acceptance and separate owner authorisation. Package identifiers, workstreams and outcomes are recorded once in the authoritative allocations table above; detailed package sections below describe scope and acceptance boundaries without a second package table.
 
 [Local ticket configuration](agents/issue-tracker.md) stores only actionable slices explicitly tracked for persistence and linked from the owning roadmap/specification where justified, not another programme tracker or copy of package briefs. No retrospective ticket is needed for this bounded package.
 
@@ -337,3 +332,9 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 **Preservation and deliberate exclusions:** No substantive rule was deleted merely for brevity. Entry-point summaries intentionally restate essential stop conditions, while detailed examples/rules have a single specialist home. Keep the development-bound '$policyProbe', '# AOS-SYNTHETIC-SHARED-BEGIN/END' and runnable AWS/Python examples in place; retain downloaded-script policy, mandatory theme enumeration, provider entry pointers, six-part reporting compatibility anchor and original process/development headings. Vendor files, sync manifests and selection, owner-only merge/production actions, provider settings, downstream repositories and AOS-QA-032/AOS-GOV-033 are outside this implementation.
 
 **Acceptance:** Validate five guidance files, task-activation pointers, moved-rule mapping, heading/link compatibility, negative authority cases and validator-bound examples. Run 'python scripts/validate.py' and relevant existing unit suites including guidance source regressions; require exact-final-head GitHub Actions 'validate' and 'test-selective-skills' PASS before final owner review. Static tests and CI do not prove provider-native instruction discovery or runtime compliance.
+
+## AOS-QA-032 | Integrated continuity and instruction conformance
+
+**Allocated and authorised on 23 November 2026:** Assess the joined 028–031 source/behaviour boundary using the existing [assessment matrix](ASSESSMENT.md#2026-11-23-addendum-aos-qa-032-integrated-continuity-conformance), existing validator and targeted negative fixtures. Retain the distinction between current source inspection, historical baseline CI, observed representative agent write-back and independently native provider verification. Do not amend the governance contract merely because independent native client access is unavailable.
+
+**Exit:** Source and deterministic cross-link/route regressions plus honest negative/authority outcomes and an owner-review PR, subject to exact-final-head `validate` and `test-selective-skills` PASS before a ready-for-final-review recommendation. Provider-native discovery and guaranteed lifecycle hooks cannot be inferred from this assurance package and require separately observed acceptance. AOS-GOV-033 vendor selection retirement stays conditional, unauthorised here and dependent on sufficient replacement acceptance.
