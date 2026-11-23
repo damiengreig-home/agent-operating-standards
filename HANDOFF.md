@@ -7,35 +7,35 @@
 
 - **Purpose / current capabilities:** AOS supplies provider-neutral instructions, mandatory and task-triggered themes, specialist guides, PowerShell 7.7 operator controls, six-part reporting, agent-maintained checkpoints and owner-requested transfer templates.
 - **Architecture / operating model:** [Canonical entry](core/operating-principles.md), [specialists](guidance/README.md), [checkpoint skill](skills/custom/handoff/SKILL.md), [transfer skill](skills/custom/session-transfer/SKILL.md) and [roadmap](docs/ROADMAP.md).
-- **Current maturity / consequential constraints:** AOS-QA-034 covers allocation structure and exact-PR Git whitespace. AOS-QA-035 adds CI test-module discoverability, bounded owned-Markdown fragments and canonical entry links. Source checks do not prove agent/provider runtime compliance.
+- **Current maturity / consequential constraints:** AOS-QA-034 covers allocation structure and exact-PR Git whitespace; AOS-QA-035 adds CI test-module discoverability, bounded Markdown fragments and canonical entry links. Owner-merged PR #48 establishes a managed 21-skill snapshot without imported `session-handoff`; source checks do not prove Environment configuration or provider runtime behaviour.
 - **Source of context:** [Design](docs/DESIGN.md), [decisions](docs/DECISIONS.md), [assessment](docs/ASSESSMENT.md), [roadmap](docs/ROADMAP.md) and [change history](docs/CHANGELOG.md).
 
 ## Current execution state
 
 - **Repository:** `damiengreig-home/agent-operating-standards`
 - **Observed at:** 2026-11-23 (Australia/Perth); observed GitHub main baseline for this bounded source correction, not a permanent HEAD claim.
-- **Branch / observed implementation revision:** Verified remote source baseline `main@ac45ab3f265bd78d3a94028326f7f597b453cdf7` on 2026-11-23; verify actual HEAD and any later revision on resumption.
-- **Current or last completed work package:** `AOS-GOV-033 | Conditional Softaworks Session-Handoff Retirement`, supporting checkpoint-fidelity correction only; imported-skill retirement is not completed or authorised.
-- **Status:** `no-active-work` for the bounded source correction; replacement acceptance, owner approval and imported-skill retirement remain separate gates.
+- **Branch / observed implementation revision:** Verified remote `main@9e339b1735622959dda486068c329c35d520f744` on 2026-11-23 before AOS-GOV-036 source reconciliation; dated baseline only, **not** a permanent HEAD claim.
+- **Current or last completed work package:** `AOS-GOV-036 | Reconcile Softaworks Retirement State and Operational Guidance`, following owner-merged PR #47 (checkpoint fidelity) and PR #48 (managed snapshot retirement).
+- **Status:** `no-active-work` for the bounded AOS-GOV-036 source reconciliation; independent provider and post-removal operational acceptance are still separate, unverified gates.
 - **Last contributing agent/session:** Owner-coordinated ChatGPT Web child with connected GitHub access; AOS skill source consulted manually, not proven natively discovered.
-- **Scope and exclusions:** Existing AOS-owned checkpoint skill and template, focused source tests, changelog and this checkpoint. Excludes vendor selection/snapshot, automation, provider settings, consuming repositories and protected integration.
+- **Scope and exclusions:** AOS-owned runbook, transfer status, existing CI-selected regression, canonical roadmap, design historical note, changelog and this checkpoint. Excludes vendor source, selection mechanism, sync workflow, provider settings, consuming repositories and protected integration.
 
 ## Completed and verified
 
-- **Delivered outcome:** Strengthened AOS-owned checkpoint refresh guidance to compare against the existing snapshot and preserve material capabilities, interface links and operating controls. Added a template reminder and regression assertions for the AOS handoff/transfer links and PowerShell 7.7 baseline in this repository. No general semantic validation or provider runtime claim.
-- **Validation and acceptance:** The isolated Codex P0–P8 exercise is owner-reported representative behavioural evidence; its P1 checkpoint lost material context despite a successful write-back. This correction adds deterministic source assertions, not a verified client rerun. New CI results must be attributed to their exact tested revision; no provider-native discovery or owner acceptance is asserted here.
+- **Delivered outcome:** Reconciled the active softaworks runbook with the managed 21-skill manifest and removed retired `session-handoff` from current PowerShell provisioning. Preserved dated 22-skill first-import and conditional-design history, updated present-tense continuity claims, and added positive/negative manifest-backed tests in an already CI-selected module. Earlier PR #47 checkpoint-fidelity guidance remains intact.
+- **Validation and acceptance:** Owner-merged PRs #47 and #48 establish their respective repository-source states. The 036 regression runs through existing selected CI; exact-head results belong to the PR receipt, not an advance PASS claim. The earlier owner-reported isolated Codex P1 lost durable context despite write-back; a targeted fidelity rerun, independent native discovery and lifecycle enforcement remain unverified.
 
 ## Remaining work and dependencies
 
-- **Remaining in authorised scope:** None for the bounded source correction; revision-specific CI and owner review are separate evidence.
-- **Blockers / waiting conditions:** No source-design blocker; a fresh targeted Codex fidelity rerun and separate owner acceptance are required before considering imported-skill retirement.
-- **Other roadmap work:** [AOS-GOV-033](docs/ROADMAP.md#work-package-allocations) remains allocated; the actual imported session-handoff retirement is unimplemented and requires independent replacement acceptance and separate owner authorisation.
+- **Remaining in authorised scope:** None beyond the bounded source reconciliation; actual revision-specific CI and owner-only PR integration remain separate evidence.
+- **Blockers / waiting conditions:** No source-design blocker. Live GitHub Environment selection, a post-PR-#48 no-change sync, targeted Codex fidelity retest and native provider behaviour remain unverified.
+- **Other roadmap work:** [AOS-GOV-033](docs/ROADMAP.md#work-package-allocations) retains the originally conditional retirement outcome, now superseded at repository-source level by owner-merged PR #48. Further client/operational acceptance requires distinct evidence.
 - **Deferred work:** Native skill discovery, lifecycle-hook guarantees, live Environment selection review and downstream adoption remain unverified or separately gated.
 
 ## Consequential decisions and authority
 
-- **Constraints and rationale affecting resumption:** Preserve established material capabilities and contract links while updating temporary checkpoint status. Do not conflate the persistence skill with the distinct owner-requested transfer skill; maintain PowerShell 7.7 and merge-stable evidence rules without a new semantic validator.
-- **Owner questions / approvals:** Owner authorised only this targeted fidelity correction. Owner retains PR acceptance/merge; imported-skill deselection, synchronisation and retirement need distinct approval.
+- **Constraints and rationale affecting resumption:** Preserve durable AOS capabilities, interfaces and the historical conditional design while updating current state. Distinguish persistence from owner-requested transfer and managed source removal from native-client retirement; retain PowerShell 7.7, merge-stable evidence and targeted rather than universal prose regressions.
+- **Owner questions / approvals:** Owner retains PR acceptance/merge. Any additional live Environment mutation, sync dispatch or independent provider/client operation requires its own authority; no new operational action is granted here.
 - **Current permission boundaries:** This checkpoint grants no extra Git mutation, merge, approval, disclosure, provider configuration, external delegation or production authority.
 
 ## Git, PR and acceptance state
@@ -43,15 +43,15 @@
 - **Working tree and branch visibility:** Remote GitHub `main` was inspected on 2026-11-23. The separate owner-local acceptance worktree was owner-verified in chat; no assertion is made about the owner's canonical checkout or live refs on future resumption.
 - **PR / CI / review:** Inspect any future PR and CI at its exact current head, not this historical baseline; no mutable PR state or passing CI is asserted by this checkpoint.
 - **Merge / deployment:** Not authorised in this child scope; no deployment.
-- **Evidence limitations:** Static source assertions cannot prove agents preserve context on refresh. The P1 omission motivates a targeted rerun; no native discovery, guaranteed hook or independent provider assurance is inferred.
+- **Evidence limitations:** Static/source assertions do not prove the live Environment value, a no-change sync, agents preserving context at refresh, native discovery or guaranteed lifecycle enforcement. The Codex P1 omission still motivates a targeted independent fidelity rerun.
 
 ## Resumption instructions
 
-- **Next authorised action:** None for the bounded source correction. Owner-controlled PR integration and any provider acceptance/retirement follow-up require separate authority.
+- **Next authorised action:** None for the bounded source reconciliation. Owner-controlled PR integration, any operational Environment/sync acceptance and provider verification require separate authority.
 - **Minimum verification:** Recheck `main`, changed-file inventory, exact-head CI, package authority and any concurrent acceptance activity before subsequent work.
 - **When to consult deeper sources:** [Assessment](docs/ASSESSMENT.md), [roadmap](docs/ROADMAP.md), [handoff skill](skills/custom/handoff/SKILL.md), [session-transfer skill](skills/custom/session-transfer/SKILL.md) and [roadmap governance](guidance/roadmap-and-artefacts.md#documentation-discipline).
 - **Session and model:** Return normal six-part result to the AOS master; no automatic transfer. GPT-6 Medium for bounded source changes and High for consequential provider/authority decisions.
-- **Closure condition if no active work:** Reopen only for separately authorised provider testing or retirement work, not to acknowledge this checkpoint's PR merge.
+- **Closure condition if no active work:** Reopen only for separately authorised provider/operational acceptance or new substantive source work, not merely to acknowledge this checkpoint's eventual PR merge.
 
 ## Execution checkpoints (optional, newest first)
 
