@@ -1,61 +1,61 @@
 # Project handoff
 
 > Template version: 2.4
-> Context-rich, source-controlled operational checkpoint. Not an authority grant, current-HEAD assertion, session-transfer artefact or substitute for live verification.
+> Source-controlled operational checkpoint, not a live PR dashboard, session-transfer prompt or grant of authority.
 
 ## Project context
 
-- **Purpose / current capabilities:** Provider-neutral shared agent standards: six mandatory and five task-triggered themes, scope-first material review, optional governed external skills, AOS-GOV-018 plain-English completion reporting, a PowerShell 7.7 operator baseline under AOS-OPS-019, AOS-OPS-020 review-readiness and evidence-coverage guidance, and AOS-OPS-021 tiered frontmatter guidance. Linked instructions require actual retrieval.
-- **Architecture / operating model:** Native Codex/Copilot pointers reference the canonical entry; [optional handoff skill](skills/custom/handoff/SKILL.md) maintains the checkpoint. [Plain-English opening plus six completion items](core/reporting.md#required-completion-report-every-prompt) remains distinct from explicit-request transfer prompts and tool delegation. [Product-aware coordination](core/prompting.md#product-aware-session-coordination) preserves the owner’s ChatGPT Web master → child → master construct; ordinary Codex/ChatGPT Work sessions may complete scope and recommend the next bounded activity directly. [Process governance](core/process-governance.md#document-lifecycle-and-responsibilities) owns distinct roadmap/specification/ticket/approved-design roles and accepted-plan reuse. Source validation does not enforce native provider permissions or discovery.
-- **Current maturity / consequential constraints:** Historical eleven-theme reading, 2026-11-03 dbt handoff pilot PASS and 17 November AOS-GOV-013 assessment are preserved. Owner-supplied 18 November evidence shows both providers' initial six-theme retrieval and observable reuse PASS, native mechanism PASS WITH LIMITATIONS; technical enforcement NOT VERIFIED, accepted as procedural governance under decision 47. Historical Copilot S4-1 FAIL, specialist retrieval limitations, native handoff skill discovery and automatic write-back remain documented. New external skill native invocation and bootstrap compatibility NOT VERIFIED; see [provider assurance reconciliation](docs/DESIGN.md#aos-ops-014-provider-assurance-reconciliation) and [external skill guidance](guidance/external-skills.md).
-- **Source of context:** [Design](docs/DESIGN.md), [Roadmap](docs/ROADMAP.md), [Decisions](docs/DECISIONS.md), [Change history](docs/CHANGELOG.md).
+- **Purpose / current capabilities:** Provider-neutral AOS instructions with six mandatory and five task-triggered themes, risk-proportionate engineering assurance, PowerShell 7.7 operator safety, plain-English plus six-part reporting, and review-gated selected external skill snapshots.
+- **Architecture / operating model:** [Canonical entry](core/operating-principles.md), [product-aware coordination](core/prompting.md#product-aware-session-coordination), [canonical persistence skill](skills/custom/handoff/SKILL.md), and [AOS-GOV-028 continuity contracts](docs/DESIGN.md#continuity-contracts-aos-gov-028). Matt engineering skills use [local Markdown tickets](docs/agents/issue-tracker.md); [ROADMAP](docs/ROADMAP.md) remains the only repository-wide allocator. The separate proposed session-transfer skill does not yet exist.
+- **Current maturity / consequential constraints:** Historic Codex/Copilot theme-retrieval and manual resumption evidence does **not** prove no-request agent checkpoint write-back, native skill discovery or guaranteed lifecycle hooks. Selected softaworks snapshots are present as reviewed source; neither imported instructions nor native client behaviour carry independent execution authority. See [design and assurance](docs/DESIGN.md) for evidence boundaries.
+- **Source of context:** [Design](docs/DESIGN.md), [roadmap](docs/ROADMAP.md), [decisions](docs/DECISIONS.md), [changelog](docs/CHANGELOG.md).
 
 ## Current execution state
 
 - **Repository:** `damiengreig-home/agent-operating-standards`
-- **Observed at:** 2026-11-22 (Australia/Perth); mutable PR and CI state requires live reconciliation.
-- **Branch / observed implementation baseline:** Remote main verified at `90a6529feeb9b3feff54682732c5fc770e3fbfdd` after AOS-GOV-024 merge (PR #35) on 2026-11-22; dated baseline only.
-- **Current or last completed work package:** AOS-GOV-027 | Preserve cross-platform vendored snapshot byte fidelity.
-- **Status:** AOS-GOV-026 PR #38 merged; latest native sync refreshed PR #36 but the Windows validator failed broad imported-file SHA-256 checks. AOS-GOV-027 corrects only Git checkout line-ending conversion for the vendor snapshot, with source CI and a new PR #36 Windows validation still required.
-- **Last contributing agent/session:** ChatGPT Web via connected GitHub repository operations, owner-directed AOS-GOV-027 vendored snapshot checkout-fidelity correction.
-- **Scope and exclusions:** In AOS only: authored-source delimiter and bounded optional tool metadata correction; selected-upstream repository reference audit, deterministic report, import/validator tests, and governance docs. No Cloudflare infrastructure deletion, credential changes, imported skill execution, downstream writes, protected merge or release.
+- **Observed at:** 2026-11-23 (Australia/Perth); reverify mutable Git/PR facts.
+- **Branch / observed implementation baseline:** Remote `main` at `cd409ee868efedad4d6f326ed8ff3f6bbe0eb521` on 2026-11-23 before this increment; a **historical observation**, not a current HEAD claim.
+- **Current or last completed work package:** `AOS-GOV-028` | Establish continuity contracts and local Markdown Matt setup.
+- **Status:** `no-active-work` for the bounded source-definition increment, subject to correcting any evidenced source/CI defect; the owner's separate integration decision is not a resumption task.
+- **Last contributing agent/session:** ChatGPT Web through the connected GitHub repository interface.
+- **Scope and exclusions:** AOS-owned contracts, Matt tracker/domain configuration, canonical governance records and this checkpoint. No new session-transfer skill, persistence rewrite, refactor, vendor retirement, provider configuration, downstream write, protected merge or production action.
 
 ## Completed and verified
 
-- **Delivered outcome:** AOS-GOV-023 custom handoff path and imported snapshot model retained; AOS-GOV-024 replaces the external-trigger workflow with scheduled/manual GitHub-native upstream checks, while preserving source-selected PR review authority; product-aware session/reporting rules, distinct document ownership and accepted-plan reuse, handoff template 2.4, [dated skill-source reconciliation](guidance/external-skills.md#dated-local-source-reconciliation--21-november-2026) and capability-based model principles. Existing six-plus-five loading, metadata and PowerShell safety contracts remain intact. Decisions 53–54 preserve earlier decision/evidence history while refining current rules.
-- **Validation and acceptance:** First GitHub-native manual sync created import PR #36 at upstream main `3027f20f3181758385a1bb8c022d4041dfb4de84`; importer CI passed, the AOS validator failed on vendor-only links/tables/optional YAML. AOS-GOV-025 corrective source CI and refreshed PR #36 acceptance remain unverified; post-import no-change and Cloudflare retirement not performed. Historical AOS-GOV-022/AOS-GOV-023 verification belongs to their respective revisions, not this feature branch. AOS-GOV-023 adds offline importer and watcher tests to PR CI, whose actual results must be verified on the carrying PR; no remote workflow, Environment, Worker, imported skill or provider-native runtime validation has occurred in this implementation. Earlier validation used Python 3.12.10, pinned PyYAML 6.0.3 and PowerShell 7.7.0 Core: 29 Markdown sources, static positive/negative fixtures, seven PowerShell syntax examples and synthetic file-ownership runtime checks. Two initial table-continuity failures were corrected before the successful run. Exact tested revision, commands and final check results belong in the implementation PR. Verified host: `C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.0.0_x64__8wekyb3d8bbwe\pwsh.exe`; bundled 7.6.9 was unsuitable. Manual source/application evidence is not native invocation, provider conformance, owner acceptance or independent review.
+- **Delivered outcome:** The source documents separate agent-maintained repository checkpoints from owner-requested versioned session prompts, specify distinct acceptance proof levels and negative cases, and distinguish later unauthorised packages. The Matt local ticket setup adds no parallel programme, decision or architectural authority.
+- **Validation and acceptance:** Consult exact-revision GitHub checks and PR metadata for recorded source validation. This checkpoint does not claim independent provider-native activation, actual unrequested write-back, owner acceptance, protected merge or deployment.
 
 ## Remaining work and dependencies
 
-- **Remaining in source implementation scope:** Resolve any evidenced CI/review failures on the same feature branch. Owner must approve/merge AOS-GOV-027 source PR after passing CI, manually rerun native sync to refresh existing PR #36, require its real Windows hash check PASS, review imported dependencies/source, accept initial import, verify post-merge no-op and only then retire Cloudflare.
-- **Blockers / waiting conditions:** Native client skill acceptance remains an evidence limitation, not a new mandatory runtime dependency or a grant to configure a client.
-- **Other roadmap work:** AOS-GOV-013 and AOS-OPS-014 historical outcomes preserved. REC-03–REC-06 conditional/deferred, REC-07 rejected.
-- **Deferred work:** Actual provider-native conformance and any downstream pilot require applicable authority and capability; no downstream package allocated.
+- **Remaining in authorised scope:** Only correction of evidence-based source or CI findings, if any.
+- **Blockers / waiting conditions:** Review the exact current GitHub revision and check outcomes before the owner's acceptance decision. There is no new mandatory native-provider test in 028.
+- **Other roadmap work:** Proposed `AOS-OPS-029`, `AOS-GOV-030`, `AOS-GOV-031`, `AOS-QA-032`, and `AOS-GOV-033` are future packages **not yet authorised or allocated**. Verify sequence and owner direction before beginning.
+- **Deferred work:** Observed no-request persistence, versioned transfer implementation, selective refactor, integrated provider conformance and conditional softaworks retirement.
 
 ## Consequential decisions and authority
 
-- **Constraints and rationale affecting resumption:** Decisions 53–54 scope universal topology wording in decisions 40/48 and clarify document ownership without importing SSDF taxonomy. Plain-English plus six-item reporting, explicit-request transfers, project controls, original design approval provenance, decision 52 metadata and PowerShell safeguards remain binding. Session advice and skills grant no execution/delegation authority.
-- **Owner questions / approvals:** Owner retains acceptance, merge and Cloudflare infrastructure/token revocation authority. GitHub-native live acceptance requires an initial generated PR and a post-merge no-op run; account identity used by the PAT may prohibit self-approval of its own PR review.
-- **Current permission boundaries:** No new Git, provider configuration, delegation, downstream, release or production authority from this checkpoint or any external skill.
+- **Constraints and rationale affecting resumption:** [Decisions 60–62](docs/DECISIONS.md) endorse one AOS-owned root checkpoint, owner-request-only transfer, durable local tickets only when needed, and retirement after accepted replacement evidence.
+- **Owner questions / approvals:** No unresolved AOS-GOV-028 source-contract choice. The owner retains independent PR acceptance and merge authority.
+- **Current permission boundaries:** This checkpoint, the roadmap and skill availability grant no new Git, delegation, release or provider authority.
 
 ## Git, PR and acceptance state
 
-- **Working tree and branch visibility:** Initial main verified clean; no remote AOS feature branches or open PRs observed before allocating 022. Current branch/diff must be verified on resumption.
-- **PR / CI / review:** Live carrying-PR metadata owns current head, checks and review timing. Historical main includes AOS-OPS-021 through `af1bc9b`; verify mutable state independently.
-- **Merge / deployment:** No deployment in scope.
-- **Evidence limitations:** Existing validator covers Markdown/YAML, theme inventory, PowerShell syntax and synthetic file ownership, not session semantics. Six requested session/ownership cases are source walkthroughs. No provider-native test, independent reviewer or downstream regression was run; historical assurance limits remain.
+- **Working tree and branch visibility:** Remote initial baseline checked; the owner's separate Windows checkout was not inspected by this client.
+- **PR / CI / review:** Verify live PR metadata and revision-bound check results; omit the carrying PR's temporary status from this durable checkpoint.
+- **Merge / deployment:** No deployment within this package. Do not infer integration from source text.
+- **Evidence limitations:** Static/source validation cannot demonstrate native discovery, hooks or observed agent-maintained write-back.
 
 ## Resumption instructions
 
-- **Next authorised implementation action:** None beyond correcting evidenced validation failures in this bounded source change. Cloud Environment, watcher deployment and provider conformance require separate owner action; verify live Git/CI state.
-- **Minimum verification:** Read [AGENTS.md](AGENTS.md), this checkpoint and [canonical entry](core/operating-principles.md); inspect live branch/PR evidence, the YAML validator result and full Windows PowerShell 7.7 regression.
-- **When to consult deeper sources:** Roadmap for scope, decisions for authority, external skill guidance when relevant, design for evidence, change history for material evolution.
-- **Session and model:** Reuse this session for in-scope corrections because context remains useful. Owner-confirmed Astra Medium for governance, Sol Medium for engineering/checks and Luna High for settled mechanical edits; assignment-specific advice, not runtime identities or a permanent hierarchy. No automatic transfer or dispatch.
-- **Closure condition if no active work:** Scoped sources and proportionate checks reconciled; separate provider acceptance, downstream rollout or further implementation requires applicable authority. No merge-acknowledgement-only PR.
+- **Next authorised implementation action:** None after correcting any substantiated AOS-GOV-028 findings. Later work requires separate owner authorisation.
+- **Minimum verification:** Read [AGENTS.md](AGENTS.md), this checkpoint, [core entry](core/operating-principles.md) and mandatory themes, then reconcile live Git/PR/checks, the roadmap and exact permitted inventory.
+- **When to consult deeper sources:** [Continuity contracts](docs/DESIGN.md#continuity-contracts-aos-gov-028), [future sequence](docs/ROADMAP.md#agent-continuity-and-instruction-simplification-2026-11-23), [tracker](docs/agents/issue-tracker.md), [decisions](docs/DECISIONS.md).
+- **Session and model:** Recommend a new isolated bounded session for separately authorised future work; strong reasoning at High for contract decisions, Medium for settled source changes. No automatic handover prompt or dispatch.
+- **Closure condition if no active work:** The bounded source definition has its revision-bound checks reconciled and applicable findings corrected. Do not create an administrative merge-acknowledgement PR.
 
 ## Execution checkpoints (optional, newest first)
 
-- None.
+None.
 
 ## Authoritative references
 
@@ -63,4 +63,4 @@
 - **ROADMAP:** [ROADMAP.md](docs/ROADMAP.md)
 - **DECISIONS:** [DECISIONS.md](docs/DECISIONS.md)
 - **CHANGELOG:** [CHANGELOG.md](docs/CHANGELOG.md)
-- **Design / specifications / evidence:** [DESIGN.md](docs/DESIGN.md), [external skill guidance](guidance/external-skills.md), [validator](scripts/validate.py), [handoff skill](skills/custom/handoff/SKILL.md), [template v2.4](skills/custom/handoff/references/HANDOFF.template.md).
+- **Design / specifications / evidence:** [DESIGN.md](docs/DESIGN.md), [handoff skill](skills/custom/handoff/SKILL.md), [template](skills/custom/handoff/references/HANDOFF.template.md), [Matt tracker](docs/agents/issue-tracker.md).
