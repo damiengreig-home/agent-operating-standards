@@ -26,50 +26,15 @@ Apply the smallest sufficient practice for the actual change, independent of any
 
 ## Scope-first implementation review
 
-Use this proportionate method for consequential implementation changes, particularly contracts, security or multiple interacting interfaces. It strengthens the **first comprehensive review**, not every minor edit. Apply only relevant boundaries; a small documentation correction normally needs a focused diff, Markdown/source checks and a concise completion report, not a threat model, new tests, reviewer dispatch or a separate ledger.
-
-1. **Reconstruct the affected surface.** Identify the changed contract or invariant, expected behaviour and authoritative requirement, then inspect the **entire material base-to-head implementation change**. Search beyond changed files for producers, direct and indirect consumers, compatibility callers, executable examples and demonstrations, scripts, mock adapters, fixtures, regression modules and downstream dependencies where relevant. Record materially excluded paths and why they do not exercise the changed contract. For corrective work, also review the **latest correction delta against the previously reviewed revision**; a delta review and whole-boundary reconciliation are complementary, not substitutes.
-2. **Trace applicable boundaries.** Follow relevant untrusted inputs through validation, identity and authority decisions, transformation, provider/adapter calls and both successful and unsuccessful outcomes. Where material, inspect ordinary values **and** metadata, identifiers, references, diagnostics, logs and audit fields reaching client responses, persisted records, events or other trust or ownership-boundary outputs. Check provenance, admission and disclosure authorisation separately; shape, schema or length checks alone do not authorise disclosure. Do not impose domain-specific boundaries on unrelated repositories.
-3. **Challenge interacting failure cases.** Where relevant, vary identity versus authority or binding, unsupported states, malformed or missing payloads, partial and failed outcomes, error/status handling, mutation or aliasing, numeric and resource limits, **successful and failed output disclosure**, and existing/legacy behaviour. Assess **combinations across adjacent boundaries**, not only each component's happy path; prioritise plausible, consequential violations over an exhaustive permutation matrix.
-4. **Select relevant regression evidence.** Derive the selection from affected contracts and their discovered callers, **not changed filenames or recently corrected tests alone**. Map each material invariant to existing, negative, legacy and downstream regressions; check whether omitted test modules, fixtures or executable examples exercise the changed contract. Prefer discriminating fail-before/pass-after results for reproducible defects when practical. Run required repository checks and the smallest sufficient affected set; expand for a credible uncovered dependency, not automatically to the full repository. A selected-suite PASS does not establish coverage of tests omitted from that selection.
-5. **Document findings and evidence accurately.** For material findings, give an attributable source location or contract, observed or reasoned failure, severity, likely impact and bounded remedy; distinguish verified defects from hypotheses. Record the **exact tested source revision**, check or command, selection, environment, result and provenance: directly observed execution, owner-attested execution, CI, static inspection or unverified. A subsequent implementation change makes earlier test evidence historical for the changed head; revalidate affected behaviour before claiming that head was tested. A count of static assertions is not executed test evidence, a green selected suite is not whole-boundary assurance, and repeated agent self-review is not independent review. Static review and synthetic scenarios are not executable or provider-native acceptance.
-6. **Reconcile and stop deliberately.** Reassess the **whole affected surface** and the latest correction after fixes, rather than checking only the newest patch. If a material defect appears after purported closure, first identify the missed caller, test, egress path or scope assumption and rescope as warranted before another narrow patch. Stop when material findings, relevant invariants and risk-proportionate validation are reconciled, recording exclusions and remaining unverified exposure without promising the absence of every defect. Avoid speculative endless review or new ceremony for harmless edits.
-7. **Represent independence and authority.** Label agent self-review, external comments, owner-run checks and a genuinely separate reviewer distinctly. Reading or manually applying an external review skill, repeating self-review or invoking a provider role without actual separately authorised reviewer participation does **not** establish independent review. When reviewer tooling, native skills or delegation are unavailable, complete the authorised AOS self-review and report the limitation; never bypass owner-controlled PR approval or merge authority.
+For consequential reviews of contracts, trust boundaries, interacting interfaces or material correction deltas, **load and apply** [engineering review](../guidance/engineering-review.md#scope-first-implementation-review). Inspect the whole base-to-head affected change, direct/indirect callers, success and failure egress, negative/legacy tests, exact revision provenance and applicable independence. Small documentation corrections still use proportionate focused checks.
 
 ### Optional worked review coverage example
 
-This **illustrative** contract-to-caller map deepens the [scope-first review](#scope-first-implementation-review) only when the change warrants it. It is not a new mandatory review ledger or test matrix. Suppose the invariant is: *only validated, owner-authorised evidence references reach a returned result or diagnostic*. The conceptual producer `validateReference` establishes admissibility, the direct caller `buildResult` constructs the result, and the outer caller `handleRequest` projects the response. The names are examples, not shared interfaces to install.
-
-| Outcome | Producer: validation or ownership | Direct caller: result assembly | Outer caller: output and error projection |
-| --- | --- | --- | --- |
-| Success | Accept only a valid reference for the authorised owner | Use that accepted reference, without substituting untrusted data | Return permitted fields; redact internal paths and metadata |
-| Denial | Reject missing, malformed or wrong-owner references | Stop downstream use and avoid an accidental successful result | Return a safe denial without unvalidated identifiers or internal diagnostics |
-| Post-action failure | Preserve provenance and do not imply a successful completed action | Keep partial/failed results separate from completed evidence | Project a bounded error without leaking raw paths, references or sensitive exception text |
-
-For a change to `buildResult`'s response mapping, reopen its **success, denial and post-action failure** cells and the corresponding `handleRequest` projections, even if `validateReference` is unchanged. A change limited to the outer caller's failure envelope may reopen denial and post-action failure output cells while leaving verified producer validation evidence usable. A changed producer's admissibility or owner-binding rule reopens **every dependent cell** and relevant legacy callers. Derive the actual exercised cases from the repository; do not assume this example covers all paths.
-
-One further independent review is warranted only when **project policy requires it**, a materially new trust boundary remains unresolved, or a consequential finding shows that the original independent review missed affected callers or outputs. It is not mandatory merely because a correction changed the PR head. Always reconcile the new head with affected tests and the reviewed whole boundary; a repeated self-review is not independent evidence.
+The [optional producer/caller/outcome example](../guidance/engineering-review.md#optional-worked-review-coverage-example) is a planning aid, not an executed test or a mandatory ledger.
 
 ### Compact validation receipt and overlapping selections
 
-Record the exact revision, test environment/interpreter, **distinct selected case IDs**, per-profile selection overlap, pass/fail/skip results, known inherited failures and owner-only decisions. Identify evidence provenance: executed locally, CI-executed, owner-attested, source-inspected or unverified. A source-inspected test definition is **not** an executed case. Keep the receipt in the project's existing evidence/reporting surface; do not introduce a mandatory shared schema.
-
-**Illustrative receipt, not an execution claim:**
-
-| Field | Example |
-| --- | --- |
-| Revision and environment | `EXAMPLE_HEAD_SHA`; Windows, `pwsh` 7.7, Python 3.12 (illustrative values, verify actual executables) |
-| Selection, contracts profile | `C-01` PASS; `C-02` PASS; `C-03` FAIL (also failed on verified base) |
-| Selection, security profile | `C-02` PASS; `S-01` SKIP (external provider not available) |
-| Unique case IDs | `C-01`, `C-02`, `C-03`, `S-01`: **4 distinct**; 5 profile occurrences, `C-02` selected in both |
-| Unique outcomes | **2 PASS**, **1 FAIL**, **1 SKIP**; overall **FAIL**, not PASS |
-| Inherited failure | `C-03` failed on base **and** head; attribute as inherited only with matched base evidence, still a current-head failure |
-| Evidence provenance | Illustrative only; real receipts require actual commands, revision, outputs, runtime and operator/CI attribution |
-| Owner-only gates | Review approval, protected merge and deployment: **not performed**; a green check would not grant these actions |
-
-If a profile runs overlapping case IDs more than once, report actual **execution attempts** separately from distinct covered cases; never sum profile counts as unique coverage. Attribute an inherited failure without disguising it as a pass or ignoring the current-head failure; an unverified base failure is not established provenance. Explicitly mark skips and investigate whether a required project gate is blocked. The project runner controls its own flags, test inventory, dependency setup and required profiles.
-
-For an **owner-run PowerShell 7.7 validation**, use the verified, one-paste [working-directory and safe branch/revision procedure](#owner-executable-powershell-command-delivery), substituting the repository's actual test entry point and omitting refresh when checking a pinned revision or uncommitted work. Retain its immediate native exit-code propagation. Do not duplicate a project runner or present this receipt as a runnable test command.
+Use the [distinct-case and provenance receipt method](../guidance/engineering-review.md#compact-validation-receipt-and-overlapping-selections). Do not present overlapping profile counts as unique cases, a focused PASS as full assurance or self-review as independent approval.
 
 ## Windows shell and native CLI execution
 
@@ -77,94 +42,15 @@ These are portable engineering defaults, not a replacement for stricter reposito
 
 ### PowerShell 7.7 baseline
 
-- Use the owner's verified **PowerShell 7.7 or newer 7.x** through `pwsh.exe` as the Windows baseline. Check the exact executable and `$PSVersionTable` before providing operator commands; do not silently fall back to an unverified legacy shell or assume Bash/WSL behaviour.
-- Provide **complete, labelled, directly executable** command blocks with a clear working directory, inputs and expected side effects. Do not rely on prior variables or a fragment of a previous block. Never present JavaScript, Python, Bash syntax or JSON as executable PowerShell; save the source to a file or invoke its actual runtime.
-- Use PowerShell block syntax: `if (condition) { ... } elseif (condition) { ... } else { ... }`; define functions with `function Name { ... }` and keep variables scoped. PowerShell 7.7 supports modern operators such as `&&`, `||` and `??`; use them only when their error and null-handling semantics fit the task.
-- Set the working directory explicitly with `Set-Location -LiteralPath`. Quote paths containing spaces, prefer `-LiteralPath` for filesystem cmdlets, and use the call operator `&` for executable paths. Pass native arguments as separate array elements rather than constructing a command string to evaluate. Check quoting and interpolation at the **PowerShell-to-native-process boundary**, not as if Bash rules applied.
-- For cmdlets, use `-ErrorAction Stop` or scoped `$ErrorActionPreference = 'Stop'` when errors must terminate. For native executables, capture and check `$LASTEXITCODE` immediately, even in PowerShell 7.7; do not infer success from `$?` or preference variables alone.
-
-- For dependent operator commands, enclose the entire dependency chain in one `& { ... }` block or a verified script. An earlier exception in separately pasted statements does not reliably prevent later statements from executing. No terminal PASS unless all required steps succeed.
-
-A minimal, read-only PowerShell 7.7 example (requires Git on `PATH`):
-
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    $exe = 'git'
-    $cliArgs = @('--version')
-    & $exe @cliArgs
-    $exitCode = $LASTEXITCODE
-    if ($exitCode -ne 0) { throw "Git version check failed (exit $exitCode)." }
-    Write-Output 'PASS: Git CLI available.'
-}
-```
+For every Windows command task, **load** [Windows operator commands](../guidance/windows-operator-commands.md#powershell-77-baseline) first. Use verified PowerShell 7.7 or newer 7.x through pwsh.exe; capture native exit codes immediately, never silently substitute another shell.
 
 ### Owner-executable PowerShell command delivery
 
-For **every owner-facing PowerShell command or validation procedure**, provide **one self-contained, copy-and-pasteable PowerShell 7.7-or-newer `& { ... }` statement**. Start the executable sequence by selecting the task's **verified required working directory** with `Set-Location -LiteralPath`. Do not rely on a previous pasted block, the shell's inherited directory, undefined session variables or an unverified local path. When the exact required directory is unknown, request/label that missing input or supply a deliberately non-operational template that fails before any consequential step; never invent a path.
-
-When validation depends on the **current checked-out remote branch**, include branch freshness within **the same block, before the test**. First verify the repository, expected checked-out branch and tracking upstream. Check the complete local working-tree state, including untracked files. If the checkout is clean and the intended update is authorised, use `git pull --ff-only` (which fetches and only fast-forwards the established upstream), checking its immediate native exit status before running the validation. A clean status alone is not permission to switch branches or merge a divergent history. If the branch, remote, checkout, status or authority is uncertain, **stop** and give a bounded reconciliation instruction instead of silently choosing another revision. Never use `reset --hard`, `clean`, forced pulls, unattended rebases, overwrites or stashing as a freshness shortcut. If validating deliberately uncommitted work, a pinned revision or a specific review diff, **do not update the checkout**; instead identify and verify the exact revision under test. For non-repository operations, omit Git steps rather than adding irrelevant branch updates.
-
-**Illustrative repository-validation template:** Replace the path and branch with independently verified task-specific values **before** offering the command for execution. This illustrates the *single-block delivery shape*, not a standing authorisation to change a checkout. The test command shown is AOS-specific; other repositories use their own verified validation entry point. Any failure stops the dependent test and prevents a false PASS.
-
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    $repository = 'C:\Path\To\Repository'
-    $expectedBranch = 'EXPECTED_BRANCH'
-
-    if ($expectedBranch -eq 'EXPECTED_BRANCH' -or -not (Test-Path -LiteralPath $repository -PathType Container)) {
-        throw 'Supply the verified repository directory and validation branch.'
-    }
-    Set-Location -LiteralPath $repository
-
-    $currentBranch = & git branch --show-current
-    $branchExit = $LASTEXITCODE
-    if ($branchExit -ne 0 -or $currentBranch -cne $expectedBranch) {
-        throw 'Checked-out branch differs from the verified validation branch.'
-    }
-
-    $workingChanges = @(& git status --porcelain=v1 --untracked-files=normal)
-    $statusExit = $LASTEXITCODE
-    if ($statusExit -ne 0 -or $workingChanges.Count -gt 0) {
-        throw 'Local changes or an unreadable working tree require owner reconciliation; no refresh performed.'
-    }
-
-    $upstream = & git rev-parse --abbrev-ref --symbolic-full-name '@{upstream}'
-    $upstreamExit = $LASTEXITCODE
-    if ($upstreamExit -ne 0 -or $upstream -cne "origin/$expectedBranch") {
-        throw 'Tracked remote branch does not match the verified upstream.'
-    }
-    & git pull --ff-only
-    $refreshExit = $LASTEXITCODE
-    if ($refreshExit -ne 0) { throw "Safe branch refresh failed (exit $refreshExit)." }
-
-    & python scripts/validate.py
-    $validationExit = $LASTEXITCODE
-    if ($validationExit -ne 0) { throw "AOS validation failed (exit $validationExit)." }
-    Write-Output 'PASS: verified branch refreshed safely and AOS validation completed.'
-}
-```
-
-The template is intentionally cautious: a non-clean checkout is a **stop**, not permission to erase work. Every actual owner-facing block must replace the placeholders with verified values and omit the refresh entirely when it is unnecessary or unsafe. Preserve the separately mandatory [downloaded-script execution-policy gate](#downloaded-powershell-scripts-and-execution-policy) whenever the block invokes a downloaded or ZIP-extracted `.ps1`.
+**Every owner-facing block** follows the [single-paste, verified-directory, checked-upstream and safe-refresh rule](../guidance/windows-operator-commands.md#owner-executable-powershell-command-delivery). Use one guarded & { ... } statement starting with Set-Location -LiteralPath. Check branch, upstream and clean tree before any authorised git pull --ff-only; stop on uncertainty or dirty state. Keep the [downloaded-script gate](#downloaded-powershell-scripts-and-execution-policy) binding.
 
 ### AWS CLI authentication and identity preflight
 
-For owner-executable AWS procedures, including read-only resource inspection, identify the **actual execution environment**, approved authentication source, expected account, relevant principal/role constraints and target region. An authenticated CloudShell, WSL or CI process does not authenticate Windows PowerShell. Authentication establishes identity, not permission to mutate resources.
-
-**Discover and retain the existing, non-secret authentication method.**
-
-- Read any existing project-owned or owner-specific operator note first. Check `aws --version`, `aws configure list-profiles`, `aws configure list --profile PROFILE` and applicable **non-secret** settings, such as `aws configure get login_session --profile PROFILE`, `aws configure get sso_session --profile PROFILE`, `aws configure get sso_start_url --profile PROFILE` and the configured region/role. A missing `aws configure get` key can return a non-zero exit; distinguish this from a general discovery failure. Avoid displaying sensitive configuration, cache contents or unnecessary provider URLs.
-- Distinguish **console credentials** with a `login_session` and `aws login --profile PROFILE` from **IAM Identity Center** using a `sso_session` or applicable legacy SSO fields and `aws sso login --profile PROFILE`. Assumed-role profiles, `credential_process`, environment credentials, instance/container credentials and CI federation follow their own previously established provider. The two interactive commands are not interchangeable.
-- Verify **credential precedence**, including environment variables, shared credentials, profile chains and alternative config files. The presence of a profile name or `login_session` does not prove its effective credential source. Use `aws configure list --profile PROFILE` to inspect the resolved type/source and `aws sts get-caller-identity` to check the principal. If retained and current sources conflict or are ambiguous, **stop and diagnose**; never rewrite an existing profile or try other login mechanisms speculatively.
-- Retain the verified profile/context name, provider, renewal command, expected account/region and applicable role/principal constraint, verification evidence/date and relevant CLI/precedence caveats. Put this in an **existing** project operator guide, handoff reference or owner-specific non-secret note, whichever already fits. Keep project-specific mappings outside this generic standards repository; do not create a mandatory registry. The note is guidance to verify afresh, **not** proof credentials are still valid. Never commit passwords, access keys, tokens, cookies, caches, browser authorisation URLs or private authentication payloads.
-
-**Reuse, renew and verify.**
-
-1. Verify the selected profile, actual source and intended region, then first attempt a non-mutating `aws sts get-caller-identity` using that context. Immediately check the native exit status, parse a complete response and compare the returned account plus the **effective ARN** to established account and relevant role/principal constraints. Reuse an already valid, correctly scoped session.
-2. If a recognised expiry/absent-session diagnostic and the **verified provider** support renewal, use only its established command. Console-login requires AWS CLI **2.32.0 or later** and `aws login --profile PROFILE`; `--remote` is available for a cross-device browser flow and the overall session is finite (up to 12 hours). IAM Identity Center instead uses `aws sso login --profile PROFILE`. Another provider requires its own approved route. Do not silently switch credentials, use long-lived keys as a workaround or blindly retry after access denial.
-3. After renewal, repeat the STS and credential-source checks. Stop before resource access on login failure, malformed/failed STS, unexpected account/role or ambiguous source/region. Recheck identity immediately before separately authorised consequential mutations, and on any role, environment or profile switch. Read-only diagnosis must **never** flow automatically into a write operation.
-4. Execute dependent PowerShell 7.7 statements inside **one `& { ... }` block** (or a verified script), with `$ErrorActionPreference = 'Stop'` and immediate `$LASTEXITCODE` handling for each native command. A `throw` from a separately pasted interactive statement does not prevent later pasted statements from running. Stop after a failed prerequisite; never print PASS for failed or partial work, incomplete pagination or an unverified response. Preserve an uncertain mutation failure rather than retrying it automatically.
+Before any AWS CLI operation, **load** [AWS preflight and credential provenance](../guidance/aws-cli-preflight.md#aws-cli-authentication-and-identity-preflight). Resolve actual environment, established credential provider and precedence, expected account/role/region; reuse a valid session or renew only using its verified mechanism, then verify STS and effective source. Fail closed on ambiguity, mismatched identity or denial. Read-only evidence does not authorise mutation.
 
 **PowerShell 7.7, existing console-login profile, read-only example.** Replace all four uppercase placeholders with verified existing values, and use only if a permitted read-only bucket metadata check is intended. If the operation is role-constrained, set `$expectedRole` to its exact expected assumed-role name; otherwise leave it empty only when a role constraint is genuinely unnecessary. This example does **not** configure credentials, inventory objects, authorise mutations or apply to an SSO profile.
 

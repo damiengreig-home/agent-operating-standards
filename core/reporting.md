@@ -16,6 +16,8 @@ For a work package with an allocated identifier, use its immutable `REPO-STREAM-
 
 ## Operator evidence handback
 
+For consequential operations, load [operator authority and evidence](../guidance/operator-evidence.md#evidence-backed-operator-execution) when preparing the receipt. This does not replace the normal six-part report, confidentiality gates or owner-request-only transfers.
+
 When a substantive operation produces a structured evidence result, link or summarise its [minimum evidence envelope and provenance categories](process-governance.md#minimal-structured-evidence-handback) in the normal completion report. Report the actual observation and operation status, confidential evidence location and material limitations; do not paste sensitive private records into a public PR or duplicate a project-owned schema. Historical or owner-attested evidence is not newly executed validation, and a successful verification is not a separate permission to transfer, merge, publish, deploy or recover.
 
 Use the same evidence result to populate the six-part owner-facing report, without adding another compulsory handover document. If a genuinely later operation creates new evidence, record that subsequent outcome under its own authorised scope rather than revising a prior immutable plan or claiming the earlier PR observed future results.
