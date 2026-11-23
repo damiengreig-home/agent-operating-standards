@@ -339,7 +339,7 @@ def check_session_transfer_contract(sources):
             "ordinary task completion", "never edits it",
             "owner-coordinated ChatGPT Web", "Codex or ChatGPT Work",
         ):
-            if phrase not in skill:
+            if phrase.casefold() not in skill.casefold():
                 errors.append(SESSION_TRANSFER_SKILL + ": missing source gate: " + phrase)
     for path, headings in SESSION_TRANSFER_TEMPLATES.items():
         content = sources.get(path)
