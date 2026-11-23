@@ -68,7 +68,7 @@ class CurrentRunbookSelectionTests(unittest.TestCase):
             source,
         )
         self.assertIsNotNone(section, "Current managed selection heading is required")
-        literal = re.search(r"(?m)^``text\n([^\n]+)\n```", section.group(1))
+        literal = re.search(r"(?m)^```text\n([^\n]+)\n```", section.group(1))
         self.assertIsNotNone(literal, "Current comma-separated value is required")
         slugs = literal.group(1).split(",")
         self.assertEqual(slugs, self.managed)
