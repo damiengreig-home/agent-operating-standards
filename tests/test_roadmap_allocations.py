@@ -8,7 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from validate import check_roadmap_allocations
+from validate import (check_roadmap_allocations, check_ci_test_discoverability,
+                      check_canonical_entry_links, check_markdown_fragments)
 
 
 def specimen():
@@ -167,6 +168,104 @@ class GitDiffWhitespaceBoundaryTests(unittest.TestCase):
             with self.subTest(token=token):
                 self.assertIn(token, workflow)
         self.assertNotIn("pull_request_target:", workflow)
+
+
+
+class CiDiscoverabilityAndEntryTests(unittest.TestCase):
+    """Real workflow + isolated positive/negative contracts on the executed suite."""
+
+    @staticmethod
+    def workflow(windows="test_alpha.py", linux="test_linux.py", validator=True):
+        steps = "      - run: python scripts/validate.py\n" if validator else ""
+        return (
+            "jobs:\n"
+            "  validate:\n"
+            "    runs-on: windows-latest\n"
+            "    steps:\n" + steps +
+            "      - run: python -m unittest discover -s tests -p " + windows + " -v\n"
+            "  test-selective-skills:\n"
+            "    runs-on: ubuntu-latest\n"
+            "    steps:\n"
+            "      - run: python3 -m unittest discover -s tests -p " + linux + " -v\n"
+        )
+
+    def test_real_workflow_selects_all_eligible_modules(self):
+        workflow = (ROOT / ".github/workflows/validate.yml").read_text(encoding="utf-8")
+        modules = {"tests/" + path.name for path in (ROOT / "tests").glob("test_*.py")}
+        self.assertEqual(check_ci_test_discoverability(workflow, modules), [])
+
+    def test_omitted_or_renamed_module_fails(self):
+        modules = {"tests/test_alpha.py", "tests/test_linux.py", "tests/test_new.py"}
+        errors = check_ci_test_discoverability(self.workflow(), modules)
+        self.assertTrue(any("not executed" in error and "test_new.py" in error
+                            for error in errors), errors)
+        renamed = {"tests/test_alpha_renamed.py", "tests/test_linux.py"}
+        errors = check_ci_test_discoverability(self.workflow(), renamed)
+        self.assertTrue(any("not executed" in error for error in errors), errors)
+        self.assertTrue(any("selects no eligible modules" in error for error in errors), errors)
+
+    def test_platform_separation_duplicates_and_explicit_exclusions(self):
+        files = {"tests/test_alpha.py", "tests/test_linux.py"}
+        self.assertEqual(check_ci_test_discoverability(self.workflow(), files), [])
+        repeated = self.workflow(windows="test_*.py")
+        errors = check_ci_test_discoverability(repeated, files)
+        self.assertTrue(any("duplicate test module selection" in error for error in errors), errors)
+        files.add("tests/test_manual.py")
+        self.assertEqual(
+            check_ci_test_discoverability(
+                self.workflow(), files,
+                exclusions={"tests/test_manual.py": "Requires manual provider client"}),
+            [])
+        self.assertTrue(any("rationale" in error for error in
+                            check_ci_test_discoverability(
+                                self.workflow(), files, exclusions={"tests/test_manual.py": "x"})))
+
+    def test_validator_must_be_executed_not_merely_defined(self):
+        errors = check_ci_test_discoverability(
+            self.workflow(validator=False),
+            {"tests/test_alpha.py", "tests/test_linux.py"},
+        )
+        self.assertTrue(any("must execute python scripts/validate.py" in error
+                            for error in errors), errors)
+
+    def test_canonical_entry_ownership_and_inbound_links(self):
+        required = {"AGENTS.md", "README.md", "HANDOFF.md", "docs/ROADMAP.md",
+                    "docs/DECISIONS.md", "docs/CHANGELOG.md"}
+        current = {path: (ROOT / path).read_text(encoding="utf-8") for path in required}
+        self.assertEqual(check_canonical_entry_links(current), [])
+        broken = dict(current)
+        broken["README.md"] = broken["README.md"].replace(
+            "[Agent contributor entry](AGENTS.md)", "Agent contributor entry", 1)
+        errors = check_canonical_entry_links(broken)
+        self.assertTrue(any("README.md: missing canonical entry link" in error
+                            for error in errors), errors)
+        del broken["docs/CHANGELOG.md"]
+        self.assertTrue(any("missing canonical root/docs entry point" in error
+                            for error in check_canonical_entry_links(broken)))
+
+    def test_local_fragments_duplicate_headings_and_fence_boundary(self):
+        sources = {
+            "README.md": (
+                "[one](docs/test.md#repeated)\n"
+                "[two](docs/test.md#repeated-1)\n"
+                "[anchor](docs/test.md#retained-id)\n"
+                "## Own heading\n[own](#own-heading)\n"
+                "~~~markdown\n[fictional](docs/test.md#not-real)\n~~~\n"
+            ),
+            "docs/test.md": (
+                "## Repeated\n## Repeated\n"
+                '<a id="retained-id"></a>\n'
+                "~~~markdown\n## Not real\n~~~\n"
+            ),
+        }
+        self.assertEqual(check_markdown_fragments(sources), [])
+        bad = dict(sources)
+        bad["README.md"] += "[missing](docs/test.md#not-real)\n"
+        self.assertTrue(any("missing local Markdown fragment" in error
+                            for error in check_markdown_fragments(bad)))
+        bad["README.md"] += "[unsupported](docs/test.md#Invalid%20Fragment)\n"
+        self.assertTrue(any("unsupported local Markdown fragment" in error
+                            for error in check_markdown_fragments(bad)))
 
 
 if __name__ == "__main__":
