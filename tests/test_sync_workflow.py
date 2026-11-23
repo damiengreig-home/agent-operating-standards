@@ -4,6 +4,7 @@ These intentionally parse a narrow workflow contract without extra dependencies.
 They supplement the existing importer fixture tests and source validation.
 """
 from pathlib import Path
+import json
 import re
 import unittest
 
@@ -45,6 +46,84 @@ class NativeScheduleTests(unittest.TestCase):
         self.assertIn("skills/softaworks/agent-toolkit", self.source)
         self.assertIn("automation/softaworks-skills-sync", self.source)
 
+
+
+class CurrentRunbookSelectionTests(unittest.TestCase):
+    """Active provisioning is guarded against reselecting a retired vendor skill."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.runbook = (ROOT / "docs" / "SOFTAWORKS-SKILLS-SYNC.md").read_text(
+            encoding="utf-8"
+        )
+        cls.managed = json.loads(
+            (ROOT / "skills" / "softaworks" / "agent-toolkit" / "manifest.json").read_text(
+                encoding="utf-8"
+            )
+        )["selected_skills"]
+
+    def assert_active_selection_matches_manifest(self, source):
+        section = re.search(
+            r"(?ms)^### Current managed skill selection[^\n]*\n(.*?)(?=^#{2,3} |\Z)",
+            source,
+        )
+        self.assertIsNotNone(section, "Current managed selection heading is required")
+        literal = re.search(r"(?m)^``text\n([^\n]+)\n```", section.group(1))
+        self.assertIsNotNone(literal, "Current comma-separated value is required")
+        slugs = literal.group(1).split(",")
+        self.assertEqual(slugs, self.managed)
+
+        provisioning = re.search(
+            r"(?ms)^### One-paste owner provisioning[^\n]*\n(.*?)(?=^## |\Z)",
+            source,
+        )
+        self.assertIsNotNone(provisioning, "Active provisioning heading is required")
+        array = re.search(
+            r"(?ms)^    \$skills = @\(\n(.*?)^    \)\s*$",
+            provisioning.group(1),
+        )
+        self.assertIsNotNone(array, "Current PowerShell array is required")
+        actual = [line.strip() for line in array.group(1).splitlines() if line.strip()]
+        expected = [
+            "'" + slug + "'" + ("," if index < len(self.managed) - 1 else "")
+            for index, slug in enumerate(self.managed)
+        ]
+        self.assertEqual(actual, expected)
+        self.assertIn("$value = $skills -join ','", provisioning.group(1))
+        self.assertEqual(
+            provisioning.group(1).count("gh variable set SOFTAWORKS_SKILLS"), 1
+        )
+        self.assertNotIn("session-handoff", slugs)
+        self.assertNotIn("session-handoff", array.group(1))
+
+    def test_active_selection_and_powershell_match_managed_21_skills(self):
+        self.assertEqual(len(self.managed), 21)
+        self.assertNotIn("session-handoff", self.managed)
+        self.assert_active_selection_matches_manifest(self.runbook)
+
+    def test_negative_reintroduced_slug_in_value_is_rejected(self):
+        current = ",".join(self.managed)
+        self.assertIn(current, self.runbook)
+        changed = self.runbook.replace(current, current + ",session-handoff", 1)
+        with self.assertRaises(AssertionError):
+            self.assert_active_selection_matches_manifest(changed)
+
+    def test_negative_reintroduced_slug_in_powershell_is_rejected(self):
+        marker = "        'skill-judge',"
+        self.assertIn(marker, self.runbook)
+        changed = self.runbook.replace(
+            marker, "        'session-handoff',\n" + marker, 1
+        )
+        with self.assertRaises(AssertionError):
+            self.assert_active_selection_matches_manifest(changed)
+
+    def test_dated_historical_22_skill_record_is_allowed(self):
+        historic = (
+            self.runbook
+            + "\n## Historical 2026-11-22 selection (not executable)\n"
+            + ",".join(self.managed) + ",session-handoff\n"
+        )
+        self.assert_active_selection_matches_manifest(historic)
 
 
 class RequiredCiCoverageExecutionTests(unittest.TestCase):
