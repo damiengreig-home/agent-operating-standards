@@ -184,5 +184,81 @@ class SessionTransferSourceContractTests(unittest.TestCase):
                 self.assertIn(phrase.casefold(), skill.casefold())
 
 
+
+
+class SelectiveGuidanceRefactorTests(unittest.TestCase):
+    """Source-only contract tests, not evidence of provider-native loading."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.root = Path(__file__).resolve().parents[1]
+        cls.guides = (
+            "engineering-review.md",
+            "windows-operator-commands.md",
+            "aws-cli-preflight.md",
+            "operator-evidence.md",
+            "roadmap-and-artefacts.md",
+        )
+
+    def read(self, path):
+        return (self.root / path).read_text(encoding="utf-8")
+
+    def test_exact_five_guides_with_canonical_entry_cues(self):
+        names = sorted(path.name for path in (self.root / "guidance").glob("*.md")
+                       if path.name not in ("README.md", "external-skills.md", "frontmatter.md"))
+        self.assertEqual(names, sorted(self.guides))
+        index = self.read("guidance/README.md")
+        operating = self.read("core/operating-principles.md")
+        for name in self.guides:
+            with self.subTest(name=name):
+                self.assertIn(name, index)
+                self.assertIn(name, operating)
+                self.assertIn("**Load when:**", self.read("guidance/" + name))
+        self.assertIn("six mandatory core themes", operating)
+        self.assertIn("five canonical themes", operating)
+
+    def test_published_anchors_and_bound_synthetic_examples_remain(self):
+        development = self.read("core/development.md")
+        process = self.read("core/process-governance.md")
+        for heading in (
+            "## Scope-first implementation review",
+            "### Optional worked review coverage example",
+            "### Compact validation receipt and overlapping selections",
+            "### PowerShell 7.7 baseline",
+            "### Owner-executable PowerShell command delivery",
+            "### AWS CLI authentication and identity preflight",
+            "### Downloaded PowerShell scripts and execution policy",
+        ):
+            with self.subTest(heading=heading):
+                self.assertIn(heading, development)
+        for heading in (
+            "### Authority-first preflight",
+            "### Minimal structured evidence handback",
+            "### Roadmap structure and chronology",
+            "## Work-package naming and allocation",
+            "## Document lifecycle and responsibilities",
+        ):
+            with self.subTest(heading=heading):
+                self.assertIn(heading, process)
+        self.assertIn("$policyProbe = @'", development)
+        self.assertIn("# AOS-SYNTHETIC-SHARED-BEGIN", development)
+        self.assertIn("# AOS-SYNTHETIC-SHARED-END", development)
+
+    def test_operator_authority_and_reporting_negative_cases(self):
+        evidence = self.read("guidance/operator-evidence.md")
+        aws = self.read("guidance/aws-cli-preflight.md")
+        windows = self.read("guidance/windows-operator-commands.md")
+        reporting = self.read("core/reporting.md")
+        self.assertIn("read-only", evidence)
+        self.assertIn("revocation", evidence)
+        self.assertIn("not permission", evidence)
+        self.assertIn("sts get-caller-identity", aws)
+        self.assertIn("credential precedence", aws)
+        self.assertIn("git pull --ff-only", windows)
+        self.assertIn("Set-Location -LiteralPath", windows)
+        self.assertIn('<a id="required-completion-and-handover-report"></a>', reporting)
+        self.assertIn("## Required completion report, every prompt", reporting)
+        self.assertIn("only after an explicit owner request", reporting)
+
 if __name__ == "__main__":
     unittest.main()

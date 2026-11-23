@@ -52,6 +52,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-GOV-028` | GOV, governance | Establish separate persistence/explicit-request transfer contracts and configure Matt Pocock local Markdown tickets while preserving AOS authoritative records and later acceptance boundaries |
 | `AOS-OPS-029` | OPS, operator workflows | Implement no-extra-request agent-maintained root checkpoint guidance, scope and disclosure safeguards, focused source validation and representative in-task write-back distinct from provider-native acceptance |
 | `AOS-GOV-030` | GOV, governance | Implement explicit-owner-request session-transfer skill, independent versioned handover/handback templates and focused source/negative-case fixtures, with no checkpoint or provider side effects |
+| `AOS-GOV-031` | GOV, governance | Extract five task-triggered guidance procedures, with canonical theme pointers, preserved authority and published anchors, rule mapping and focused regression protection |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. Any future work requires separate allocation and authority.
 
@@ -300,14 +301,14 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 
 ## Agent continuity and instruction simplification (2026-11-23)
 
-**Authority:** The owner approved the [continuity interfaces](DESIGN.md#continuity-contracts-aos-gov-028) and authorised AOS-GOV-028, then separately authorised bounded **AOS-OPS-029** and **AOS-GOV-030** implementations. [Decisions](DECISIONS.md) retain settled choices. Only IDs in the allocation table are allocated; 031–033 remain proposed and unauthorised. Recheck sequence and concurrent work before later allocation.
+**Authority:** The owner approved the [continuity interfaces](DESIGN.md#continuity-contracts-aos-gov-028) and authorised AOS-GOV-028, then separately authorised bounded **AOS-OPS-029** and **AOS-GOV-030** implementations. [Decisions](DECISIONS.md) retain settled choices. AOS-GOV-031 is allocated and owner-authorised for bounded implementation; 032–033 remain proposed and unauthorised. Allocation does not approve integration or establish native provider behaviour. Recheck sequence and concurrent work before later allocation.
 
 | Step | Work package | Outcome and dependency | Execution authority |
 | --- | --- | --- | --- |
 | 1 | `AOS-GOV-028` | Record the two contracts, proof levels, negative cases and local Matt tracker/domain setup. | Bounded source change authorised; owner PR acceptance/merge separate |
 | 2 | `AOS-OPS-029` | Strengthen existing persistence with bounded checks and an observed in-task agent write; depends on 028. | Owner-authorised source implementation, independent PR acceptance and merge reserved to owner |
 | 3 | `AOS-GOV-030` | Build `custom/session-transfer` with independently versioned handover/handback and source/negative-case tests; follows 028 and 029. | Owner-authorised bounded implementation; integration and native-provider acceptance remain separate |
-| 4 | `AOS-GOV-031` (proposed) | Selective refactor with five endorsed guidance artefacts: engineering review, Windows operator commands, AWS CLI preflight, operator evidence, roadmap/artefact responsibilities. | Future, not authorised |
+| 4 | `AOS-GOV-031` | Selective refactor with five endorsed guidance artefacts: engineering review, Windows operator commands, AWS CLI preflight, operator evidence, roadmap/artefact responsibilities. | Owner-authorised bounded source implementation; separate owner-reviewed integration and later provider assurance |
 | 5 | `AOS-QA-032` (proposed) | Integrated negative-case and truthful provider conformance of implemented 029–031. | Future, not authorised |
 | 6 | `AOS-GOV-033` (proposed) | Conditional softaworks `session-handoff` selection retirement, reviewed sync/dependency/hash/CI and owner merge after replacement acceptance. | Future, not authorised |
 
@@ -318,3 +319,21 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 **Bounded technical outcome:** Add the AOS-owned [session-transfer skill](../skills/custom/session-transfer/SKILL.md) with independently versioned [handover](../skills/custom/session-transfer/references/HANDOVER.template.md) and [handback](../skills/custom/session-transfer/references/HANDBACK.template.md) templates. Its request gate, safe repository authority, evidence classes, proportionate detail and product-specific return path follow the already-approved [Contract B](DESIGN.md#continuity-contracts-aos-gov-028). The [persistence skill](../skills/custom/handoff/SKILL.md) remains sole owner of source-controlled checkpoints.
 
 **Acceptance boundary:** Focused source and negative-fixture tests run under existing AOS validation, including mandatory frontmatter and Markdown link checks; revision-bound CI evidence is reviewed independently of source correctness. Template files and manually loaded Markdown do **not** establish native client discovery or guaranteed lifecycle controls. No automatic transfer, chat, Git mutation, provider configuration, imported-skill change, downstream adoption or protected merge belongs to this package. Further conformance and conditional vendor retirement belong to separately authorised 032 and 033.
+
+## AOS-GOV-031 | Selective instruction refactor
+
+**Authorised outcome (2026-11-23):** Manually apply compatible progressive-disclosure principles from the imported softaworks agent-md-refactor skill without executing vendor helpers. Deliver exactly five AOS-owned guidance files, retain the six mandatory/five task-triggered canonical theme structure and the original headings/links, and move detailed content behind explicit activity-based retrieval cues. A below-50-line root and 3–8-file hierarchy are advisory, never reasons to weaken authority or validation contracts.
+
+**Before/after material rule mapping:**
+
+| Original rule location | Detailed destination | Retrieval trigger and retained original compatibility |
+| --- | --- | --- |
+| Development: scope-first review, optional caller example, overlapping receipt | [Engineering review](../guidance/engineering-review.md#scope-first-implementation-review) | Material contract/caller/review task; original review headings retain obligations and source links |
+| Development: PowerShell 7.7 and one-paste owner commands | [Windows operator commands](../guidance/windows-operator-commands.md#owner-executable-powershell-command-delivery) | Every owner-facing PowerShell/Windows command; original two headings remain with safe refresh and native-exit requirements |
+| Development: AWS credential discovery, precedence, STS verification and renewal narrative | [AWS CLI preflight](../guidance/aws-cli-preflight.md#aws-cli-authentication-and-identity-preflight) | Any AWS CLI authentication or resource operation; original preflight heading keeps identity/authority stop conditions and runnable example |
+| Process governance: authority-first preflight, invocation, evidence envelope and consolidation | [Operator evidence](../guidance/operator-evidence.md#evidence-backed-operator-execution) | Consequential operator activity or evidence handback; original headings retain scope, provenance and permission triggers |
+| Process governance: roadmap chronology, allocation and document lifecycle | [Roadmap and artefacts](../guidance/roadmap-and-artefacts.md#documentation-discipline) | ID/status/document governance; published anchors retain allocation, canonical ownership and merge-stability instructions |
+
+**Preservation and deliberate exclusions:** No substantive rule was deleted merely for brevity. Entry-point summaries intentionally restate essential stop conditions, while detailed examples/rules have a single specialist home. Keep the development-bound '$policyProbe', '# AOS-SYNTHETIC-SHARED-BEGIN/END' and runnable AWS/Python examples in place; retain downloaded-script policy, mandatory theme enumeration, provider entry pointers, six-part reporting compatibility anchor and original process/development headings. Vendor files, sync manifests and selection, owner-only merge/production actions, provider settings, downstream repositories and AOS-QA-032/AOS-GOV-033 are outside this implementation.
+
+**Acceptance:** Validate five guidance files, task-activation pointers, moved-rule mapping, heading/link compatibility, negative authority cases and validator-bound examples. Run 'python scripts/validate.py' and relevant existing unit suites including guidance source regressions; require exact-final-head GitHub Actions 'validate' and 'test-selective-skills' PASS before final owner review. Static tests and CI do not prove provider-native instruction discovery or runtime compliance.
