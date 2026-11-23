@@ -7,28 +7,28 @@
 
 - **Purpose / current capabilities:** Provider-neutral AOS instructions: six mandatory and five task-triggered themes, proportionate engineering and security, PowerShell 7.7 guidance, owner reporting and review-gated external skills.
 - **Architecture / operating model:** [Canonical entry](core/operating-principles.md), [one persistence skill](skills/custom/handoff/SKILL.md), [approved continuity contract](docs/DESIGN.md#continuity-contracts-aos-gov-028), [roadmap](docs/ROADMAP.md) and [local ticket configuration](docs/agents/issue-tracker.md). Owner-requested session-transfer prompts remain a separate future activity.
-- **Current maturity / consequential constraints:** AOS-owned checkpoint guidance and source checks are being implemented. This in-task agent write-back does not establish independent native client discovery or a guaranteed hook; vendored softaworks material remains reference-only.
+- **Current maturity / consequential constraints:** The authorised AOS-owned persistence source and bounded checkpoint validator are implemented and checked. One substantive in-task write-back was observed on a connected GitHub branch; this does not certify independent native skill discovery or guaranteed lifecycle hooks. Imported softaworks remains read-only reference source.
 - **Source of context:** [Design](docs/DESIGN.md), [decisions](docs/DECISIONS.md), [roadmap](docs/ROADMAP.md), [changelog](docs/CHANGELOG.md).
 
 ## Current execution state
 
 - **Repository:** `damiengreig-home/agent-operating-standards`
-- **Observed at:** 2026-11-23 (Australia/Perth); later mutable state requires re-verification.
-- **Branch / observed implementation revision:** `feature/aos-ops-029-agent-maintained-persistence` from historical verified remote `main@e48cc20339c49f65618ae54bf1bcad3746dbc16b` observed on 2026-11-23. This is not a current HEAD assertion.
+- **Observed at:** 2026-11-23 (Australia/Perth); date of the observed source and CI evidence, not a permanent live-HEAD claim.
+- **Branch / observed implementation revision:** Historical starting baseline remote `main@e48cc20339c49f65618ae54bf1bcad3746dbc16b` verified 2026-11-23. AOS-OPS-029 source and focused tests passed at `5d154854e730f7a488544bcda7d7ddbd5b5960ed` on the dedicated feature branch; mutable current HEAD must be reverified.
 - **Current or last completed work package:** `AOS-OPS-029` | Agent-Maintained Repository Context Persistence.
-- **Status:** `active` during focused and revision-bound validation.
+- **Status:** `no-active-work` for the technically completed AOS-OPS-029 implementation scope.
 - **Last contributing agent/session:** ChatGPT Web agent through the connected GitHub interface; handoff procedure read explicitly, not natively discovered.
 - **Scope and exclusions:** One AOS feature branch, owned handoff skill/template, existing validator/fixtures, entry pointer and governance/checkpoint records. No protected merge, vendor change, provider configuration, other repository or session-transfer implementation.
 
 ## Completed and verified
 
-- **Delivered outcome:** Added meaningful milestone/write-authority decision guidance and conservative checkpoint source checks; this root checkpoint is being maintained as part of substantive authorised implementation without a separate refresh request.
-- **Validation and acceptance:** Implementation changes are recorded in the current proposed revision. Full targeted and CI checks are **Not verified** at this active milestone. This observed write-back, once committed, proves this bounded ChatGPT Web/GitHub action only; independent native discovery and lifecycle guarantees remain **Not verified**.
+- **Delivered outcome:** Established a clarified milestone-triggered, authority-bounded root checkpoint procedure, template 2.5, and focused completeness, sensitive-content and terminal-state checks. This agent refreshed the root file during substantive authorised implementation without a separate owner refresh instruction; evidence is the dated feature-branch commit `1a6e2fba5fbfa9cd6b219987ffaffeb5a1a3ed51` and its scoped diff.
+- **Validation and acceptance:** GitHub Actions workflow [45102671125](https://github.com/damiengreig-home/agent-operating-standards/actions/runs/45102671125) showed both `validate` (Windows PowerShell 7.7 plus source/synthetic checks) and `test-selective-skills` (Linux) PASS on source revision `5d154854e730f7a488544bcda7d7ddbd5b5960ed`, 2026-11-23. The earlier [45102557230](https://github.com/damiengreig-home/agent-operating-standards/actions/runs/45102557230) exposed an empty-field fixture defect, subsequently corrected. Verify the latest PR head's checks before any owner integration decision. Independent native skill discovery and guaranteed lifecycle behaviour: `Not verified`.
 
 ## Remaining work and dependencies
 
-- **Remaining in authorised scope:** Complete focused tests and exact-revision CI, inspect full diff, resolve findings and update to merge-stable technical closure.
-- **Blockers / waiting conditions:** Focused and CI outcome not yet observed.
+- **Remaining in authorised scope:** None in the completed AOS-OPS-029 technical scope.
+- **Blockers / waiting conditions:** None for the bounded technical implementation; any new acceptance or integration decision remains under the owner's standing authority.
 - **Other roadmap work:** Proposed 030–033 packages remain without execution authority; see [sequence](docs/ROADMAP.md#agent-continuity-and-instruction-simplification-2026-11-23).
 - **Deferred work:** Broad cross-provider behavioural assurance under proposed 032; native skill discovery and lifecycle hooks are not asserted.
 
@@ -41,17 +41,17 @@
 ## Git, PR and acceptance state
 
 - **Working tree and branch visibility:** Remote branch observed; the owner's separate Windows checkout was not accessible.
-- **PR / CI / review:** Live PR and exact-head CI **Not verified** at this intermediate checkpoint. Recheck live status before owner review; keep transient PR administration outside a terminal snapshot.
-- **Merge / deployment:** No deployment in scope; do not infer integration from source text.
-- **Evidence limitations:** Explicit source reading differs from independently observed native discovery; write evidence is the real feature-branch commit/diff, not a simulated provider hook.
+- **PR / CI / review:** Dated exact-revision checks on `5d154854e730f7a488544bcda7d7ddbd5b5960ed` passed in workflow 45102671125; current PR/head/check/review status is mutable and must be verified independently. No transient carrying-PR administration is persisted here.
+- **Merge / deployment:** No production deployment is part of this scope. Determine integration status from current Git evidence whenever needed.
+- **Evidence limitations:** Manual AOS Markdown retrieval and a real in-task GitHub checkpoint commit were observed. Static and synthetic source tests do not prove arbitrary agent behaviour, independent native client skill discovery or guaranteed lifecycle hooks; no independent reviewer was dispatched.
 
 ## Resumption instructions
 
-- **Next authorised implementation action:** Complete focused AOS checkpoint fixtures, full `scripts/validate.py` checks via exact-head CI, diff review and terminal checkpoint reconciliation.
+- **Next authorised implementation action:** None. A separate owner-authorised work package is necessary for future persistence/provider-assurance changes.
 - **Minimum verification:** Read [AGENTS.md](AGENTS.md), this checkpoint, canonical and mandatory themes; verify actual branch/revision, PR/checks, permitted diff and owner decisions.
 - **When to consult deeper sources:** [Continuity design](docs/DESIGN.md#continuity-contracts-aos-gov-028), [skill](skills/custom/handoff/SKILL.md), [roadmap](docs/ROADMAP.md), and [changelog](docs/CHANGELOG.md) as relevant.
-- **Session and model:** Continue this authorised child session through scoped technical closure. GPT-6 High for authority issues, Medium for bounded source corrections.
-- **Closure condition if no active work:** Real technical validation and diff review completed; no further authorised implementation action. No post-merge acknowledgement-only change.
+- **Session and model:** Close this ChatGPT Web child and return its normal completion to the master. GPT-6 Medium for later bounded guidance; High for new assurance or authority decisions. No owner-facing transfer prompt is generated without request.
+- **Closure condition if no active work:** The authorised source capability and focused verification are complete; no status-only acknowledgement commit is required. Future changes need fresh scoped authority.
 
 ## Execution checkpoints (optional, newest first)
 

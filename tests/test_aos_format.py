@@ -88,12 +88,21 @@ class HandoffCheckpointContractTests(unittest.TestCase):
         )))
 
     def test_terminal_action_and_carrying_pr_violations(self):
-        active = self.checkpoint.replace("`active`", "`no-active-work`")
-        self.assertTrue(any("terminal" in x for x in check_handoff_checkpoint(active)))
-        remaining = next(x for x in active.splitlines() if x.startswith("- **Remaining in authorised scope:**"))
-        next_action = next(x for x in active.splitlines() if x.startswith("- **Next authorised implementation action:**"))
-        terminal = active.replace(remaining, "- **Remaining in authorised scope:** None in scope.")
-        terminal = terminal.replace(next_action, "- **Next authorised action:** None.")
+        status = next(x for x in self.checkpoint.splitlines() if x.startswith("- **Status:**"))
+        remaining = next(x for x in self.checkpoint.splitlines() if x.startswith("- **Remaining in authorised scope:**"))
+        next_action = next(
+            x for x in self.checkpoint.splitlines()
+            if x.startswith("- **Next authorised action:**")
+            or x.startswith("- **Next authorised implementation action:**")
+        )
+        invalid = self.checkpoint.replace(status, "- **Status:** `no-active-work`")
+        invalid = invalid.replace(remaining, "- **Remaining in authorised scope:** Run more tests.")
+        invalid = invalid.replace(next_action, "- **Next authorised action:** Continue implementation.")
+        self.assertTrue(any("terminal" in x for x in check_handoff_checkpoint(invalid)))
+        terminal = invalid.replace("- **Remaining in authorised scope:** Run more tests.",
+                                   "- **Remaining in authorised scope:** None in scope.")
+        terminal = terminal.replace("- **Next authorised action:** Continue implementation.",
+                                    "- **Next authorised action:** None.")
         self.assertEqual(check_handoff_checkpoint(terminal), [])
         self.assertTrue(any("carrying-PR" in x for x in check_handoff_checkpoint(
             terminal + "\nThis PR is open awaiting owner review.\n"
