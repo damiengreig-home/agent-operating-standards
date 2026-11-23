@@ -23,6 +23,167 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate exact PR base-to-head whitespace
+        if: github.event_name == 'pull_request'
+        shell: pwsh
+        env:
+          AOS_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          AOS_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          AOS_PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $false
+          foreach ($sha in @($env:AOS_PR_BASE_SHA, $env:AOS_PR_HEAD_SHA)) {
+            if ($sha -cnotmatch '^[a-f0-9]{40}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & python -m pip install --no-input --disable-pip-version-check -r requirements-validation.txt
+          $exitCode = $LASTEXITCODE
+          if ($exitCode -ne 0) { throw "Pinned validation dependency installation failed (exit $exitCode)." }
+      - name: Stage pinned PowerShell 7.7.0 for validation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $release = 'https://github.com/PowerShell/PowerShell/releases/download/v7.7.0/PowerShell-7.7.0-win-x64.zip'
+          $expectedSha256 = '7c74e03b20a75b59715847439d046a6214b1863ee79b187872980f139bb4a05f'
+          $archive = Join-Path $env:RUNNER_TEMP 'PowerShell-7.7.0-win-x64.zip'
+          $directory = Join-Path $env:RUNNER_TEMP 'aos-pwsh-7.7.0'
+          Invoke-WebRequest -Uri $release -OutFile $archive -ErrorAction Stop
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ine $expectedSha256) { throw 'Pinned PowerShell archive digest mismatch.' }
+          Expand-Archive -LiteralPath $archive -DestinationPath $directory -ErrorAction Stop
+          $executable = Join-Path $directory 'pwsh.exe'
+          if (-not (Test-Path -LiteralPath $executable -PathType Leaf)) { throw 'PowerShell executable missing from verified archive.' }
+          & $executable -NoProfile -NonInteractive -Command 'if ($PSVersionTable.PSVersion.ToString() -ne "7.7.0") { throw "PowerShell 7.7.0 is required." }'
+          $exitCode = $LASTEXITCODE
+          if ($exitCode -ne 0) { throw "Pinned PowerShell validation failed (exit $exitCode)." }
+          $directory | Out-File -LiteralPath $env:GITHUB_PATH -Append -Encoding utf8
+      - name: Validate guidance and synthetic safety fixtures
+        shell: pwsh
+        run: python scripts/validate.py
+      - name: Validate imported snapshot boundary fixtures
+        shell: pwsh
+        run: python -m unittest discover -s tests -p test_validate_vendor.py -v
+      - name: Verify raw vendor checkout bytes on Windows-style Git configuration
+        shell: pwsh
+        run: python -m unittest discover -s tests -p test_vendor_checkout_fidelity.py -v
+      - name: Validate AOS GFM and tool metadata fixtures
+        shell: pwsh
+        run: python -m unittest discover -s tests -p test_aos_format.py -v
+      - name: Validate canonical allocations and native diff fixtures
+        shell: pwsh
+        run: python -m unittest discover -s tests -p test_roadmap_allocations.py -v
+      - name: Validate repository-scoped skill dependencies
+        shell: pwsh
+        run: python -m unittest discover -s tests -p test_skill_dependencies.py -v
+) { throw 'Invalid event PR base/head SHA.' }
+          }
+          if ($env:AOS_PR_NUMBER -notmatch '^[1-9][0-9]*
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & python -m pip install --no-input --disable-pip-version-check -r requirements-validation.txt
+          $exitCode = $LASTEXITCODE
+          if ($exitCode -ne 0) { throw "Pinned validation dependency installation failed (exit $exitCode)." }
+      - name: Stage pinned PowerShell 7.7.0 for validation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $release = 'https://github.com/PowerShell/PowerShell/releases/download/v7.7.0/PowerShell-7.7.0-win-x64.zip'
+          $expectedSha256 = '7c74e03b20a75b59715847439d046a6214b1863ee79b187872980f139bb4a05f'
+          $archive = Join-Path $env:RUNNER_TEMP 'PowerShell-7.7.0-win-x64.zip'
+          $directory = Join-Path $env:RUNNER_TEMP 'aos-pwsh-7.7.0'
+          Invoke-WebRequest -Uri $release -OutFile $archive -ErrorAction Stop
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ine $expectedSha256) { throw 'Pinned PowerShell archive digest mismatch.' }
+          Expand-Archive -LiteralPath $archive -DestinationPath $directory -ErrorAction Stop
+          $executable = Join-Path $directory 'pwsh.exe'
+          if (-not (Test-Path -LiteralPath $executable -PathType Leaf)) { throw 'PowerShell executable missing from verified archive.' }
+          & $executable -NoProfile -NonInteractive -Command 'if ($PSVersionTable.PSVersion.ToString() -ne "7.7.0") { throw "PowerShell 7.7.0 is required." }'
+          $exitCode = $LASTEXITCODE
+          if ($exitCode -ne 0) { throw "Pinned PowerShell validation failed (exit $exitCode)." }
+          $directory | Out-File -LiteralPath $env:GITHUB_PATH -Append -Encoding utf8
+      - name: Validate guidance and synthetic safety fixtures
+        shell: pwsh
+        run: python scripts/validate.py
+      - name: Validate imported snapshot boundary fixtures
+        shell: pwsh
+        run: python -m unittest discover -s tests -p test_validate_vendor.py -v
+      - name: Verify raw vendor checkout bytes on Windows-style Git configuration
+        shell: pwsh
+        run: python -m unittest discover -s tests -p test_vendor_checkout_fidelity.py -v
+      - name: Validate AOS GFM and tool metadata fixtures
+        shell: pwsh
+        run: python -m unittest discover -s tests -p test_aos_format.py -v
+      - name: Validate repository-scoped skill dependencies
+        shell: pwsh
+        run: python -m unittest discover -s tests -p test_skill_dependencies.py -v
+) { throw 'Invalid event PR number.' }
+          & git fetch --no-tags origin "refs/pull/$env:AOS_PR_NUMBER/head"
+          if ($LASTEXITCODE -ne 0) { throw 'Failed to fetch PR head ref.' }
+          foreach ($sha in @($env:AOS_PR_BASE_SHA, $env:AOS_PR_HEAD_SHA)) {
+            & git cat-file -e "$sha^{commit}" 2>$null
+            if ($LASTEXITCODE -ne 0) {
+              & git fetch --no-tags origin $sha
+              if ($LASTEXITCODE -ne 0) { throw "Cannot fetch exact PR event commit $sha." }
+              & git cat-file -e "$sha^{commit}" 2>$null
+              if ($LASTEXITCODE -ne 0) { throw "Exact PR event commit missing: $sha." }
+            }
+          }
+          $common = & git merge-base $env:AOS_PR_BASE_SHA $env:AOS_PR_HEAD_SHA
+          if ($LASTEXITCODE -ne 0 -or $common -cnotmatch '^[a-f0-9]{40}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & python -m pip install --no-input --disable-pip-version-check -r requirements-validation.txt
+          $exitCode = $LASTEXITCODE
+          if ($exitCode -ne 0) { throw "Pinned validation dependency installation failed (exit $exitCode)." }
+      - name: Stage pinned PowerShell 7.7.0 for validation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $release = 'https://github.com/PowerShell/PowerShell/releases/download/v7.7.0/PowerShell-7.7.0-win-x64.zip'
+          $expectedSha256 = '7c74e03b20a75b59715847439d046a6214b1863ee79b187872980f139bb4a05f'
+          $archive = Join-Path $env:RUNNER_TEMP 'PowerShell-7.7.0-win-x64.zip'
+          $directory = Join-Path $env:RUNNER_TEMP 'aos-pwsh-7.7.0'
+          Invoke-WebRequest -Uri $release -OutFile $archive -ErrorAction Stop
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ine $expectedSha256) { throw 'Pinned PowerShell archive digest mismatch.' }
+          Expand-Archive -LiteralPath $archive -DestinationPath $directory -ErrorAction Stop
+          $executable = Join-Path $directory 'pwsh.exe'
+          if (-not (Test-Path -LiteralPath $executable -PathType Leaf)) { throw 'PowerShell executable missing from verified archive.' }
+          & $executable -NoProfile -NonInteractive -Command 'if ($PSVersionTable.PSVersion.ToString() -ne "7.7.0") { throw "PowerShell 7.7.0 is required." }'
+          $exitCode = $LASTEXITCODE
+          if ($exitCode -ne 0) { throw "Pinned PowerShell validation failed (exit $exitCode)." }
+          $directory | Out-File -LiteralPath $env:GITHUB_PATH -Append -Encoding utf8
+      - name: Validate guidance and synthetic safety fixtures
+        shell: pwsh
+        run: python scripts/validate.py
+      - name: Validate imported snapshot boundary fixtures
+        shell: pwsh
+        run: python -m unittest discover -s tests -p test_validate_vendor.py -v
+      - name: Verify raw vendor checkout bytes on Windows-style Git configuration
+        shell: pwsh
+        run: python -m unittest discover -s tests -p test_vendor_checkout_fidelity.py -v
+      - name: Validate AOS GFM and tool metadata fixtures
+        shell: pwsh
+        run: python -m unittest discover -s tests -p test_aos_format.py -v
+      - name: Validate repository-scoped skill dependencies
+        shell: pwsh
+        run: python -m unittest discover -s tests -p test_skill_dependencies.py -v
+) {
+            throw 'PR base/head history missing or no verifiable merge base.'
+          }
+          Write-Output "Checking exact PR base $env:AOS_PR_BASE_SHA and head $env:AOS_PR_HEAD_SHA (merge base $common)."
+          & git diff --check "$env:AOS_PR_BASE_SHA...$env:AOS_PR_HEAD_SHA"
+          $diffCode = $LASTEXITCODE
+          if ($diffCode -ne 0) { throw "Native exact PR diff whitespace check failed (exit $diffCode)." }
+          Write-Output 'PASS: native git diff --check on exact PR event base...head.'
+      - name: Manual run has no PR base/head assurance
+        if: github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        run: Write-Output 'SKIP: manual dispatch has no event PR base/head; only source validation applies.'
       - name: Install pinned YAML validation parser
         shell: pwsh
         run: |
