@@ -163,7 +163,7 @@ def check_ci_test_discoverability(workflow_source, tracked_files, exclusions=Non
             if not isinstance(step, dict):
                 continue
             for command in str(step.get("run", "")).splitlines():
-                if not re.search(r"\b-m\s+unittest\s+discover\b", command):
+                if not re.search(r"(?:^|\s)-m\s+unittest\s+discover\b", command):
                     continue
                 try:
                     tokens = shlex.split(command.strip())
