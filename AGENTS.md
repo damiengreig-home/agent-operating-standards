@@ -14,6 +14,8 @@ Use the owner's agreed outcome-based autonomy for authorised changes, minimal su
 
 Maintain three root entry artefacts: [AGENTS.md](AGENTS.md), [HANDOFF.md](HANDOFF.md), [README.md](README.md); keep planning, decisions and change history under `docs/` (currently [roadmap](docs/ROADMAP.md), [decisions](docs/DECISIONS.md), [changelog](docs/CHANGELOG.md)). Preserve project-owned established names and documented generated-file exceptions; never create duplicate canonical registers. Record substantive decisions in the decision register and material evolution in the changelog; keep the handoff focused on current execution state and consequential project context, not a duplicate history. Do not embed these histories in docs/DESIGN.md.
 
+**Specialist retrieval:** For material review, Windows/AWS command, operator evidence or roadmap/artefact governance, follow the corresponding canonical trigger and load the [specialist guidance index](guidance/README.md). Links do not automatically import instructions or expand authority.
+
 ## Agent skills
 
 ### Issue tracker
