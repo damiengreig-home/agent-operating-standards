@@ -27,7 +27,7 @@ description: Use only when the owner explicitly requests a handover prompt for a
 
 For **owner-coordinated ChatGPT Web**, only the coordinating master issues a requested child handover; a child may return a requested handback to the master and otherwise recommends future work in normal reporting. Do not chain children. For **Codex or ChatGPT Work**, a requested transfer can enable direct continuation to a next bounded activity; do not impose a ceremonial master/child lifecycle. These differences do not grant subagents, extra writable repositories, merges or production actions.
 
-The root `HANDOFF.md` is exclusively maintained through [custom/handoff](../handoff/SKILL.md) at **authorised substantive repository milestones**; this skill never edits it. Continue the independent plain-English and six-part completion report even when a transfer is requested. Imported softaworks `session-handoff` remains unchanged pending separate owner-approved replacement acceptance.
+The root `HANDOFF.md` is exclusively maintained through [custom/handoff](../handoff/SKILL.md) at **authorised substantive repository milestones**; this skill never edits it. Continue the independent plain-English and six-part completion report even when a transfer is requested. Imported softaworks `session-handoff` is **absent** from the owner-merged 21-skill managed snapshot ([PR #48](https://github.com/damiengreig-home/agent-operating-standards/pull/48), 23 November 2026). Repository-source retirement does **not** verify the live Environment variable, a later no-change sync, independent native-client discovery, targeted checkpoint-fidelity retest or lifecycle enforcement; retain those as separate acceptance boundaries.
 
 ## Representative request and non-request cases
 
