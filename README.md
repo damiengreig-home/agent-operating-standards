@@ -4,6 +4,7 @@ Provider-neutral **personal operating instructions** for AI development agents. 
 
 ## Start here
 
+- [Agent contributor entry](AGENTS.md) — repository-scoped instructions and canonical ownership.
 - [Canonical entry point](core/operating-principles.md) — stable user-level adapter target: six mandatory core themes and five task-triggered specialist themes.
 - [Design](docs/DESIGN.md) — scope, architecture and loading approach.
 - [Current execution handoff](HANDOFF.md) — context-rich project state and safe resumption instructions, including when no work is active.

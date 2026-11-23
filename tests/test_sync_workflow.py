@@ -46,5 +46,18 @@ class NativeScheduleTests(unittest.TestCase):
         self.assertIn("automation/softaworks-skills-sync", self.source)
 
 
+
+class RequiredCiCoverageExecutionTests(unittest.TestCase):
+    """Independent Linux-executed guard for the Windows coverage validator."""
+
+    def test_windows_source_checker_is_wired_to_required_ci(self):
+        workflow = (ROOT / ".github/workflows" / "validate.yml").read_text(encoding="utf-8")
+        validator = (ROOT / "scripts" / "validate.py").read_text(encoding="utf-8")
+        self.assertRegex(workflow, r"(?m)^        run: python scripts/validate\.py\s*$")
+        self.assertIn("test_sync_workflow.py -v", workflow)
+        self.assertRegex(
+            validator, r"(?m)^\s+errors\.extend\(check_ci_test_discoverability\(")
+
+
 if __name__ == "__main__":
     unittest.main()

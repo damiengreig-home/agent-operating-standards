@@ -102,6 +102,206 @@ def scan_markdown(path, source, inventory):
     return errors, scripts
 
 
+
+# Source-only, fixed AOS CI contract. Exclusions require a reviewed rationale.
+CI_EXCLUDED_TEST_MODULES = {}
+CI_EXPECTED_JOBS = {
+    "validate": "windows-latest",
+    "test-selective-skills": "ubuntu-latest",
+}
+
+
+def check_ci_test_discoverability(workflow_source, tracked_files, exclusions=None):
+    """Require every tracked tests/test_*.py module in an existing CI job.
+
+    This detects unselected source tests; it does not establish that a test
+    meaningfully asserts a contract or that provider behaviour was exercised.
+    """
+    from fnmatch import fnmatchcase
+    import shlex
+
+    errors = []
+    eligible = {
+        path for path in tracked_files
+        if PurePosixPath(path).parent == PurePosixPath("tests")
+        and PurePosixPath(path).name.startswith("test_")
+        and path.endswith(".py")
+    }
+    excluded = CI_EXCLUDED_TEST_MODULES if exclusions is None else exclusions
+    for path, reason in sorted(excluded.items()):
+        if path not in eligible:
+            errors.append(f"CI test exclusion refers to absent/ineligible module: {path}")
+        if not isinstance(reason, str) or len(reason.strip()) < 12:
+            errors.append(f"CI test exclusion needs a specific reviewable rationale: {path}")
+
+    try:
+        document = yaml.safe_load(workflow_source)
+    except yaml.YAMLError as exc:
+        return [f".github/workflows/validate.yml: invalid YAML: {exc}"]
+    if not isinstance(document, dict) or not isinstance(document.get("jobs"), dict):
+        return [".github/workflows/validate.yml: missing CI jobs mapping"]
+    jobs = document["jobs"]
+    selected = {}
+    for job_name, runner in CI_EXPECTED_JOBS.items():
+        job = jobs.get(job_name)
+        if not isinstance(job, dict):
+            errors.append(f"CI: missing required job {job_name}")
+            continue
+        if job.get("runs-on") != runner:
+            errors.append(f"CI: {job_name} must retain its {runner} runner boundary")
+        steps = job.get("steps")
+        if not isinstance(steps, list):
+            errors.append(f"CI: {job_name} has no steps")
+            continue
+        if job_name == "validate" and not any(
+            isinstance(step, dict)
+            and str(step.get("run", "")).strip() == "python scripts/validate.py"
+            for step in steps
+        ):
+            errors.append("CI: Windows validate job must execute python scripts/validate.py")
+        for step in steps:
+            if not isinstance(step, dict):
+                continue
+            for command in str(step.get("run", "")).splitlines():
+                if not re.search(r"\b-m\s+unittest\s+discover\b", command):
+                    continue
+                try:
+                    tokens = shlex.split(command.strip())
+                except ValueError:
+                    tokens = []
+                if (len(tokens) != 9
+                        or tokens[:6] not in (
+                            ["python", "-m", "unittest", "discover", "-s", "tests"],
+                            ["python3", "-m", "unittest", "discover", "-s", "tests"],
+                        )
+                        or tokens[6] != "-p" or tokens[8] != "-v"
+                        or not tokens[7].startswith("test_")
+                        or not tokens[7].endswith(".py")):
+                    errors.append(f"CI: unsupported test discovery command in {job_name}")
+                    continue
+                pattern = tokens[7]
+                matching = sorted(
+                    path for path in eligible
+                    if fnmatchcase(PurePosixPath(path).name, pattern)
+                )
+                if not matching:
+                    errors.append(f"CI: {job_name} selects no eligible modules with {pattern}")
+                for path in matching:
+                    selected.setdefault(path, []).append(job_name)
+    for path in sorted(eligible):
+        assignments = selected.get(path, [])
+        if path in excluded and assignments:
+            errors.append(f"CI: excluded test module is still selected: {path}")
+        elif path not in excluded and not assignments:
+            errors.append(f"CI: eligible test module not executed by either job: {path}")
+        elif len(assignments) > 1:
+            errors.append(f"CI: duplicate test module selection: {path} ({', '.join(assignments)})")
+    return errors
+
+
+CANONICAL_ENTRY_LINKS = {
+    "AGENTS.md": {"README.md", "HANDOFF.md", "docs/ROADMAP.md",
+                  "docs/DECISIONS.md", "docs/CHANGELOG.md"},
+    "README.md": {"AGENTS.md", "HANDOFF.md", "docs/ROADMAP.md",
+                  "docs/DECISIONS.md", "docs/CHANGELOG.md"},
+    "HANDOFF.md": {"AGENTS.md", "docs/ROADMAP.md",
+                   "docs/DECISIONS.md", "docs/CHANGELOG.md"},
+}
+
+
+def _visible_markdown_lines(source):
+    """Ignore fenced examples, including links and headings inside them."""
+    opening = None
+    for line in source.splitlines():
+        fence = FENCE.match(line)
+        if fence:
+            if opening is None:
+                opening = fence[1]
+            elif (fence[1][0] == opening[0]
+                  and len(fence[1]) >= len(opening) and not fence[2].strip()):
+                opening = None
+            yield ""
+        else:
+            yield line if opening is None else ""
+
+
+def _local_targets(path, source):
+    """Yield bounded inline and reference links in authored Markdown."""
+    for number, line in enumerate(_visible_markdown_lines(source), 1):
+        targets = [match[1] for match in LINK.finditer(line)]
+        reference = REFERENCE.match(line)
+        if reference:
+            targets.append(reference[1])
+        for target in targets:
+            parsed = urlsplit(target.strip("<>"))
+            if parsed.scheme or parsed.netloc:
+                continue
+            resolved = (posixpath.normpath(
+                posixpath.join(posixpath.dirname(path), unquote(parsed.path)))
+                if parsed.path else path)
+            yield number, resolved, unquote(parsed.fragment), target
+
+
+def check_canonical_entry_links(sources):
+    """Check this AOS repo's canonical entry points, not downstream schemas."""
+    errors = []
+    required = set(CANONICAL_ENTRY_LINKS)
+    required.update({"docs/ROADMAP.md", "docs/DECISIONS.md", "docs/CHANGELOG.md"})
+    for path in sorted(required - sources.keys()):
+        errors.append(f"AOS: missing canonical root/docs entry point: {path}")
+    for source_path, expected in CANONICAL_ENTRY_LINKS.items():
+        if source_path not in sources:
+            continue
+        linked = {
+            target for _, target, _, _ in
+            _local_targets(source_path, sources[source_path])
+        }
+        for target in sorted(expected - linked):
+            errors.append(f"{source_path}: missing canonical entry link to {target}")
+    return errors
+
+
+def _fragment_ids(source):
+    """Support GitHub-style ASCII ATX headings, duplicates and <a id=...>."""
+    seen, ids = {}, set()
+    for line in _visible_markdown_lines(source):
+        for match in re.finditer(r'<a\s+id=["\x27]([A-Za-z0-9_-]+)["\x27]\s*>\s*</a>', line):
+            ids.add(match[1])
+        heading = re.match(r"^ {0,3}#{1,6}\s+(.+?)\s*$", line)
+        if not heading:
+            continue
+        content = re.sub(r"\s+#+\s*$", "", heading[1])
+        content = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", content)
+        content = re.sub(r"<[^>]+>", "", content)
+        content = re.sub(r"[\x60*_~]", "", content)
+        slug = re.sub(r"[^a-z0-9 _-]", "", content.casefold()).replace(" ", "-")
+        if not slug:
+            continue
+        index = seen.get(slug, 0)
+        seen[slug] = index + 1
+        ids.add(slug if index == 0 else f"{slug}-{index}")
+    return ids
+
+
+def check_markdown_fragments(sources):
+    """Check links to local authored .md fragments in bounded GFM syntax.
+
+    External URLs, directories and imported vendor Markdown are not covered.
+    Local fragments must be ASCII slug/explicit-anchor IDs. Code fences are
+    excluded; no external renderer, network or example execution is involved.
+    """
+    errors = []
+    identifiers = {path: _fragment_ids(source) for path, source in sources.items()}
+    for path, source in sources.items():
+        for number, target, fragment, raw in _local_targets(path, source):
+            if "#" not in raw or not target.endswith(".md") or target not in sources:
+                continue
+            if not re.fullmatch(r"[A-Za-z0-9_-]+", fragment):
+                errors.append(f"{path}:{number}: unsupported local Markdown fragment: {raw}")
+            elif fragment not in identifiers[target]:
+                errors.append(f"{path}:{number}: missing local Markdown fragment: {raw}")
+    return errors
+
 class UniqueKeyLoader(yaml.SafeLoader):
     """Safe YAML loader that refuses duplicate mapping keys at every depth."""
 
@@ -838,6 +1038,10 @@ def main():
             errors.extend(check_copilot_instructions(path, source))
     if "skills/custom/handoff/SKILL.md" not in sources:
         errors.append("missing canonical handoff skill")
+    errors.extend(check_ci_test_discoverability(
+        (ROOT / ".github/workflows/validate.yml").read_text(encoding="utf-8"), files))
+    errors.extend(check_canonical_entry_links(sources))
+    errors.extend(check_markdown_fragments(sources))
     errors.extend(check_session_transfer_contract(sources))
     errors.extend(check_roadmap_allocations(sources.get("docs/ROADMAP.md", "")))
     if "HANDOFF.md" not in sources:
