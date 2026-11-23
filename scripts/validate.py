@@ -225,6 +225,74 @@ def check_themes(source, inventory):
     return errors
 
 
+
+
+# AOS-owned source check only; this function never writes a checkpoint.
+HANDOFF_SECTIONS = (
+    "Project context", "Current execution state", "Completed and verified",
+    "Remaining work and dependencies", "Consequential decisions and authority",
+    "Git, PR and acceptance state", "Resumption instructions", "Authoritative references",
+)
+HANDOFF_FIELDS = (
+    "Repository", "Observed at", "Current or last completed work package",
+    "Status", "Validation and acceptance", "Remaining in authorised scope",
+    "Current permission boundaries",
+)
+
+
+def check_handoff_checkpoint(source):
+    """Check required snapshot structure, terminal invariants and obvious leaks."""
+    errors = []
+    for section in HANDOFF_SECTIONS:
+        if len(re.findall(r"(?m)^## " + re.escape(section) + r"\s*$", source)) != 1:
+            errors.append("HANDOFF.md: missing/repeated section: " + section)
+    for label in HANDOFF_FIELDS:
+        matched = re.findall(
+            r"(?m)^-\s+\*\*" + re.escape(label) + r":\*\*[ \t]*(.*)$", source
+        )
+        if len(matched) != 1 or not matched[0].strip():
+            errors.append("HANDOFF.md: missing/repeated/empty field: " + label)
+    observed = re.search(r"(?m)^-\s+\*\*Observed at:\*\*[ \t]*(.*)$", source)
+    if observed and not re.search(r"\b20\d{2}-\d{2}-\d{2}\b", observed.group(1)):
+        errors.append("HANDOFF.md: dated evidence observation required")
+    next_action = re.findall(
+        r"(?m)^-\s+\*\*Next authorised (?:implementation )?action:\*\*[ \t]*(.*)$",
+        source,
+    )
+    if len(next_action) != 1 or not next_action[0].strip():
+        errors.append("HANDOFF.md: missing/repeated/empty next authorised action")
+    status = re.search(r"(?m)^-\s+\*\*Status:\*\*[ \t]*`?([a-z-]+)", source)
+    valid = {"active", "blocked", "paused", "awaiting-owner-review", "no-active-work"}
+    if not status or status.group(1) not in valid:
+        errors.append("HANDOFF.md: unknown checkpoint status")
+    elif status.group(1) == "no-active-work":
+        remaining = re.search(r"(?m)^-\s+\*\*Remaining in authorised scope:\*\*[ \t]*(.*)$", source)
+        if not remaining or not re.match(r"(?i)^None\b", remaining.group(1)):
+            errors.append("HANDOFF.md: terminal remaining work must be None")
+        if len(next_action) == 1 and not re.match(r"(?i)^None\b", next_action[0]):
+            errors.append("HANDOFF.md: terminal next authorised action must be None")
+        if re.search(
+            r"(?i)\b(?:pending owner merge|awaiting owner (?:review|merge)|"
+            r"feature-branch implementation pending|this PR (?:is )?"
+            r"(?:open|not merged|awaiting)|"
+            r"no merge has been performed under this work package)\b", source
+        ):
+            errors.append("HANDOFF.md: terminal carrying-PR status is transient")
+    if re.search(r"(?i)\[(?:TODO|replace with|insert here)\b", source):
+        errors.append("HANDOFF.md: incomplete placeholder")
+    for match in re.finditer(
+        r"(?im)\b(?:api[_-]?key|access[_-]?token|client[_-]?secret|"
+        r"password|private[_-]?key)\s*[:=]\s*(\S+)", source
+    ):
+        value = match.group(1).strip(chr(39) + chr(34) + chr(96)).lower()
+        if value not in {"none", "unknown", "redacted", "[redacted]", "<redacted>", "not"}:
+            errors.append("HANDOFF.md: possible credential assignment (value suppressed)")
+            break
+    if re.search(r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|AKIA[A-Z0-9]{16})\b", source):
+        errors.append("HANDOFF.md: possible credential marker (value suppressed)")
+    return errors
+
+
 def shared_helper(source):
     pattern = r"(?ms)^([ \t]*# AOS-SYNTHETIC-SHARED-BEGIN\n.*?^[ \t]*# AOS-SYNTHETIC-SHARED-END)[ \t]*$"
     parts = re.findall(pattern, source)
@@ -542,6 +610,10 @@ def main():
             errors.extend(check_copilot_instructions(path, source))
     if "skills/custom/handoff/SKILL.md" not in sources:
         errors.append("missing canonical handoff skill")
+    if "HANDOFF.md" not in sources:
+        errors.append("missing root HANDOFF.md checkpoint")
+    else:
+        errors.extend(check_handoff_checkpoint(sources["HANDOFF.md"]))
     entry = sources.get("core/operating-principles.md", "")
     errors.extend(check_themes(entry, inventory))
     fixture_path = ROOT / "tests/temporary-file-ownership.ps1"

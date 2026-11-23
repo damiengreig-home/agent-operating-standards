@@ -50,6 +50,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-GOV-026` | GOV, governance | Align AOS-authored Markdown delimiter/allowed-tools checks with valid formats and provide remote-repository-only dependency checks for selected vendored skills, without automatic selection expansion or approval |
 | `AOS-GOV-027` | GOV, governance | Preserve byte-for-byte imported softaworks snapshots across Windows/Linux Git checkouts using a narrowly scoped Git attribute, prove checkout fidelity with synthetic Windows-style Git tests, and revalidate PR #36 without weakening SHA-256 assurance |
 | `AOS-GOV-028` | GOV, governance | Establish separate persistence/explicit-request transfer contracts and configure Matt Pocock local Markdown tickets while preserving AOS authoritative records and later acceptance boundaries |
+| `AOS-OPS-029` | OPS, operator workflows | Implement no-extra-request agent-maintained root checkpoint guidance, scope and disclosure safeguards, focused source validation and representative in-task write-back distinct from provider-native acceptance |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. Any future work requires separate allocation and authority.
 
@@ -298,12 +299,12 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 
 ## Agent continuity and instruction simplification (2026-11-23)
 
-**Authority:** The owner approved the [continuity interfaces](DESIGN.md#continuity-contracts-aos-gov-028) and authorised **AOS-GOV-028 only**. The [decision register](DECISIONS.md) owns settled choices. Proposed IDs below are **not allocations**; only AOS-GOV-028 is entered in the repository-wide allocation table. Recheck sequence and concurrent work before allocating any later package.
+**Authority:** The owner approved the [continuity interfaces](DESIGN.md#continuity-contracts-aos-gov-028) and authorised AOS-GOV-028, then separately authorised bounded **AOS-OPS-029** implementation. [Decisions](DECISIONS.md) retain settled choices. Only IDs in the allocation table are allocated; 030–033 remain proposed and unauthorised. Recheck sequence and concurrent work before later allocation.
 
 | Step | Work package | Outcome and dependency | Execution authority |
 | --- | --- | --- | --- |
 | 1 | `AOS-GOV-028` | Record the two contracts, proof levels, negative cases and local Matt tracker/domain setup. | Bounded source change authorised; owner PR acceptance/merge separate |
-| 2 | `AOS-OPS-029` (proposed) | Improve existing persistence and prove actual no-request, authorised agent write-back; after 028. | Future, not authorised |
+| 2 | `AOS-OPS-029` | Strengthen existing persistence with bounded checks and an observed in-task agent write; depends on 028. | Owner-authorised source implementation, independent PR acceptance and merge reserved to owner |
 | 3 | `AOS-GOV-030` (proposed) | Build `custom/session-transfer` with separate versioned handover/handback; after 028. | Future, not authorised |
 | 4 | `AOS-GOV-031` (proposed) | Selective refactor with five endorsed guidance artefacts: engineering review, Windows operator commands, AWS CLI preflight, operator evidence, roadmap/artefact responsibilities. | Future, not authorised |
 | 5 | `AOS-QA-032` (proposed) | Integrated negative-case and truthful provider conformance of implemented 029–031. | Future, not authorised |
