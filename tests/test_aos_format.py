@@ -337,5 +337,55 @@ class IntegratedRoutingAndAnchorTests(unittest.TestCase):
         self.assertNotIn("scope-first-implementation-review", self.fragments(broken))
 
 
+    @staticmethod
+    def roadmap_allocation_errors(source):
+        """Require one canonical allocation table; do not allocate proposed 033."""
+        import re
+        marker = "## Work-package allocations\n"
+        if source.count(marker) != 1:
+            return ["canonical allocations heading"]
+        section = source.split(marker, 1)[1].split("\n## ", 1)[0]
+        rows = [line for line in section.splitlines() if line.startswith("| ")]
+        errors = []
+        if "| Identifier | Workstream | Intended outcome |" not in rows:
+            errors.append("canonical table format")
+        for code in (
+            "AOS-GOV-028", "AOS-OPS-029", "AOS-GOV-030",
+            "AOS-GOV-031", "AOS-QA-032", "AOS-GOV-033",
+        ):
+            matches = [row for row in rows if "`" + code + "`" in row]
+            if len(matches) != 1:
+                errors.append("canonical row " + code)
+        proposed = next((row for row in rows if "`AOS-GOV-033`" in row), "")
+        if "**Proposed:**" not in proposed or "(unallocated)" not in proposed:
+            errors.append("033 must remain explicitly proposed and unallocated")
+        if re.search(r"(?m)^\\| Step \\| Work package \\| Outcome and dependency \\|", source):
+            errors.append("duplicate workstream table")
+        return errors
+
+    def test_continuity_packages_use_canonical_roadmap_table(self):
+        roadmap = (self.root / "docs/ROADMAP.md").read_text(encoding="utf-8")
+        self.assertEqual(self.roadmap_allocation_errors(roadmap), [])
+        missing = roadmap.replace(
+            "| `AOS-QA-032` | QA, integrated assurance |",
+            "| `AOS-QA-999` | QA, integrated assurance |", 1,
+        )
+        self.assertIn("canonical row AOS-QA-032", self.roadmap_allocation_errors(missing))
+        unqualified = roadmap.replace(
+            "**Proposed:** `AOS-GOV-033` (unallocated)", "`AOS-GOV-033`", 1,
+        )
+        self.assertIn(
+            "033 must remain explicitly proposed and unallocated",
+            self.roadmap_allocation_errors(unqualified),
+        )
+        duplicate = roadmap.replace(
+            "**Delivery order and dependencies:**",
+            "| Step | Work package | Outcome and dependency | Execution authority |\n\n"
+            "**Delivery order and dependencies:**", 1,
+        )
+        self.assertIn("duplicate workstream table", self.roadmap_allocation_errors(duplicate))
+
+
+
 if __name__ == "__main__":
     unittest.main()
