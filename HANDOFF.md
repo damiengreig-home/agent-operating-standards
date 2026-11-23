@@ -23,11 +23,11 @@
 ## Completed and verified
 
 - **Delivered outcome:** Added separately versioned source templates and request-gated handover/handback procedure. The handover describes bounded proposed authority and next work; the handback describes actual verified results. Normal completion and checkpoint refresh remain separate. This describes the source-level capability, not an observed automatic runtime trigger.
-- **Validation and acceptance:** Source shape and negative fixture coverage are implemented in `scripts/validate.py` and `tests/test_aos_format.py`; exact revision, CI outcome, representative manual prompting and provider-native acceptance must be verified separately. No independent native skill discovery or guaranteed lifecycle result is claimed.
+- **Validation and acceptance:** The AOS-GOV-030 source and focused fixtures passed GitHub Actions [45105159890](https://github.com/damiengreig-home/agent-operating-standards/actions/runs/45105159890) with both `validate` (Windows, pinned PowerShell 7.7) and `test-selective-skills` (Linux) PASS on observed revision `ac970eb49ae83526bcef0abb4c0256cc46b6699c`, 2026-11-23. Subsequent changes require their own revision-specific checks. Representative native skill discovery, autonomous request gating and lifecycle hooks remain `Not verified`.
 
 ## Remaining work and dependencies
 
-- **Remaining in authorised scope:** None in the bounded source implementation; exact-revision validation is an external evidence gate to confirm independently.
+- **Remaining in authorised scope:** None in the bounded source implementation; independently verify the final revision's required CI before the owner integration decision.
 - **Blockers / waiting conditions:** No asserted provider-native acceptance; future provider assurance remains [proposed AOS-QA-032](docs/ROADMAP.md#agent-continuity-and-instruction-simplification-2026-11-23).
 - **Other roadmap work:** Proposed 031–033 packages require separate owner authorisation and allocation.
 - **Deferred work:** Provider-native discovery, negative behavioural confirmation and conditional imported softaworks retirement.
@@ -41,7 +41,7 @@
 ## Git, PR and acceptance state
 
 - **Working tree and branch visibility:** The owner's separate Windows worktree was not accessible; remote evidence requires fresh verification before new work.
-- **PR / CI / review:** Baseline AOS-OPS-029 [PR #41](https://github.com/damiengreig-home/agent-operating-standards/pull/41) merged at `f83fe0f7537c591d4ffc6687b0e4437c9a251ce6` on 2026-11-23. Verify any later revision, exact source tests and mutable PR/check/review state externally.
+- **PR / CI / review:** Baseline AOS-OPS-029 [PR #41](https://github.com/damiengreig-home/agent-operating-standards/pull/41) merged at `f83fe0f7537c591d4ffc6687b0e4437c9a251ce6` on 2026-11-23. AOS-GOV-030 source revision `ac970eb49ae83526bcef0abb4c0256cc46b6699c` had both required jobs PASS in workflow [45105159890](https://github.com/damiengreig-home/agent-operating-standards/actions/runs/45105159890). Reverify any later revision and mutable PR/review state externally.
 - **Merge / deployment:** No deployment is part of these skills. Integration or owner acceptance must be supported by the actual reviewed Git evidence, not this checkpoint.
 - **Evidence limitations:** Source reading and deterministic fixture checks do not establish agent invocation, independent reviewer participation, provider-native skill discovery or automatic lifecycle event enforcement.
 
