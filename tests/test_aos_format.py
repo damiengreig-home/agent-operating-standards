@@ -336,11 +336,9 @@ class IntegratedRoutingAndAnchorTests(unittest.TestCase):
         )
         self.assertNotIn("scope-first-implementation-review", self.fragments(broken))
 
-
     @staticmethod
     def roadmap_allocation_errors(source):
         """Require one canonical allocation table; do not allocate proposed 033."""
-        import re
         marker = "## Work-package allocations\n"
         if source.count(marker) != 1:
             return ["canonical allocations heading"]
@@ -359,7 +357,7 @@ class IntegratedRoutingAndAnchorTests(unittest.TestCase):
         proposed = next((row for row in rows if "`AOS-GOV-033`" in row), "")
         if "**Proposed:**" not in proposed or "(unallocated)" not in proposed:
             errors.append("033 must remain explicitly proposed and unallocated")
-        if re.search(r"(?m)^\\| Step \\| Work package \\| Outcome and dependency \\|", source):
+        if "| Step | Work package | Outcome and dependency | Execution authority |" in source:
             errors.append("duplicate workstream table")
         return errors
 
@@ -384,7 +382,6 @@ class IntegratedRoutingAndAnchorTests(unittest.TestCase):
             "**Delivery order and dependencies:**", 1,
         )
         self.assertIn("duplicate workstream table", self.roadmap_allocation_errors(duplicate))
-
 
 
 if __name__ == "__main__":
