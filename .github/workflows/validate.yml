@@ -62,7 +62,8 @@ jobs:
       - name: Manual run has no PR base/head assurance
         if: github.event_name == 'workflow_dispatch'
         shell: pwsh
-        run: Write-Output 'SKIP: manual dispatch has no event PR base/head; only source validation applies.'
+        run: |
+          Write-Output 'SKIP: manual dispatch has no event PR base/head; only source validation applies.'
       - name: Install pinned YAML validation parser
         shell: pwsh
         run: |
