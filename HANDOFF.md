@@ -1,57 +1,57 @@
 # Project handoff
 
-> Template version: 2.4
-> Source-controlled operational checkpoint, not a live PR dashboard, session-transfer prompt or grant of authority.
+> Template version: 2.5
+> One source-controlled operational checkpoint. This is not a live PR dashboard, transfer prompt or authority grant.
 
 ## Project context
 
-- **Purpose / current capabilities:** Provider-neutral AOS instructions with six mandatory and five task-triggered themes, risk-proportionate engineering assurance, PowerShell 7.7 operator safety, plain-English plus six-part reporting, and review-gated selected external skill snapshots.
-- **Architecture / operating model:** [Canonical entry](core/operating-principles.md), [product-aware coordination](core/prompting.md#product-aware-session-coordination), [canonical persistence skill](skills/custom/handoff/SKILL.md), and [AOS-GOV-028 continuity contracts](docs/DESIGN.md#continuity-contracts-aos-gov-028). Matt engineering skills use [local Markdown tickets](docs/agents/issue-tracker.md); [ROADMAP](docs/ROADMAP.md) remains the only repository-wide allocator. The separate proposed session-transfer skill does not yet exist.
-- **Current maturity / consequential constraints:** Historic Codex/Copilot theme-retrieval and manual resumption evidence does **not** prove no-request agent checkpoint write-back, native skill discovery or guaranteed lifecycle hooks. Selected softaworks snapshots are present as reviewed source; neither imported instructions nor native client behaviour carry independent execution authority. See [design and assurance](docs/DESIGN.md) for evidence boundaries.
-- **Source of context:** [Design](docs/DESIGN.md), [roadmap](docs/ROADMAP.md), [decisions](docs/DECISIONS.md), [changelog](docs/CHANGELOG.md).
+- **Purpose / current capabilities:** Provider-neutral AOS instructions: six mandatory and five task-triggered themes, proportionate engineering and security, PowerShell 7.7 guidance, owner reporting and review-gated external skills.
+- **Architecture / operating model:** [Canonical entry](core/operating-principles.md), [one persistence skill](skills/custom/handoff/SKILL.md), [approved continuity contract](docs/DESIGN.md#continuity-contracts-aos-gov-028), [roadmap](docs/ROADMAP.md) and [local ticket configuration](docs/agents/issue-tracker.md). Owner-requested session-transfer prompts remain a separate future activity.
+- **Current maturity / consequential constraints:** AOS-owned checkpoint guidance and source checks are being implemented. This in-task agent write-back does not establish independent native client discovery or a guaranteed hook; vendored softaworks material remains reference-only.
+- **Source of context:** [Design](docs/DESIGN.md), [decisions](docs/DECISIONS.md), [roadmap](docs/ROADMAP.md), [changelog](docs/CHANGELOG.md).
 
 ## Current execution state
 
 - **Repository:** `damiengreig-home/agent-operating-standards`
-- **Observed at:** 2026-11-23 (Australia/Perth); reverify mutable Git/PR facts.
-- **Branch / observed implementation baseline:** Remote `main` at `cd409ee868efedad4d6f326ed8ff3f6bbe0eb521` on 2026-11-23 before this increment; a **historical observation**, not a current HEAD claim.
-- **Current or last completed work package:** `AOS-GOV-028` | Establish continuity contracts and local Markdown Matt setup.
-- **Status:** `no-active-work` for the bounded source-definition increment, subject to correcting any evidenced source/CI defect; the owner's separate integration decision is not a resumption task.
-- **Last contributing agent/session:** ChatGPT Web through the connected GitHub repository interface.
-- **Scope and exclusions:** AOS-owned contracts, Matt tracker/domain configuration, canonical governance records and this checkpoint. No new session-transfer skill, persistence rewrite, refactor, vendor retirement, provider configuration, downstream write, protected merge or production action.
+- **Observed at:** 2026-11-23 (Australia/Perth); later mutable state requires re-verification.
+- **Branch / observed implementation revision:** `feature/aos-ops-029-agent-maintained-persistence` from historical verified remote `main@e48cc20339c49f65618ae54bf1bcad3746dbc16b` observed on 2026-11-23. This is not a current HEAD assertion.
+- **Current or last completed work package:** `AOS-OPS-029` | Agent-Maintained Repository Context Persistence.
+- **Status:** `active` during focused and revision-bound validation.
+- **Last contributing agent/session:** ChatGPT Web agent through the connected GitHub interface; handoff procedure read explicitly, not natively discovered.
+- **Scope and exclusions:** One AOS feature branch, owned handoff skill/template, existing validator/fixtures, entry pointer and governance/checkpoint records. No protected merge, vendor change, provider configuration, other repository or session-transfer implementation.
 
 ## Completed and verified
 
-- **Delivered outcome:** The source documents separate agent-maintained repository checkpoints from owner-requested versioned session prompts, specify distinct acceptance proof levels and negative cases, and distinguish later unauthorised packages. The Matt local ticket setup adds no parallel programme, decision or architectural authority.
-- **Validation and acceptance:** Consult exact-revision GitHub checks and PR metadata for recorded source validation. This checkpoint does not claim independent provider-native activation, actual unrequested write-back, owner acceptance, protected merge or deployment.
+- **Delivered outcome:** Added meaningful milestone/write-authority decision guidance and conservative checkpoint source checks; this root checkpoint is being maintained as part of substantive authorised implementation without a separate refresh request.
+- **Validation and acceptance:** Implementation changes are recorded in the current proposed revision. Full targeted and CI checks are **Not verified** at this active milestone. This observed write-back, once committed, proves this bounded ChatGPT Web/GitHub action only; independent native discovery and lifecycle guarantees remain **Not verified**.
 
 ## Remaining work and dependencies
 
-- **Remaining in authorised scope:** Only correction of evidence-based source or CI findings, if any.
-- **Blockers / waiting conditions:** Review the exact current GitHub revision and check outcomes before the owner's acceptance decision. There is no new mandatory native-provider test in 028.
-- **Other roadmap work:** Proposed `AOS-OPS-029`, `AOS-GOV-030`, `AOS-GOV-031`, `AOS-QA-032`, and `AOS-GOV-033` are future packages **not yet authorised or allocated**. Verify sequence and owner direction before beginning.
-- **Deferred work:** Observed no-request persistence, versioned transfer implementation, selective refactor, integrated provider conformance and conditional softaworks retirement.
+- **Remaining in authorised scope:** Complete focused tests and exact-revision CI, inspect full diff, resolve findings and update to merge-stable technical closure.
+- **Blockers / waiting conditions:** Focused and CI outcome not yet observed.
+- **Other roadmap work:** Proposed 030–033 packages remain without execution authority; see [sequence](docs/ROADMAP.md#agent-continuity-and-instruction-simplification-2026-11-23).
+- **Deferred work:** Broad cross-provider behavioural assurance under proposed 032; native skill discovery and lifecycle hooks are not asserted.
 
 ## Consequential decisions and authority
 
-- **Constraints and rationale affecting resumption:** [Decisions 60–62](docs/DECISIONS.md) endorse one AOS-owned root checkpoint, owner-request-only transfer, durable local tickets only when needed, and retirement after accepted replacement evidence.
-- **Owner questions / approvals:** No unresolved AOS-GOV-028 source-contract choice. The owner retains independent PR acceptance and merge authority.
-- **Current permission boundaries:** This checkpoint, the roadmap and skill availability grant no new Git, delegation, release or provider authority.
+- **Constraints and rationale affecting resumption:** [Decisions 60–62](docs/DECISIONS.md) preserve one root checkpoint, explicit-request session transfer and later conditional third-party retirement.
+- **Owner questions / approvals:** None for this bounded implementation; owner retains review and merge authority.
+- **Current permission boundaries:** Ordinary non-force AOS feature-branch source writes and one PR only; this file provides no additional permission.
 
 ## Git, PR and acceptance state
 
-- **Working tree and branch visibility:** Remote initial baseline checked; the owner's separate Windows checkout was not inspected by this client.
-- **PR / CI / review:** Verify live PR metadata and revision-bound check results; omit the carrying PR's temporary status from this durable checkpoint.
-- **Merge / deployment:** No deployment within this package. Do not infer integration from source text.
-- **Evidence limitations:** Static/source validation cannot demonstrate native discovery, hooks or observed agent-maintained write-back.
+- **Working tree and branch visibility:** Remote branch observed; the owner's separate Windows checkout was not accessible.
+- **PR / CI / review:** Live PR and exact-head CI **Not verified** at this intermediate checkpoint. Recheck live status before owner review; keep transient PR administration outside a terminal snapshot.
+- **Merge / deployment:** No deployment in scope; do not infer integration from source text.
+- **Evidence limitations:** Explicit source reading differs from independently observed native discovery; write evidence is the real feature-branch commit/diff, not a simulated provider hook.
 
 ## Resumption instructions
 
-- **Next authorised implementation action:** None after correcting any substantiated AOS-GOV-028 findings. Later work requires separate owner authorisation.
-- **Minimum verification:** Read [AGENTS.md](AGENTS.md), this checkpoint, [core entry](core/operating-principles.md) and mandatory themes, then reconcile live Git/PR/checks, the roadmap and exact permitted inventory.
-- **When to consult deeper sources:** [Continuity contracts](docs/DESIGN.md#continuity-contracts-aos-gov-028), [future sequence](docs/ROADMAP.md#agent-continuity-and-instruction-simplification-2026-11-23), [tracker](docs/agents/issue-tracker.md), [decisions](docs/DECISIONS.md).
-- **Session and model:** Recommend a new isolated bounded session for separately authorised future work; strong reasoning at High for contract decisions, Medium for settled source changes. No automatic handover prompt or dispatch.
-- **Closure condition if no active work:** The bounded source definition has its revision-bound checks reconciled and applicable findings corrected. Do not create an administrative merge-acknowledgement PR.
+- **Next authorised implementation action:** Complete focused AOS checkpoint fixtures, full `scripts/validate.py` checks via exact-head CI, diff review and terminal checkpoint reconciliation.
+- **Minimum verification:** Read [AGENTS.md](AGENTS.md), this checkpoint, canonical and mandatory themes; verify actual branch/revision, PR/checks, permitted diff and owner decisions.
+- **When to consult deeper sources:** [Continuity design](docs/DESIGN.md#continuity-contracts-aos-gov-028), [skill](skills/custom/handoff/SKILL.md), [roadmap](docs/ROADMAP.md), and [changelog](docs/CHANGELOG.md) as relevant.
+- **Session and model:** Continue this authorised child session through scoped technical closure. GPT-6 High for authority issues, Medium for bounded source corrections.
+- **Closure condition if no active work:** Real technical validation and diff review completed; no further authorised implementation action. No post-merge acknowledgement-only change.
 
 ## Execution checkpoints (optional, newest first)
 
@@ -63,4 +63,4 @@ None.
 - **ROADMAP:** [ROADMAP.md](docs/ROADMAP.md)
 - **DECISIONS:** [DECISIONS.md](docs/DECISIONS.md)
 - **CHANGELOG:** [CHANGELOG.md](docs/CHANGELOG.md)
-- **Design / specifications / evidence:** [DESIGN.md](docs/DESIGN.md), [handoff skill](skills/custom/handoff/SKILL.md), [template](skills/custom/handoff/references/HANDOFF.template.md), [Matt tracker](docs/agents/issue-tracker.md).
+- **Design / specifications / evidence:** [DESIGN.md](docs/DESIGN.md), [handoff skill](skills/custom/handoff/SKILL.md), [template](skills/custom/handoff/references/HANDOFF.template.md).

@@ -4,7 +4,7 @@ This repository defines the owner's generic operating expectations for AI develo
 
 Preserve the division between **user-generic rules** and **project-specific authority**. Do not copy project-specific standards or frameworks into the universal core simply because they are duplicated. Do not delete or weaken source-repository controls during discovery.
 
-At session start, read the project's current [HANDOFF.md](HANDOFF.md) when present and reconcile its execution claims against actual repository state before resuming. At substantive execution checkpoints, use the shared `skills/custom/handoff/` procedure when available to update project state within current authority; an absent handoff is not permission to create unrelated documentation work.
+At session start, read the project's current [HANDOFF.md](HANDOFF.md) when present and reconcile its execution claims against actual repository state before resuming. At substantive authorised execution checkpoints, use the shared `skills/custom/handoff/` procedure to refresh root `HANDOFF.md` **without a separate owner refresh request**, where the permitted file inventory allows it. Read-only work, frozen inventories excluding the checkpoint, trivial edits and unsafe or unknown consequential facts require report-and-skip, never an extra file or compensating PR. An absent handoff is not permission to create unrelated documentation work.
 
 Use the owner's agreed outcome-based autonomy for authorised changes, minimal sufficient validation, and concise exception-focused reporting.
 

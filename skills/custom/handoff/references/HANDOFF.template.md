@@ -1,8 +1,9 @@
 # Project handoff
 
-> Template version: 2.4
+> Template version: 2.5
 > Purpose: Context-rich, source-controlled **operational checkpoint** for initial resumption, not a substitute for authoritative design, roadmap, decisions, changelog or live verification.
-> Replace template guidance and example placeholders before committing.
+> Replace template guidance and example placeholders before committing. At a substantive authorised milestone, assess a refresh without another owner request; skip and report for read-only, excluded-file, unsafe or materially unverified conditions.
+> Before writing, check permission, dated live evidence, required sections/fields, local references, privacy, suspected secrets and merge stability. No text check proves native client loading or automatic lifecycle execution.
 > Terminal checkpoints must survive their own PR merge: retain historical evidence, not claims about live HEAD or the carrying PR's pending integration, including indirect wording such as 'feature-branch implementation pending owner merge'.
 
 ## Project context
@@ -25,7 +26,7 @@
 ## Completed and verified
 
 - **Delivered outcome:** `meaningful result(s), technically verified completion stage and sources; do not call the carrying PR owner accepted or merged before verification`
-- **Validation and acceptance:** `what was checked, accepted, merged or deployed, and what remains unverified`
+- **Validation and acceptance:** `dated command/check and revision-linked evidence, distinguishing source validation, agent write-back and separate provider-native observations; say Not verified when unavailable`
 
 ## Remaining work and dependencies
 

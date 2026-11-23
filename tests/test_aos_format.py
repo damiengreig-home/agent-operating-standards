@@ -57,5 +57,60 @@ class OwnedMarkdownAndSkillMetadataTests(unittest.TestCase):
         )))
 
 
+from validate import check_handoff_checkpoint
+
+
+class HandoffCheckpointContractTests(unittest.TestCase):
+    """Source and synthetic fixture checks, not agent or provider behaviour tests."""
+
+    @classmethod
+    def setUpClass(cls):
+        root = Path(__file__).resolve().parents[1]
+        cls.checkpoint = (root / "HANDOFF.md").read_text(encoding="utf-8")
+        cls.skill = (root / "skills/custom/handoff/SKILL.md").read_text(encoding="utf-8")
+
+    def test_real_checkpoint_complete(self):
+        self.assertEqual(check_handoff_checkpoint(self.checkpoint), [])
+
+    def test_missing_heading_and_field(self):
+        self.assertTrue(any("section" in x for x in check_handoff_checkpoint(
+            self.checkpoint.replace("## Project context", "## Removed context")
+        )))
+        line = next(x for x in self.checkpoint.splitlines() if x.startswith("- **Repository:**"))
+        self.assertTrue(any("field" in x for x in check_handoff_checkpoint(
+            self.checkpoint.replace(line, "- **Repository:**")
+        )))
+
+    def test_undated_observation_is_flagged(self):
+        line = next(x for x in self.checkpoint.splitlines() if x.startswith("- **Observed at:**"))
+        self.assertTrue(any("dated" in x for x in check_handoff_checkpoint(
+            self.checkpoint.replace(line, "- **Observed at:** current, not checked")
+        )))
+
+    def test_terminal_action_and_carrying_pr_violations(self):
+        active = self.checkpoint.replace("`active`", "`no-active-work`")
+        self.assertTrue(any("terminal" in x for x in check_handoff_checkpoint(active)))
+        remaining = next(x for x in active.splitlines() if x.startswith("- **Remaining in authorised scope:**"))
+        next_action = next(x for x in active.splitlines() if x.startswith("- **Next authorised implementation action:**"))
+        terminal = active.replace(remaining, "- **Remaining in authorised scope:** None in scope.")
+        terminal = terminal.replace(next_action, "- **Next authorised action:** None.")
+        self.assertEqual(check_handoff_checkpoint(terminal), [])
+        self.assertTrue(any("carrying-PR" in x for x in check_handoff_checkpoint(
+            terminal + "\nThis PR is open awaiting owner review.\n"
+        )))
+
+    def test_suspected_secret_is_flagged_without_value(self):
+        result = check_handoff_checkpoint(self.checkpoint + "\npassword: specimen_only_123456\n")
+        self.assertTrue(any("possible credential" in x for x in result))
+        self.assertNotIn("specimen_only_123456", str(result))
+
+    def test_source_defines_negative_authority_and_evidence_cases(self):
+        for phrase in ("read-only", "frozen inventories", "Trivial edits",
+                       "without a second owner instruction", "skip the write",
+                       "not native provider skill discovery"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, self.skill)
+
+
 if __name__ == "__main__":
     unittest.main()
