@@ -248,25 +248,25 @@ def check_handoff_checkpoint(source):
             errors.append("HANDOFF.md: missing/repeated section: " + section)
     for label in HANDOFF_FIELDS:
         matched = re.findall(
-            r"(?m)^-\s+\*\*" + re.escape(label) + r":\*\*\s*(.*)$", source
+            r"(?m)^-\s+\*\*" + re.escape(label) + r":\*\*[ \t]*(.*)$", source
         )
         if len(matched) != 1 or not matched[0].strip():
             errors.append("HANDOFF.md: missing/repeated/empty field: " + label)
-    observed = re.search(r"(?m)^-\s+\*\*Observed at:\*\*\s*(.*)$", source)
+    observed = re.search(r"(?m)^-\s+\*\*Observed at:\*\*[ \t]*(.*)$", source)
     if observed and not re.search(r"\b20\d{2}-\d{2}-\d{2}\b", observed.group(1)):
         errors.append("HANDOFF.md: dated evidence observation required")
     next_action = re.findall(
-        r"(?m)^-\s+\*\*Next authorised (?:implementation )?action:\*\*\s*(.*)$",
+        r"(?m)^-\s+\*\*Next authorised (?:implementation )?action:\*\*[ \t]*(.*)$",
         source,
     )
     if len(next_action) != 1 or not next_action[0].strip():
         errors.append("HANDOFF.md: missing/repeated/empty next authorised action")
-    status = re.search(r"(?m)^-\s+\*\*Status:\*\*\s*`?([a-z-]+)", source)
+    status = re.search(r"(?m)^-\s+\*\*Status:\*\*[ \t]*`?([a-z-]+)", source)
     valid = {"active", "blocked", "paused", "awaiting-owner-review", "no-active-work"}
     if not status or status.group(1) not in valid:
         errors.append("HANDOFF.md: unknown checkpoint status")
     elif status.group(1) == "no-active-work":
-        remaining = re.search(r"(?m)^-\s+\*\*Remaining in authorised scope:\*\*\s*(.*)$", source)
+        remaining = re.search(r"(?m)^-\s+\*\*Remaining in authorised scope:\*\*[ \t]*(.*)$", source)
         if not remaining or not re.match(r"(?i)^None\b", remaining.group(1)):
             errors.append("HANDOFF.md: terminal remaining work must be None")
         if len(next_action) == 1 and not re.match(r"(?i)^None\b", next_action[0]):
