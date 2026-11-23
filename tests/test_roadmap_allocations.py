@@ -52,6 +52,18 @@ class CanonicalRoadmapAllocationTests(unittest.TestCase):
         )
         self.assertEqual(check_roadmap_allocations(new), [])
 
+    def test_fenced_historical_examples_are_not_active_or_competing(self):
+        source = specimen() + (
+            "\n\x60\x60\x60markdown\n"
+            "## Work-package allocations\n"
+            "| Identifier | Workstream | Intended outcome |\n"
+            "| --- | --- | --- |\n"
+            "| \x60AOS-QA-004\x60 | QA, integrated assurance | Example only |\n"
+            "### AOS-QA-004 | Historical fenced example\n"
+            "\x60\x60\x60\n"
+        )
+        self.assertEqual(check_roadmap_allocations(source), [])
+
     def test_new_active_declaration_without_allocation_fails(self):
         self.assert_rejected(
             specimen() + "\n### AOS-QA-004 | New active work\n",
