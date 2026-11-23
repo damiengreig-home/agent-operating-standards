@@ -2,6 +2,8 @@
 
 **Current design:** AOS-GOV-024, GitHub Actions native daily schedule and on-demand manual execution. This supersedes the external Cloudflare change detector from AOS-GOV-023. Historical decisions and earlier implementation evidence remain recorded in [the decision register](DECISIONS.md).
 
+**Current source state (observed 23 November 2026):** Owner-merged [PR #48](https://github.com/damiengreig-home/agent-operating-standards/pull/48) removed imported `session-handoff` from the managed snapshot. The [manifest](../skills/softaworks/agent-toolkit/manifest.json) now selects **21 skills**. The original 22-skill [PR #36](https://github.com/damiengreig-home/agent-operating-standards/pull/36) is also merged. The live Environment variable, post-removal no-change sync and independent provider-native behaviour remain **NOT VERIFIED**.
+
 ## Purpose and trust boundary
 
 AOS imports only the owner-selected skills from [softaworks/agent-toolkit](https://github.com/softaworks/agent-toolkit) as inert, reviewable source under `skills/softaworks/agent-toolkit/<skill-name>/`, with `LICENSE`, a provenance README and a per-file SHA-256 manifest in the managed root. AOS-owned skills remain under `skills/custom/`.
@@ -23,29 +25,31 @@ AOS governance and owner authority take precedence over all upstream instruction
 | Managed branch | `automation/softaworks-skills-sync` (automation-only, force-with-lease guarded) |
 | PR policy | Exactly one active proposal as needed, **no automated approval or merge** |
 | Unchanged selection | Successful no-op with no PR |
-| First import | Since no managed snapshot is presently on AOS `main`, the first successful run should propose an initial snapshot PR |
+| Managed snapshot | Present on `main` at observed PR #48 merge; current selection has 21 skills. No first import is pending. |
 
 GitHub schedules run from the default branch and may be delayed or dropped during high load. Use the manual trigger for acceptance or recovery. Editing the Environment selection does **not** itself trigger a run; use **Run workflow** to apply a new selection.
 
 ### GitHub Environment setup
 
-Create `external-skills-sync` under **AOS → Settings → Environments** and populate `SOFTAWORKS_SKILLS` with the 22 approved skill slugs below. Store `AOS_SKILLS_SYNC_TOKEN` as an **Environment secret**, never a variable or source file. The owner's 22-skill selection and presence of the GitHub Environment/secret were shown in the 22 November 2026 external evidence; this documentation does not independently read secret values or establish their validity/expiry.
+Use GitHub Environment `external-skills-sync` under **AOS → Settings → Environments** with `SOFTAWORKS_SKILLS` matching the **current managed 21-skill selection** below. Store `AOS_SKILLS_SYNC_TOKEN` as an **Environment secret**, never a variable or source file. The owner's initial 22-skill selection and Environment/secret presence were evidenced on 22 November 2026; no current live variable readback or secret validity/expiry check is established by this document.
 
 Keep main protected and merging owner-controlled. Use a scoped, renewable fine-grained token for the existing workflow: **Contents: read/write**, **Pull requests: read/write**. The token must be able to create a branch and PR; it is not an auto-approval credential. **If the PAT belongs to the owner, GitHub will not allow that same identity to approve its own PR review.** An independent app identity would be needed for formal owner approval of bot-authored PRs, or use a separately reviewed manual acceptance/merge path consistent with branch rules. This identity consequence is not resolved by changing the schedule.
 
-### Owner-approved skill selection (22 skills, 2026-11-22)
+### Current managed skill selection (21 skills, observed 2026-11-23)
 
-The initial Environment variable `SOFTAWORKS_SKILLS` value is:
+The following is the checked-in manifest selection and **recommended current Environment value**, not a verified readback of `SOFTAWORKS_SKILLS`:
 
 ```text
-agent-md-refactor,c4-architecture,commit-work,crafting-effective-readmes,daily-meeting-update,database-schema-designer,difficult-workplace-conversations,draw-io,excalidraw,feedback-mastery,game-changing-features,humanizer,lesson-learned,mermaid-diagrams,naming-analyzer,professional-communication,qa-test-planner,reducing-entropy,requirements-clarity,session-handoff,skill-judge,writing-clearly-and-concisely
+agent-md-refactor,c4-architecture,commit-work,crafting-effective-readmes,daily-meeting-update,database-schema-designer,difficult-workplace-conversations,draw-io,excalidraw,feedback-mastery,game-changing-features,humanizer,lesson-learned,mermaid-diagrams,naming-analyzer,professional-communication,qa-test-planner,reducing-entropy,requirements-clarity,skill-judge,writing-clearly-and-concisely
 ```
 
-All slugs were verified against the upstream directory on 22 November 2026. The GitHub Environment variable remains the **runtime source of truth**; this record does not automatically set or revalidate it. The existing one-paste setup procedure is retained below for reproducibility.
+The 21 slugs match the managed manifest at observed `main@9e339b1735622959dda486068c329c35d520f744`. The Environment variable remains the **runtime source of truth** for synchronisation and must be verified independently before claiming current operational acceptance.
+
+**Historical provenance, 22 November 2026:** The original owner-approved selection contained **22 skills**, including `session-handoff`, and produced the initial merged PR #36. It remains recorded in Git history and decisions, **not** as a current executable provisioning value. Owner-merged PR #48 subsequently removed the imported skill from the managed snapshot.
 
 ### One-paste owner provisioning (PowerShell 7.7 and GitHub CLI)
 
-This **owner-executed**, single-block command creates the GitHub Environment if missing, then populates its sole required Environment variable. It sets the approved 22-skill selection shown above and verifies every slug against the upstream inventory. It preserves existing Environment protection rules and does not create a secret, deploy the watcher, merge the PR or execute imported skills. Authenticate the GitHub CLI (`gh`) with sufficient repository rights first.
+This **owner-executed** single-block command sets the current **21-skill** Environment selection. It requires a clean, safely fast-forwarded local `main`, checks the array against the checked-in manifest and verifies the upstream inventory. It preserves existing Environment protection rules and does not create a secret, dispatch a sync, merge a PR or execute imported skills. **Running this block mutates the Environment variable; this documentation change does not.** Authenticate `gh` with sufficient repository rights first.
 
 ```powershell
 & {
@@ -53,13 +57,20 @@ This **owner-executed**, single-block command creates the GitHub Environment if 
     $ErrorActionPreference = 'Stop'
     $repo = 'damiengreig-home/agent-operating-standards'
     $environment = 'external-skills-sync'
-    if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
-        throw 'GitHub CLI (gh) is required.'
-    }
+    if (-not (Get-Command gh -ErrorAction SilentlyContinue)) { throw 'GitHub CLI (gh) is required.' }
+    if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw 'Git is required.' }
+    $branch = & git branch --show-current
+    if ($LASTEXITCODE -ne 0 -or $branch -cne 'main') { throw 'Use the local main branch.' }
+    $dirty = @(& git status --porcelain --untracked-files=normal)
+    if ($LASTEXITCODE -ne 0 -or $dirty.Count -gt 0) { throw 'The worktree must be clean; local work will not be discarded.' }
+    & git fetch --no-tags origin main
+    if ($LASTEXITCODE -ne 0) { throw 'Git fetch failed.' }
+    & git merge --ff-only origin/main
+    if ($LASTEXITCODE -ne 0) { throw 'Safe fast-forward failed.' }
     & gh auth status --hostname github.com
     if ($LASTEXITCODE -ne 0) { throw 'GitHub CLI authentication is required.' }
 
-    # Exact owner-approved selection, 2026-11-22.
+    # Current managed selection, verified against refreshed main before provisioning.
     $skills = @(
         'agent-md-refactor',
         'c4-architecture',
@@ -80,7 +91,6 @@ This **owner-executed**, single-block command creates the GitHub Environment if 
         'qa-test-planner',
         'reducing-entropy',
         'requirements-clarity',
-        'session-handoff',
         'skill-judge',
         'writing-clearly-and-concisely'
     )
@@ -89,6 +99,13 @@ This **owner-executed**, single-block command creates the GitHub Environment if 
     }).Count -gt 0) { throw 'Invalid or empty skill selection.' }
     if (@($skills | Select-Object -Unique).Count -ne $skills.Count) {
         throw 'Duplicate skill names are not allowed.'
+    }
+
+    $manifest = Get-Content -Raw -LiteralPath 'skills/softaworks/agent-toolkit/manifest.json' | ConvertFrom-Json
+    $managed = @($manifest.selected_skills)
+    if ($managed.Count -ne 21 -or $managed -ccontains 'session-handoff' -or
+        @(Compare-Object -ReferenceObject $managed -DifferenceObject $skills).Count -gt 0) {
+        throw 'The provisioned skill list differs from the managed manifest.'
     }
 
     $available = @(& gh api 'repos/softaworks/agent-toolkit/contents/skills' --jq '.[] | select(.type == "dir") | .name')
@@ -130,9 +147,9 @@ The source-preserving remedy is the **root-owned** `.gitattributes` rule:
 skills/softaworks/agent-toolkit/** -text
 ```
 
-Git interprets `-text` as **do not perform end-of-line conversion on checkin or checkout** for the scoped paths. This applies to managed root files such as `LICENSE`, all 22 selected skill trees, manifests and the dependency report; it does not alter `skills/custom/` or other AOS-owned files. The raw-byte SHA-256 validator remains strict. The accompanying Windows validation fixture proves preserved checkout bytes with a Windows-style Git configuration and confirms the AOS-owned file remains subject to normal text handling.
+Git interprets `-text` as **do not perform end-of-line conversion on checkin or checkout** for the scoped paths. This applies to managed root files such as `LICENSE`, all selected skill trees (22 at the initial import; 21 now), manifests and the dependency report; it does not alter `skills/custom/` or other AOS-owned files. The raw-byte SHA-256 validator remains strict. The accompanying Windows validation fixture proves preserved checkout bytes with a Windows-style Git configuration and confirms the AOS-owned file remains subject to normal text handling.
 
-**Acceptance:** Owner reviews and merges the corrective PR after its tests pass; then manually reruns **Actions → Propose selective softaworks skill updates → Run workflow → main** so existing PR #36 refreshes against the protected base. Verify both checks on PR #36 PASS, especially the real Windows vendor hash check. The source/manifest is not adjusted merely to silence an error. Owner still reviews the imported instructions and dependency report before approving/merging. Only after a later no-change acceptance should the obsolete Cloudflare watcher be retired.
+**Historical 2026-11-22 acceptance procedure (superseded):** The original remedy required owner review of Windows fidelity and imported content, refreshing PR #36 and merging only on passing checks. PR #36 is now merged. A later **post-PR-#48 no-change synchronisation** remains NOT VERIFIED and is not established by these earlier instructions.
 
 ## Upstream-only dependency audit (AOS-GOV-026)
 
@@ -144,7 +161,7 @@ For example, the seven translation links in the imported `crafting-effective-rea
 
 **Limitations:** This is deterministic reference-closure assurance, not a complete runtime dependency analysis. Dependencies declared implicitly in prose, dynamically constructed paths, package manifests or code may require further human or tool-specific review. Files absent upstream cannot be integrated by a remote-repository-only check. None of the results alone establishes native agent compatibility, permission safety or trustworthiness.
 
-**Acceptance:** After merging AOS-GOV-026, run the GitHub native sync manually. It should update **existing PR #36** with the dependency report, or fail clearly if it detects an existing same-repository dependency outside the approved 22 skills. Require both PR checks to pass and inspect findings before approving the import.
+**Historical 2026-11-22 acceptance procedure (superseded):** The original 22-skill import plan required refreshing PR #36, reviewing its dependency audit and checking both jobs before approval. PR #36 is now merged; no post-removal 21-skill no-change sync is established by that historical evidence.
 
 ## Imported snapshot validation and review gates
 
@@ -159,9 +176,11 @@ The first GitHub-native manual synchronisation succeeded in creating [PR #36](ht
 
 **This is an integrity/structural compatibility check, not approval of external instructions.** Examine the actual imported code, shell helpers, transitive instructions, missing references, licensing and permissions during PR review. An untrusted skill never grants execution authority.
 
-**Post-fix recovery:** After reviewing and merging the AOS-GOV-025 validator PR, run **Actions → Propose selective softaworks skill updates → Run workflow → main** again. The managed automation branch will refresh the **existing PR #36** against the new `main`. Require both CI jobs to pass and review all 22 imported skills before accepting/merging PR #36. Then rerun the job to confirm a no-change result. Cloudflare retirement stays gated by these acceptance checks.
+**Historical 2026-11-22 recovery plan (superseded):** The first-import plan called for refreshing PR #36, reviewing its 22 imported skills and running again for a no-change result. PR #36 is merged. A **post-PR-#48** no-change run and Cloudflare resource status are separately unverified.
 
-## Post-merge operator acceptance: required sequence
+## Historical first-import operator acceptance sequence (2026-11-22)
+
+The steps below document the original 22-skill first-import plan, **not** a current instruction to create or merge the already-merged PR #36. Current managed source removal is observed at PR #48; any subsequent no-change sync requires fresh evidence.
 
 1. **Review and merge AOS-GOV-024 PR as owner**, only after all required source/CI checks pass. The new `workflow_dispatch` appears on GitHub's default branch after merge. Do not test the old Cloudflare dispatcher as if it were the new workflow.
 2. Go to **AOS → Actions → Propose selective softaworks skill updates → Run workflow**, select `main`, and run once. Record the workflow run URL and exact main/source SHAs.
@@ -173,9 +192,9 @@ The first GitHub-native manual synchronisation succeeded in creating [PR #36](ht
 
 **Failure handling:** If the selected import fails validation, resolve the failing input or workflow under a separately authorised AOS PR; do not bypass the review/merge boundary. If a daily schedule is missed, invoke the same workflow manually. Monitor token expiry, failed runs and empty scheduled-run history.
 
-## Cloudflare watcher retirement (owner-executed, after acceptance)
+## Historical Cloudflare watcher retirement checklist (2026-11-22)
 
-The previous change detector was created through the Cloudflare dashboard, not by the AOS workflow. GitHub repository source changes **cannot delete Cloudflare resources**. The owner must retire them deliberately after the GitHub-native workflow is proven.
+The following records a former owner-controlled transition checklist, **not** a current deletion directive or evidence that Cloudflare resources still exist. GitHub repository changes cannot delete Cloudflare resources. Verify any live resources and obtain separate authority before action.
 
 1. **Immediately remove the temporary every-minute Cron Trigger** (`* * * * *`) if still present. Navigate to Cloudflare **Compute → Workers & Pages → aos-softaworks-skill-watcher → Settings → Trigger events** and delete the every-minute entry; do not confuse it with the daily trigger.
 2. **After the AOS-GOV-024 merge, disable/remove the remaining Cloudflare daily Cron Trigger** (`0 0 * * *`) on the same page. With the dispatch listener removed from AOS, extra Cloudflare dispatches would no longer lead to import proposals. Allow for Cloudflare's schedule-change propagation.
@@ -183,7 +202,7 @@ The previous change detector was created through the Cloudflare dashboard, not b
 4. Delete the old Cloudflare Worker `aos-softaworks-skill-watcher` via **Workers & Pages → Worker → Settings → Danger zone → Delete Worker**. This removes its runtime and stored Worker-specific secret `GITHUB_DISPATCH_TOKEN`; do not delete any other Workers or Sites.
 5. Delete only the dedicated KV namespace `aos-softaworks-sync-state` under **Storage & databases → Workers KV**, after confirming there are no other consumers. This removes the upstream SHA checkpoint; it is not needed by GitHub-native scheduling.
 6. In **GitHub user settings → Developer settings → Personal access tokens**, **revoke only the PAT created specifically for Cloudflare's `GITHUB_DISPATCH_TOKEN`**. Do **not** revoke `AOS_SKILLS_SYNC_TOKEN`, which the GitHub Action still requires. Record token revocation without recording its value.
-7. Verify only the scheduled GitHub Action remains and that the Cloudflare watcher, Cron triggers, KV namespace and dispatch token are retired. Keep the AOS Environment, its 22-skill variable, the AOS Actions secret and the managed import source.
+7. Verify only the scheduled GitHub Action remains and that the Cloudflare watcher, Cron triggers, KV namespace and dispatch token are retired. Keep the AOS Environment, verify its variable against the then-current managed manifest (21 skills at the PR #48 snapshot), and retain the AOS Actions secret and managed import source.
 
 **Retirement authority:** These are human-controlled infrastructure and credential changes, not actions granted to this repository implementation. If any Cloudflare resource is shared, stop and assess its consumers before deletion.
 
@@ -191,4 +210,4 @@ The previous change detector was created through the Cloudflare dashboard, not b
 
 GitHub-native scheduling is eventual, not a guarantee that every upstream commit is observed. This design compares the latest selected content once per run, which is sufficient for keeping the merged AOS snapshot current, but does not produce an individual proposal for every intermediate upstream commit.
 
-Offline tests and PR CI verify syntax/fixture-level behaviour; only a real default-branch manual action can establish end-to-end access to the configured Environment, upstream fetch, managed-branch push and PR creation. No provider-specific automatic skill discovery, execution or downstream installation is implied.
+Offline tests and PR CI verify syntax/fixture-level behaviour; only attributable default-branch execution can establish end-to-end access to the configured Environment, upstream fetch, managed-branch push and PR creation. The current Environment selection, **post-removal no-change** sync and independent native skill discovery are NOT VERIFIED. No automatic skill execution, lifecycle enforcement or downstream installation is implied.

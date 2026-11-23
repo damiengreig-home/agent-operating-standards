@@ -82,7 +82,9 @@ The operating instruction and handoff contracts remain Markdown-defined; AOS-OPS
 
 Later conformance must exercise: read-only tasks leave `HANDOFF.md` unchanged; excluded-path packages preserve their inventory; normal completion creates no unsolicited transfer; an owner-requested handover does not dispatch; and a valid source checkpoint is not described as automatic native invocation. Report source validation, representative agent behaviour, native discovery and lifecycle evidence separately with revision and environment.
 
-**Conditional retirement, not now:** Retain the selected softaworks `session-handoff` until AOS-owned persistence and transfer replacements have suitable source and representative/provider behavioural acceptance. Then recommend owner-approved removal of its slug from the `SOFTAWORKS_SKILLS` selection, using the existing reviewed import/sync, source dependency and hash checks, CI and owner merge. Do not manually delete vendor files or change selection in AOS-GOV-028.
+**Conditional retirement, not now (AOS-GOV-028 design at approval, 2026-11-23):** Retain the selected softaworks `session-handoff` until AOS-owned persistence and transfer replacements have suitable source and representative/provider behavioural acceptance. Then recommend owner-approved removal of its slug from the `SOFTAWORKS_SKILLS` selection, using the existing reviewed import/sync, source dependency and hash checks, CI and owner merge. Do not manually delete vendor files or change selection in AOS-GOV-028.
+
+**Later state, 23 November 2026 (AOS-GOV-036):** Owner-merged PR #48 removed imported `session-handoff` from the managed repository snapshot, leaving 21 selected skills. This updates only repository-source retirement state, **not** the original conditional design rationale, live Environment readback, later no-change synchronisation, independent native-client discovery, targeted Codex checkpoint-fidelity retest or guaranteed lifecycle enforcement. See [current operator guidance](SOFTAWORKS-SKILLS-SYNC.md).
 
 The [roadmap sequence](ROADMAP.md#agent-continuity-and-instruction-simplification-2026-11-23) labels all later packages unauthorised.
 
