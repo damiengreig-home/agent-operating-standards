@@ -177,7 +177,7 @@ class SessionTransferSourceContractTests(unittest.TestCase):
         for phrase in (
             "No request, no transfer", "ordinary task completion",
             "checkpoint", "do not create a child", "does **not** count as an explicit owner request",
-            "No transfer", "never edits it", "native provider discovery",
+            "No transfer", "never edits it", "independent native skill discovery",
             "Do not chain children", "read-only",
         ):
             with self.subTest(phrase=phrase):
