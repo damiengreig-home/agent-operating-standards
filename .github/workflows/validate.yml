@@ -23,6 +23,47 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate exact PR base-to-head whitespace
+        if: github.event_name == 'pull_request'
+        shell: pwsh
+        env:
+          AOS_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          AOS_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          AOS_PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $false
+          foreach ($sha in @($env:AOS_PR_BASE_SHA, $env:AOS_PR_HEAD_SHA)) {
+            if ($sha -cnotmatch '^[a-f0-9]{40}$') { throw 'Invalid event PR base/head SHA.' }
+          }
+          if ($env:AOS_PR_NUMBER -notmatch '^[1-9][0-9]*$') { throw 'Invalid event PR number.' }
+          & git fetch --no-tags origin "refs/pull/$env:AOS_PR_NUMBER/head"
+          if ($LASTEXITCODE -ne 0) { throw 'Failed to fetch PR head ref.' }
+          foreach ($sha in @($env:AOS_PR_BASE_SHA, $env:AOS_PR_HEAD_SHA)) {
+            & git cat-file -e "$sha^{commit}" 2>$null
+            if ($LASTEXITCODE -ne 0) {
+              & git fetch --no-tags origin $sha
+              if ($LASTEXITCODE -ne 0) { throw "Cannot fetch exact PR event commit $sha." }
+              & git cat-file -e "$sha^{commit}" 2>$null
+              if ($LASTEXITCODE -ne 0) { throw "Exact PR event commit missing: $sha." }
+            }
+          }
+          $common = & git merge-base $env:AOS_PR_BASE_SHA $env:AOS_PR_HEAD_SHA
+          if ($LASTEXITCODE -ne 0 -or $common -cnotmatch '^[a-f0-9]{40}$') {
+            throw 'PR base/head history missing or no verifiable merge base.'
+          }
+          Write-Output "Checking exact PR base $env:AOS_PR_BASE_SHA and head $env:AOS_PR_HEAD_SHA (merge base $common)."
+          & git diff --check "$env:AOS_PR_BASE_SHA...$env:AOS_PR_HEAD_SHA"
+          $diffCode = $LASTEXITCODE
+          if ($diffCode -ne 0) { throw "Native exact PR diff whitespace check failed (exit $diffCode)." }
+          Write-Output 'PASS: native git diff --check on exact PR event base...head.'
+      - name: Manual run has no PR base/head assurance
+        if: github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        run: |
+          Write-Output 'SKIP: manual dispatch has no event PR base/head; only source validation applies.'
       - name: Install pinned YAML validation parser
         shell: pwsh
         run: |
@@ -59,6 +100,9 @@ jobs:
       - name: Validate AOS GFM and tool metadata fixtures
         shell: pwsh
         run: python -m unittest discover -s tests -p test_aos_format.py -v
+      - name: Validate canonical allocations and native diff fixtures
+        shell: pwsh
+        run: python -m unittest discover -s tests -p test_roadmap_allocations.py -v
       - name: Validate repository-scoped skill dependencies
         shell: pwsh
         run: python -m unittest discover -s tests -p test_skill_dependencies.py -v

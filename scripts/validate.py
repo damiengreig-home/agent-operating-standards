@@ -364,6 +364,163 @@ def check_session_transfer_contract(sources):
     return errors
 
 
+
+# AOS-specific allocator contract. Markdown prose is not an allocation.
+PACKAGE_ID = re.compile(r"^AOS-([A-Z]{2,4})-(\d{3,})$")
+ACTIVE_PACKAGE = re.compile(r"^#{2,6}\s+(AOS-[A-Z]{2,4}-\d{3,})\s+\|")
+ALLOCATIONS_HEADING = "## Work-package allocations"
+ALLOCATIONS_HEADER = ("Identifier", "Workstream", "Intended outcome")
+
+
+def _roadmap_cells(line):
+    """Read ordinary unescaped pipe cells; do not parse arbitrary Markdown."""
+    line = line.strip()
+    if not line.startswith("|") or not line.endswith("|"):
+        return None
+    return tuple(cell.strip() for cell in line[1:-1].split("|"))
+
+
+def _is_allocator_header(cells):
+    """Recognise competing allocation registers, not mapping/detail tables."""
+    if not cells:
+        return False
+    labels = tuple(re.sub(r"[*\x60]", "", cell).strip().casefold() for cell in cells)
+    if labels[0] == "identifier" and (
+        "workstream" in labels or any("outcome" in label for label in labels)
+    ):
+        return True
+    return ("work package" in labels and
+            any("outcome" in label or "execution authority" in label
+                for label in labels))
+
+
+def check_roadmap_allocations(source):
+    """Validate AOS's established allocator and explicitly active headings.
+
+    Detailed workstream headings are declarations. Narrative/historical package
+    mentions and reference/mapping tables do not allocate IDs. An expressly
+    proposed row reserves no active package or implementation authority.
+    """
+    path = "docs/ROADMAP.md"
+    lines = source.splitlines()
+    # Markdown code examples are not active allocations or competing tables.
+    # Preserve line numbers for diagnostics while excluding fenced contents.
+    visible = list(lines)
+    opened = None
+    for index, line in enumerate(lines):
+        fence = FENCE.match(line)
+        if opened is None and fence:
+            opened = fence[1]
+            visible[index] = ""
+        elif opened is not None:
+            visible[index] = ""
+            if (fence and fence[1][0] == opened[0]
+                    and len(fence[1]) >= len(opened) and not fence[2].strip()):
+                opened = None
+    lines = visible
+    errors = []
+    headings = [i for i, line in enumerate(lines)
+                if line.strip() == ALLOCATIONS_HEADING]
+    if len(headings) != 1:
+        return [f"{path}: expected exactly one {ALLOCATIONS_HEADING} heading"]
+    start = headings[0]
+    end = next((i for i in range(start + 1, len(lines))
+                if lines[i].startswith("## ")), len(lines))
+    headers = [i for i in range(start + 1, end)
+               if _roadmap_cells(lines[i]) == ALLOCATIONS_HEADER]
+    if len(headers) != 1:
+        errors.append(f"{path}:{start + 1}: expected exactly one canonical allocation table")
+        return errors
+    header = headers[0]
+    if header + 1 >= end or not DELIMITER.fullmatch(lines[header + 1]):
+        errors.append(f"{path}:{header + 1}: missing allocation table delimiter")
+        return errors
+    allocated = {}
+    proposed = {}
+    last_allocated = 0
+    seen_proposed = False
+    table_end = header + 2
+    while table_end < end and _roadmap_cells(lines[table_end]) is not None:
+        cells = _roadmap_cells(lines[table_end])
+        line_number = table_end + 1
+        if len(cells) != 3:
+            errors.append(f"{path}:{line_number}: allocation row must have three cells")
+            table_end += 1
+            continue
+        label, workstream, outcome = cells
+        is_proposed = label.startswith("**Proposed:**")
+        if is_proposed:
+            label = label[len("**Proposed:**"):].strip()
+        marked_unallocated = label.endswith("(unallocated)")
+        if marked_unallocated:
+            label = label[:-len("(unallocated)")].strip()
+        if not label.startswith(chr(96)) or not label.endswith(chr(96)):
+            errors.append(f"{path}:{line_number}: malformed allocation identifier cell")
+            table_end += 1
+            continue
+        identifier = label[1:-1]
+        match = PACKAGE_ID.fullmatch(identifier)
+        if not match:
+            errors.append(f"{path}:{line_number}: invalid package identifier {identifier}")
+            table_end += 1
+            continue
+        stream, sequence = match.group(1), int(match.group(2))
+        stream_label = re.match(r"^([A-Z]{2,4})(?:\s*,|\s*$)", workstream)
+        if not stream_label or stream_label.group(1) != stream:
+            errors.append(f"{path}:{line_number}: {identifier} workstream mismatch")
+        if not outcome:
+            errors.append(f"{path}:{line_number}: {identifier} missing intended outcome")
+        if is_proposed != marked_unallocated:
+            errors.append(f"{path}:{line_number}: {identifier} proposal requires both Proposed and (unallocated)")
+        if identifier in allocated or identifier in proposed:
+            errors.append(f"{path}:{line_number}: duplicate allocation identifier {identifier}")
+        elif is_proposed:
+            seen_proposed = True
+            proposed[identifier] = line_number
+            if sequence <= last_allocated:
+                errors.append(f"{path}:{line_number}: proposed {identifier} reuses allocated sequence")
+        else:
+            allocated[identifier] = line_number
+            if seen_proposed:
+                errors.append(f"{path}:{line_number}: allocated {identifier} follows proposed candidate")
+            if sequence != last_allocated + 1:
+                errors.append(f"{path}:{line_number}: allocation sequence expected {last_allocated + 1:03d}, got {identifier}")
+            last_allocated = sequence
+        table_end += 1
+    if not allocated:
+        errors.append(f"{path}:{header + 1}: canonical allocation table has no allocated packages")
+
+    # Reject other allocator headers and rows structurally resembling misplaced
+    # allocation entries. Specialist mapping tables and prose are not allocators.
+    for index, line in enumerate(lines):
+        if header <= index < table_end:
+            continue
+        cells = _roadmap_cells(line)
+        if cells is None:
+            continue
+        if _is_allocator_header(cells):
+            errors.append(f"{path}:{index + 1}: competing allocation table")
+        if (len(cells) >= 3 and
+                PACKAGE_ID.fullmatch(cells[0].strip(chr(96))) and
+                re.match(r"^[A-Z]{2,4}(?:\s*,|\s*$)", cells[1])):
+            errors.append(f"{path}:{index + 1}: misplaced allocation row outside canonical table")
+
+    declared = {}
+    for index, line in enumerate(lines):
+        match = ACTIVE_PACKAGE.match(line)
+        if not match:
+            continue
+        identifier = match.group(1)
+        if identifier in declared:
+            errors.append(f"{path}:{index + 1}: repeated active package heading {identifier}")
+        declared[identifier] = index + 1
+        if identifier in proposed:
+            errors.append(f"{path}:{index + 1}: proposed/unallocated {identifier} has active heading")
+        elif identifier not in allocated:
+            errors.append(f"{path}:{index + 1}: active package {identifier} missing canonical allocation")
+    return errors
+
+
 def shared_helper(source):
     pattern = r"(?ms)^([ \t]*# AOS-SYNTHETIC-SHARED-BEGIN\n.*?^[ \t]*# AOS-SYNTHETIC-SHARED-END)[ \t]*$"
     parts = re.findall(pattern, source)
@@ -682,6 +839,7 @@ def main():
     if "skills/custom/handoff/SKILL.md" not in sources:
         errors.append("missing canonical handoff skill")
     errors.extend(check_session_transfer_contract(sources))
+    errors.extend(check_roadmap_allocations(sources.get("docs/ROADMAP.md", "")))
     if "HANDOFF.md" not in sources:
         errors.append("missing root HANDOFF.md checkpoint")
     else:
