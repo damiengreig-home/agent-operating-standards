@@ -29,7 +29,7 @@
 
 ## Remaining work and dependencies
 
-- **Remaining in authorised scope:** No further planned source change; verify actual exact-head CI and report any failures separately.
+- **Remaining in authorised scope:** None in the bounded source correction. Exact-head CI and native runtime evidence are separate validation gates.
 - **Blockers / waiting conditions:** No source-level defect was demonstrated. A current read-only Environment value, a genuinely post-PR-#48 sync result, a post-PR-#47 independent Codex fidelity comparison and native transfer/discovery evidence remain **NOT VERIFIED**, not FAIL or implied PASS.
 - **Other roadmap work:** [AOS-GOV-033](docs/ROADMAP.md#work-package-allocations) records the conditional retirement, now source-integrated by owner-merged PR #48. [AOS-QA-037](docs/ROADMAP.md#aos-qa-037--post-retirement-operational-and-provider-acceptance) qualifies that outcome; unverified native/operational gates require distinct owner-authorised evidence.
 - **Deferred work:** Native skill discovery, lifecycle-hook guarantees, live Environment selection review and downstream adoption remain unverified or separately gated.
@@ -49,7 +49,7 @@
 
 ## Resumption instructions
 
-- **Next authorised action:** None beyond checking revision-specific validation for the compatibility correction. Owner-controlled PR review, current read-only Environment observation, subsequent sync acceptance and fresh-client write-capable verification are separate owner actions or authority gates.
+- **Next authorised action:** None for the bounded source correction. Verify revision-specific CI before owner integration; current Environment observation, subsequent sync acceptance and fresh-client write-capable verification remain separate authority gates.
 - **Minimum verification:** Recheck `main`, changed-file inventory, exact-head CI and package authority before subsequent work; compare any new Environment/sync/native-client receipt with the dated [QA-037 matrix](docs/ASSESSMENT.md#2026-11-23-addendum-aos-qa-037-post-retirement-operational-and-provider-acceptance).
 - **When to consult deeper sources:** [Assessment](docs/ASSESSMENT.md), [roadmap](docs/ROADMAP.md), [handoff skill](skills/custom/handoff/SKILL.md), [session-transfer skill](skills/custom/session-transfer/SKILL.md) and [roadmap governance](guidance/roadmap-and-artefacts.md#documentation-discipline).
 - **Session and model:** Return normal six-part result to the AOS master; no automatic transfer. GPT-6 Medium for bounded source changes and High for consequential provider/authority decisions.
