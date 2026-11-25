@@ -139,7 +139,7 @@ class HandoffCheckpointContractTests(unittest.TestCase):
             "\n## Current execution state", 1
         )[0]
         for marker in ("skills/custom/handoff/SKILL.md",
-                       "skills/custom/session-transfer/SKILL.md", "PowerShell 7.7"):
+                       "skills/custom/session-transfer/SKILL.md", "PowerShell 7.6"):
             with self.subTest(marker=marker):
                 self.assertIn(marker, context)
 
@@ -247,7 +247,7 @@ class SelectiveGuidanceRefactorTests(unittest.TestCase):
             "## Scope-first implementation review",
             "### Optional worked review coverage example",
             "### Compact validation receipt and overlapping selections",
-            "### PowerShell 7.7 baseline",
+            "### PowerShell 7.6 baseline",
             "### Owner-executable PowerShell command delivery",
             "### AWS CLI authentication and identity preflight",
             "### Downloaded PowerShell scripts and execution policy",
@@ -266,6 +266,23 @@ class SelectiveGuidanceRefactorTests(unittest.TestCase):
         self.assertIn("$policyProbe = @'", development)
         self.assertIn("# AOS-SYNTHETIC-SHARED-BEGIN", development)
         self.assertIn("# AOS-SYNTHETIC-SHARED-END", development)
+
+    def test_powershell_baseline_guard_alignment(self):
+        # Guard source parity; actual parser/runtime checks are performed by validate.py.
+        for path, token in (
+            ("scripts/validate.py", "$PSVersionTable.PSVersion.Minor -lt 6"),
+            ("tests/temporary-file-ownership.ps1", "$PSVersionTable.PSVersion.Minor -lt 6"),
+            ("core/development.md", "$policy.Minor -lt 6"),
+        ):
+            with self.subTest(path=path):
+                source = self.read(path)
+                self.assertIn(token, source)
+                self.assertNotIn(token.replace("-lt 6", "-lt 7"), source)
+        workflow = self.read(".github/workflows/validate.yml")
+        self.assertIn("PowerShell-7.6.9-win-x64.zip", workflow)
+        self.assertIn("ce7484804c0f0ad4dda10c958e71acdaf7eebfb22505c1b480f89e0e9f1da94d", workflow)
+        self.assertIn('powershell-77-baseline', self.read("core/development.md"))
+        self.assertIn('powershell-77-baseline', self.read("guidance/windows-operator-commands.md"))
 
     def test_operator_authority_and_reporting_negative_cases(self):
         evidence = self.read("guidance/operator-evidence.md")

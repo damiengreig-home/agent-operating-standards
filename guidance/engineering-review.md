@@ -47,7 +47,7 @@ Record the exact revision, test environment/interpreter, **distinct selected cas
 
 If a profile runs overlapping case IDs more than once, report actual **execution attempts** separately from distinct covered cases; never sum profile counts as unique coverage. Attribute an inherited failure without disguising it as a pass or ignoring the current-head failure; an unverified base failure is not established provenance. Explicitly mark skips and investigate whether a required project gate is blocked. The project runner controls its own flags, test inventory, dependency setup and required profiles.
 
-For an **owner-run PowerShell 7.7 validation**, use the verified, one-paste [working-directory and safe branch/revision procedure](windows-operator-commands.md#owner-executable-powershell-command-delivery), substituting the repository's actual test entry point and omitting refresh when checking a pinned revision or uncommitted work. Retain its immediate native exit-code propagation. Do not duplicate a project runner or present this receipt as a runnable test command.
+For an **owner-run PowerShell 7.6 validation**, use the verified, one-paste [working-directory and safe branch/revision procedure](windows-operator-commands.md#owner-executable-powershell-command-delivery), substituting the repository's actual test entry point and omitting refresh when checking a pinned revision or uncommitted work. Retain its immediate native exit-code propagation. Do not duplicate a project runner or present this receipt as a runnable test command.
 
 
 **Authority and evidence:** Preserve stricter local review/test requirements. Agent self-review does not satisfy an independent-review gate. Identify omitted affected callers, exact tested revision and provenance.

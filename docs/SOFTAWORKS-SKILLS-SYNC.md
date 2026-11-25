@@ -47,7 +47,9 @@ The 21 slugs match the managed manifest at observed `main@9e339b1735622959dda486
 
 **Historical provenance, 22 November 2026:** The original owner-approved selection contained **22 skills**, including `session-handoff`, and produced the initial merged PR #36. It remains recorded in Git history and decisions, **not** as a current executable provisioning value. Owner-merged PR #48 subsequently removed the imported skill from the managed snapshot.
 
-### One-paste owner provisioning (PowerShell 7.7 and GitHub CLI)
+<a id="one-paste-owner-provisioning-powershell-77-and-github-cli"></a>
+
+### One-paste owner provisioning (PowerShell 7.6 or newer 7.x and GitHub CLI)
 
 This **owner-executed** single-block command sets the current **21-skill** Environment selection. It requires a clean, safely fast-forwarded local `main`, checks the array against the checked-in manifest and verifies the upstream inventory. It preserves existing Environment protection rules and does not create a secret, dispatch a sync, merge a PR or execute imported skills. **Running this block mutates the Environment variable; this documentation change does not.** Authenticate `gh` with sufficient repository rights first.
 
