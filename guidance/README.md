@@ -15,7 +15,7 @@ Add guidance only after a concrete cross-project use case; reuse existing refere
 These five guides extend the mandatory or task-triggered [canonical themes](../core/operating-principles.md), not the always-loaded theme count or owner authority.
 
 - [Engineering review](engineering-review.md): material review, caller/contract closure and reliable regression provenance.
-- [Windows operator commands](windows-operator-commands.md): owner PowerShell 7.7 commands, safe refresh, Python/CLI and downloaded-script gate.
+- [Windows operator commands](windows-operator-commands.md): owner PowerShell 7.6 commands, safe refresh, Python/CLI and downloaded-script gate.
 - [AWS CLI preflight](aws-cli-preflight.md): source-aware authentication, profile precedence, STS identity and permitted renewal.
 - [Operator evidence](operator-evidence.md): authority-first procedures, evidence envelope, observations and safe handback.
 - [Roadmap and artefacts](roadmap-and-artefacts.md): work-package allocation, status history, canonical records and document responsibilities.

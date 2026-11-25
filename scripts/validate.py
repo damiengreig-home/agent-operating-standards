@@ -81,7 +81,7 @@ def scan_markdown(path, source, inventory):
             info = fence[2].strip().lower()
             if info.startswith("powershell-fragment") and len(info.split(maxsplit=1)) != 2:
                 errors.append(f"{path}:{number}: illustrative PowerShell fragment requires a reason")
-            host = "7.7"
+            host = "7.6"
             opening = (fence[1], number, info, host)
             body = []
         elif PIPE.match(line):
@@ -757,8 +757,8 @@ def static_self_test():
     if examples:
         raise RuntimeError("illustrative fragment selected for execution/syntax checking")
     _, runnable = scan_markdown("README.md", "\x60\x60\x60powershell\n$value = 1\n\x60\x60\x60\n", inv)
-    if len(runnable) != 1 or runnable[0][0] != "7.7":
-        raise RuntimeError("PowerShell fences must target 7.7")
+    if len(runnable) != 1 or runnable[0][0] != "7.6":
+        raise RuntimeError("PowerShell fences must target 7.6")
     if check_skill("skills/test/SKILL.md", "---\nname: test\ndescription: Example\n---\nBody"):
         raise RuntimeError("valid skill fixture rejected")
     folded = "---\nname: test\ndescription: >-\n  Use when handling\n  source evidence.\nmetadata:\n  owner: example\n---\nBody"
@@ -802,9 +802,9 @@ def static_self_test():
 PARSER = r"""
 $ErrorActionPreference = 'Stop'
 if ($PSVersionTable.PSVersion.Major -ne 7 -or
-    $PSVersionTable.PSVersion.Minor -lt 7 -or
+    $PSVersionTable.PSVersion.Minor -lt 6 -or
     $PSVersionTable.PSEdition -ne 'Core') {
-    throw 'PowerShell 7.7 or newer PowerShell 7 is required.'
+    throw 'PowerShell 7.6 or newer PowerShell 7 is required.'
 }
 $payload = [Console]::In.ReadToEnd() | ConvertFrom-Json -ErrorAction Stop
 if ($null -eq $payload.items) { throw 'Missing parser input items.' }
@@ -1054,13 +1054,13 @@ def main():
     fixture = fixture_path.read_text(encoding="utf-8")
     development = sources.get("core/development.md", "")
     errors.extend(check_helper(development, fixture))
-    scripts.append(("7.7", "tests/temporary-file-ownership.ps1", fixture))
+    scripts.append(("7.6", "tests/temporary-file-ownership.ps1", fixture))
     # Parse the target-host probe too: the outer example contains it as data.
     probes = re.findall(r"(?ms)^\s*\$policyProbe = @'\n(.*?)\n'@", development)
     if len(probes) != 1:
         errors.append("core/development.md: expected one target-host policy probe")
     else:
-        scripts.append(("7.7", "core/development.md:policyProbe", probes[0]))
+        scripts.append(("7.6", "core/development.md:policyProbe", probes[0]))
     if errors:
         for error in errors:
             print("FAIL:", error, file=sys.stderr)
@@ -1070,9 +1070,9 @@ def main():
         print("PARTIAL ONLY: PowerShell syntax and ownership runtime checks NOT RUN")
         return 0
 
-    hosts = {"7.7": shutil.which("pwsh.exe") or shutil.which("pwsh")}
-    if not hosts["7.7"]:
-        print("FAIL: full validation requires PowerShell 7.7 or newer 7.x (pwsh)", file=sys.stderr)
+    hosts = {"7.6": shutil.which("pwsh.exe") or shutil.which("pwsh")}
+    if not hosts["7.6"]:
+        print("FAIL: full validation requires PowerShell 7.6 or newer 7.x (pwsh)", file=sys.stderr)
         return 1
     for host, executable in hosts.items():
         examples = [(label, source) for target, label, source in scripts if target == host]
@@ -1094,7 +1094,7 @@ def main():
     # Only the dedicated maintained synthetic test is executed. No Markdown
     # commands, AWS calls, downloaded scripts or policy modifications occur.
     runtime = subprocess.run(
-        [hosts["7.7"], "-NoProfile", "-NonInteractive", "-File", str(fixture_path), "-Python", sys.executable],
+        [hosts["7.6"], "-NoProfile", "-NonInteractive", "-File", str(fixture_path), "-Python", sys.executable],
         timeout=60, check=False,
     )
     if runtime.returncode != 0:

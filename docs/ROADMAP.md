@@ -185,6 +185,8 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 | Primary risk | Changed native-error behaviour, policy bypass mistakes or misrepresenting historical testing as new 7.7 assurance |
 | Exit criteria | Source and Markdown checks, exact-head Windows 7.7 syntax/negative-parser and synthetic runtime regression, scoped review and owner-controlled merge |
 
+**2026-11-25 supporting correction:** Decision 63 supersedes decision 50's 7.7 minimum with PowerShell 7.6.0 or newer within 7.x. The guidance, target-host preflight, parser, synthetic fixture and CI target the revised baseline; CI pins the official SHA-256-verified 7.6.9 release rather than demanding that exact patch on operator hosts. Existing 7.7 evidence remains historical. Actual revision-bound runtime evidence and owner integration are separate; no downstream changes or new authority.
+
 **Owner-facing execution safeguard:** Decision 51 extends this package: check the actual checkout and upstream before any branch refresh, block dirty or divergent states rather than overwriting local changes, and perform validation and native failure propagation within the same block. A pinned or deliberately uncommitted validation must not be silently moved to another revision.
 
 **Evidence and authority:** Earlier Windows PowerShell 5.1 decisions and test results remain historically accurate; decision 50 supersedes only their current operator-host default. Official 7.7.0 ZIP and release SHA-256 are pinned in CI; no local software installation, downstream rollout, external AWS execution, provider configuration or protected merge is authorised.
