@@ -11,6 +11,12 @@ Within the task's explicit scope, available GitHub/tool permissions and reposito
 - Prepare or open a pull request, describe changes and relevant checks, and respond to normal review feedback.
 - Use safe, reversible working-tree commands without requesting a new owner approval for each one.
 
+## Feature-branch-only execution
+
+Use one scoped feature branch per authorised repository in the existing checkout. **Do not create, use or recommend additional Git worktrees** as an implementation, review, testing or session-isolation mechanism. This applies to agents, generated prompts, external skills and delegated workflows. A branch-only remote provider may work directly on the authorised feature branch without a local checkout.
+
+Inspect the existing checkout and preserve local changes before switching. If the intended branch cannot be checked out safely, stop the affected action, report the conflict and ask the owner how to preserve or reconcile their work. Do not create another worktree, automatically stash, reset, clean or move existing changes to bypass the conflict. Existing additional worktrees may be inspected read-only to reconcile historical state; do not remove or mutate them without explicit owner direction. Only an express owner decision superseding this policy can change the boundary.
+
 ## Draft-to-ready review transition
 
 A draft pull request may be marked **ready for review** by the agent only when the task, [standing Git delegation](#routine-delegated-actions), actual provider permissions and narrower repository policy permit that transition. This changes the review *request*, not owner approval, protected merge, release or deployment authority.
@@ -29,7 +35,7 @@ If GitHub cannot perform the transition or applicable authority is unclear, **le
 
 ## Safeguards
 
-- Never silently overwrite another contributor's changes or assume an unclean working tree is disposable. Reconcile or isolate existing edits.
+- Never silently overwrite another contributor's changes or assume an unclean working tree is disposable. Reconcile existing edits with the owner under the [feature-branch-only execution rule](#feature-branch-only-execution).
 - Do not force push, rewrite shared history, reset or clean away uncommitted work, delete branches or repositories, merge protected branches or bypass branch rules without appropriate explicit authorisation.
 - Creating a PR is **not** permission to merge. Publication, releases, deployments, infrastructure mutations and recovery also require their relevant authority.
 - No private-to-public content promotion is inferred from branch access, a commit, an approved draft or a PR.

@@ -18,7 +18,7 @@
 - **ChatGPT Web:** preserve the owner’s explicitly used `master → child → master` construct. The master coordinates bounded children, sequences dependencies and reconciles results. Only the master initiates an owner-requested child handover; a child recommends further work to the master and never chains another child.
 - In every product, generate an owner-facing **handover or handback only on explicit owner request**. Include the bounded objective or result, exclusions, repository/write boundary, inputs/evidence, acceptance, authority and next action. Use master/child and return-path language only where the Web construct applies.
 - Source-controlled `HANDOFF.md` is a separate repository checkpoint; refreshing it within authorised scope never requests or creates a transfer prompt.
-- **Tool delegation is separate:** these session rules grant no automatic subagents, reviewer fan-out, worktrees, additional writable repositories, protected merges or production action. Explicit authority and actual provider/project restrictions remain binding; a skill or handover request cannot expand them.
+- **Tool delegation is separate:** these session rules grant no automatic subagents, reviewer fan-out, worktrees, additional writable repositories, protected merges or production action. Apply [feature-branch-only execution](git-permissions.md#feature-branch-only-execution); do not propose additional worktrees in session plans or transfers. Explicit authority and actual provider/project restrictions remain binding; a skill or handover request cannot expand them.
 
 <!-- Preserve existing links while scoping the former universal construct. -->
 <a id="master-managed-session-transfers"></a>

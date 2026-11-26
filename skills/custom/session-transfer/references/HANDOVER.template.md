@@ -27,7 +27,7 @@
 
 ## Constraints and exclusions
 
-- **Non-negotiable boundaries:** {{read-only or limited writes, data confidentiality, no merge/deploy/dispatch without approval}}
+- **Non-negotiable boundaries:** {{read-only or limited writes, feature branch in existing checkout, no additional worktrees, safe stop on local conflict, data confidentiality, no merge/deploy/dispatch without approval}}
 - **Out of scope:** {{explicit excluded repositories, unrelated packages, changes, services and approvals}}
 - **Escalation conditions:** {{what triggers stop/owner decision rather than extrapolated authority}}
 
