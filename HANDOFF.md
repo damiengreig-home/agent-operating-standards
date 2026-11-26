@@ -16,7 +16,7 @@
 - **Observed at:** 2026-11-26 (Australia/Perth); verified GitHub main baseline for feature-branch-only guidance, not a permanent HEAD claim.
 - **Branch / observed implementation revision:** Verified remote `main@baf52d838361474f6fa8bb0fa67a28d4ade680a3` on 2026-11-26 before the feature-branch-only correction; dated baseline only, **not** a permanent HEAD claim.
 - **Current or last completed work package:** `AOS-GOV-038 | Enforce feature-branch-only execution`; follows AOS-OPS-019 compatibility correction and AOS-QA-037 qualified assessment.
-- **Status:** `no-active-work` for the bounded compatibility source change; exact-head runtime evidence must be checked independently. Prior operational and native-provider acceptance limitations remain recorded in the assessment.
+- **Status:** `no-active-work` for the bounded feature-branch-only source change; exact-head runtime evidence must be checked independently. Prior operational and native-provider acceptance limitations remain recorded in the assessment.
 - **Last contributing agent/session:** ChatGPT Web with connected GitHub source access; AOS checkpoint skill consulted manually, not proven natively discovered.
 - **Scope and exclusions:** AOS-owned Git authority, entry point, prompting and external-skill guidance, transfer template, source regression, decision/roadmap/change history and checkpoint. Excludes vendor snapshots, sync workflow, live Environment edits, native client configuration, consuming repositories and protected integration.
 

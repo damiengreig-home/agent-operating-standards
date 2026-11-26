@@ -385,10 +385,6 @@ class IntegratedRoutingAndAnchorTests(unittest.TestCase):
 
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class FeatureBranchOnlySourceTests(unittest.TestCase):
     def test_canonical_rule_and_routing_remain_aligned(self):
         root = Path(__file__).resolve().parents[1]
@@ -408,3 +404,7 @@ class FeatureBranchOnlySourceTests(unittest.TestCase):
                 source = (root / path).read_text(encoding="utf-8")
                 for phrase in phrases:
                     self.assertIn(phrase, source)
+
+
+if __name__ == "__main__":
+    unittest.main()
