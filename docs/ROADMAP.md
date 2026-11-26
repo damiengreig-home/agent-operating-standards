@@ -59,6 +59,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-QA-035` | QA, integrated assurance | Ensure eligible AOS test modules cannot silently escape Windows/Linux CI selection; validate bounded local Markdown fragments and canonical root/docs entry links using negative fixtures, without duplicating test runners or provider assurance |
 | `AOS-GOV-036` | GOV, governance | Reconcile current 21-skill softaworks operational guidance and continuity with owner-merged snapshot retirement, retaining historical 22-skill evidence and adding a discriminating existing-CI regression against reintroduction |
 | `AOS-QA-037` | QA, integrated assurance | Reconcile post-retirement source, historical 21-skill Environment/sync execution and the outstanding live operational/native-client proof gates, with qualified acceptance and no extra provider authority |
+| `AOS-GOV-038` | GOV, governance | Establish feature-branch-only execution, reject worktree-based skill paths and session prompts, preserve local changes and verify source consistency. |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. Any future work requires separate allocation and authority.
 
@@ -374,3 +375,10 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 **Operational qualification:** [Sync run 45165516740](https://github.com/damiengreig-home/agent-operating-standards/actions/runs/45165516740) read the 21-skill selection from its execution environment and proposed the deletion in PR #48. It began at 11:28 UTC, **before** PR #48 merged at 11:31 UTC; it is neither a current Environment readback nor a post-merge no-change sync. Current Environment configuration, post-retirement synchronisation and the targeted post-PR-#47 independent Codex checkpoint-fidelity rerun are **NOT VERIFIED**. Source tests and a successful write-back do not establish preserved context, native skill discovery, explicit-request/no-request transfer behaviour or provider lifecycle guarantees. See the [dated acceptance matrix](ASSESSMENT.md#2026-11-23-addendum-aos-qa-037-post-retirement-operational-and-provider-acceptance) for independent evidence boundaries and minimal owner actions.
 
 **Exit and authority:** This is an evidence-qualified source assessment, **not full operational/provider acceptance**. No new source defect required fixtures or a new workflow. Preserve imported files, the 21-skill selection, original 22-skill history, repository authority and owner-only merge. A current read-only Environment observation, subsequent independently inspected sync result and separately authorised fresh-client fidelity/negative cases may close their individual gates without retroactively turning this assessment into an all-green result.
+
+## AOS-GOV-038 | Enforce feature-branch-only execution
+
+- Introduced: 2026-11-26 (Australia/Perth).
+- Outcome: canonical Git rule, entry-point and transfer/skill routing aligned to the owner-approved restriction, with focused source regression coverage.
+- Exit: verify scoped source and existing CI; owner integration remains separate from native-client behavioural verification. No consuming repository changes or worktree operations in this package.
+- References: [Git rule](../core/git-permissions.md#feature-branch-only-execution), [decision register](DECISIONS.md), [change history](CHANGELOG.md).

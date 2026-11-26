@@ -13,14 +13,16 @@
 ## Current execution state
 
 - **Repository:** `damiengreig-home/agent-operating-standards`
-- **Observed at:** 2026-11-25 (Australia/Perth); verified GitHub main baseline for the PowerShell compatibility correction, not a permanent HEAD claim.
-- **Branch / observed implementation revision:** Verified remote `main@59ba1993722d96df46734c0cb80bdbc2d2c6086d` on 2026-11-25 before the PowerShell correction; dated baseline only, **not** a permanent HEAD claim.
-- **Current or last completed work package:** `AOS-OPS-019` supporting PowerShell compatibility correction; follows `AOS-QA-037` qualified post-retirement assessment.
+- **Observed at:** 2026-11-26 (Australia/Perth); verified GitHub main baseline for feature-branch-only guidance, not a permanent HEAD claim.
+- **Branch / observed implementation revision:** Verified remote `main@baf52d838361474f6fa8bb0fa67a28d4ade680a3` on 2026-11-26 before the feature-branch-only correction; dated baseline only, **not** a permanent HEAD claim.
+- **Current or last completed work package:** `AOS-GOV-038 | Enforce feature-branch-only execution`; follows AOS-OPS-019 compatibility correction and AOS-QA-037 qualified assessment.
 - **Status:** `no-active-work` for the bounded compatibility source change; exact-head runtime evidence must be checked independently. Prior operational and native-provider acceptance limitations remain recorded in the assessment.
 - **Last contributing agent/session:** ChatGPT Web with connected GitHub source access; AOS checkpoint skill consulted manually, not proven natively discovered.
-- **Scope and exclusions:** AOS-owned PowerShell guidance, version checks, existing regression and Windows validation pin, decision/roadmap/change history and checkpoint. Excludes vendor snapshots, sync workflow, live Environment edits, native client configuration, consuming repositories and protected integration.
+- **Scope and exclusions:** AOS-owned Git authority, entry point, prompting and external-skill guidance, transfer template, source regression, decision/roadmap/change history and checkpoint. Excludes vendor snapshots, sync workflow, live Environment edits, native client configuration, consuming repositories and protected integration.
 
 ## Completed and verified
+
+- **Feature-branch-only correction:** Owner direction is reflected in [canonical Git permissions](core/git-permissions.md#feature-branch-only-execution), entry point, external-skill guidance and the handover template. Source review and focused regression definition do not establish runtime enforcement; check exact-head CI independently. No local checkout or worktree was changed.
 
 - **Compatibility correction:** Decision 63 sets the 7.6.0 minimum within 7.x; source guards and CI pin align to the 7.6 family, retaining safety and historical 7.7 anchor aliases. Official 7.6.9 archive SHA-256 was checked against upstream release metadata. Runtime results must be read from exact-head CI; native Codex/local execution is not established by source review.
 
@@ -30,7 +32,7 @@
 ## Remaining work and dependencies
 
 - **Remaining in authorised scope:** None in the bounded source correction. Exact-head CI and native runtime evidence are separate validation gates.
-- **Blockers / waiting conditions:** No source-level defect was demonstrated. A current read-only Environment value, a genuinely post-PR-#48 sync result, a post-PR-#47 independent Codex fidelity comparison and native transfer/discovery evidence remain **NOT VERIFIED**, not FAIL or implied PASS.
+- **Blockers / waiting conditions:** Prior operational evidence remains qualified. A current read-only Environment value, a genuinely post-PR-#48 sync result, a post-PR-#47 independent Codex fidelity comparison and native transfer/discovery evidence remain **NOT VERIFIED**, not FAIL or implied PASS.
 - **Other roadmap work:** [AOS-GOV-033](docs/ROADMAP.md#work-package-allocations) records the conditional retirement, now source-integrated by owner-merged PR #48. [AOS-QA-037](docs/ROADMAP.md#aos-qa-037--post-retirement-operational-and-provider-acceptance) qualifies that outcome; unverified native/operational gates require distinct owner-authorised evidence.
 - **Deferred work:** Native skill discovery, lifecycle-hook guarantees, live Environment selection review and downstream adoption remain unverified or separately gated.
 
@@ -42,7 +44,7 @@
 
 ## Git, PR and acceptance state
 
-- **Working tree and branch visibility:** Remote GitHub main and affected source were inspected on 2026-11-25; the owner local checkout and live Environment were not inspected. No assertion is made about future live refs.
+- **Working tree and branch visibility:** Remote GitHub main and affected source were inspected on 2026-11-26; the owner local checkout and live Environment were not inspected. No assertion is made about future live refs.
 - **PR / CI / review:** Inspect any future PR and CI at its exact current head, not this historical baseline; no mutable PR state or passing CI is asserted by this checkpoint.
 - **Merge / deployment:** Not authorised in this child scope; no deployment.
 - **Evidence limitations:** The historic 11:28 UTC workflow input matches 21 skills but preceded PR #48's 11:31 UTC merge; it cannot prove current Environment alignment or post-merge idempotence. Source and synthetic CI cannot prove retained checkpoint context, native transfer authority, discovery or guaranteed lifecycle hooks. The pre-fix Codex P1 omission still warrants targeted native rerun.

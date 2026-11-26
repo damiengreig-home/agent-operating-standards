@@ -387,3 +387,24 @@ class IntegratedRoutingAndAnchorTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FeatureBranchOnlySourceTests(unittest.TestCase):
+    def test_canonical_rule_and_routing_remain_aligned(self):
+        root = Path(__file__).resolve().parents[1]
+        required = {
+            "core/git-permissions.md": (
+                "Do not create, use or recommend additional Git worktrees",
+                "Do not create another worktree, automatically stash, reset, clean",
+                "stop the affected action",
+            ),
+            "core/operating-principles.md": ("git-permissions.md#feature-branch-only-execution",),
+            "core/prompting.md": ("do not propose additional worktrees",),
+            "guidance/external-skills.md": ("| Incompatible | Do not invoke worktree", "worktree-based lifecycle is incompatible"),
+            "skills/custom/session-transfer/references/HANDOVER.template.md": ("no additional worktrees", "safe stop on local conflict"),
+        }
+        for path, phrases in required.items():
+            with self.subTest(path=path):
+                source = (root / path).read_text(encoding="utf-8")
+                for phrase in phrases:
+                    self.assertIn(phrase, source)
