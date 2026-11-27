@@ -103,6 +103,9 @@ jobs:
       - name: Validate canonical allocations and native diff fixtures
         shell: pwsh
         run: python -m unittest discover -s tests -p test_roadmap_allocations.py -v
+      - name: Verify representative owner execution decision fixtures
+        shell: pwsh
+        run: python -m unittest discover -s tests -p test_owner_execution.py -v
       - name: Validate repository-scoped skill dependencies
         shell: pwsh
         run: python -m unittest discover -s tests -p test_skill_dependencies.py -v

@@ -13,14 +13,16 @@
 ## Current execution state
 
 - **Repository:** `damiengreig-home/agent-operating-standards`
-- **Observed at:** 2026-11-26 (Australia/Perth); verified GitHub main baseline for feature-branch-only guidance, not a permanent HEAD claim.
-- **Branch / observed implementation revision:** Verified remote `main@baf52d838361474f6fa8bb0fa67a28d4ade680a3` on 2026-11-26 before the feature-branch-only correction; dated baseline only, **not** a permanent HEAD claim.
-- **Current or last completed work package:** `AOS-GOV-038 | Enforce feature-branch-only execution`; follows AOS-OPS-019 compatibility correction and AOS-QA-037 qualified assessment.
-- **Status:** `no-active-work` for the bounded feature-branch-only source change; exact-head runtime evidence must be checked independently. Prior operational and native-provider acceptance limitations remain recorded in the assessment.
+- **Observed at:** 2026-11-27 (Australia/Perth); verified remote baseline for owner-execution simplification.
+- **Branch / observed implementation revision:** Remote `main@44737b6e85f39adbb5e75209e4daa957f8a028f7` verified before AOS-GOV-039; dated baseline, not a permanent HEAD claim. Inspect the carrying change and exact-head CI independently.
+- **Current or last completed work package:** `AOS-GOV-039 | Simplify Owner Execution and Evidence Reuse`.
+- **Status:** `no-active-work` for the bounded source implementation; exact-head CI and owner integration are separate gates. Prior operational/native-client evidence limitations remain.
 - **Last contributing agent/session:** ChatGPT Web with connected GitHub source access; AOS checkpoint skill consulted manually, not proven natively discovered.
-- **Scope and exclusions:** AOS-owned Git authority, entry point, prompting and external-skill guidance, transfer template, source regression, decision/roadmap/change history and checkpoint. Excludes vendor snapshots, sync workflow, live Environment edits, native client configuration, consuming repositories and protected integration.
+- **Scope and exclusions:** Canonical process governance, linked agent/development and specialist operator guidance, synthetic tests and existing CI selection, roadmap/decision/change history and checkpoint. No downstream, vendor, shell baseline, provider configuration, local checkout, live Environment or protected integration changes.
 
 ## Completed and verified
+
+- **Owner-execution simplification:** [Canonical rule](core/process-governance.md#owner-execution-simplification), [operator evidence](guidance/operator-evidence.md#applicable-evidence-reuse-and-targeted-retries) and [Windows delivery](guidance/windows-operator-commands.md#owner-executable-powershell-command-delivery) specify verified inputs, low-friction invocation, applicable receipt reuse, safe stops and redacted diagnostics. Representative [synthetic fixtures](tests/test_owner_execution.py) are selected in existing Windows CI. Actual execution, final-head CI and native/client acceptance require separate evidence; no local owner procedure or private input was executed here.
 
 - **Feature-branch-only correction:** Owner direction is reflected in [canonical Git permissions](core/git-permissions.md#feature-branch-only-execution), entry point, external-skill guidance and the handover template. Source review and focused regression definition do not establish runtime enforcement; check exact-head CI independently. No local checkout or worktree was changed.
 
@@ -31,7 +33,7 @@
 
 ## Remaining work and dependencies
 
-- **Remaining in authorised scope:** None in the bounded source correction. Exact-head CI and native runtime evidence are separate validation gates.
+- **Remaining in authorised scope:** None in bounded source implementation; exact-head CI and owner acceptance remain separate validation and integration gates.
 - **Blockers / waiting conditions:** Prior operational evidence remains qualified. A current read-only Environment value, a genuinely post-PR-#48 sync result, a post-PR-#47 independent Codex fidelity comparison and native transfer/discovery evidence remain **NOT VERIFIED**, not FAIL or implied PASS.
 - **Other roadmap work:** [AOS-GOV-033](docs/ROADMAP.md#work-package-allocations) records the conditional retirement, now source-integrated by owner-merged PR #48. [AOS-QA-037](docs/ROADMAP.md#aos-qa-037--post-retirement-operational-and-provider-acceptance) qualifies that outcome; unverified native/operational gates require distinct owner-authorised evidence.
 - **Deferred work:** Native skill discovery, lifecycle-hook guarantees, live Environment selection review and downstream adoption remain unverified or separately gated.
@@ -51,7 +53,7 @@
 
 ## Resumption instructions
 
-- **Next authorised action:** None for the bounded source correction. Verify revision-specific CI before owner integration; current Environment observation, subsequent sync acceptance and fresh-client write-capable verification remain separate authority gates.
+- **Next authorised action:** None for bounded source implementation. Verify exact-head CI before owner integration; prior operational/native acceptance remains separately scoped.
 - **Minimum verification:** Recheck `main`, changed-file inventory, exact-head CI and package authority before subsequent work; compare any new Environment/sync/native-client receipt with the dated [QA-037 matrix](docs/ASSESSMENT.md#2026-11-23-addendum-aos-qa-037-post-retirement-operational-and-provider-acceptance).
 - **When to consult deeper sources:** [Assessment](docs/ASSESSMENT.md), [roadmap](docs/ROADMAP.md), [handoff skill](skills/custom/handoff/SKILL.md), [session-transfer skill](skills/custom/session-transfer/SKILL.md) and [roadmap governance](guidance/roadmap-and-artefacts.md#documentation-discipline).
 - **Session and model:** Return normal six-part result to the AOS master; no automatic transfer. GPT-6 Medium for bounded source changes and High for consequential provider/authority decisions.

@@ -48,7 +48,7 @@ For every Windows command task, **load** [Windows operator commands](../guidance
 
 ### Owner-executable PowerShell command delivery
 
-**Every owner-facing block** follows the [single-paste, verified-directory, checked-upstream and safe-refresh rule](../guidance/windows-operator-commands.md#owner-executable-powershell-command-delivery). Use one guarded & { ... } statement starting with Set-Location -LiteralPath. Check branch, upstream and clean tree before any authorised git pull --ff-only; stop on uncertainty or dirty state. Keep the [downloaded-script gate](#downloaded-powershell-scripts-and-execution-policy) binding.
+**Every owner-facing block** follows the [single-paste, verified-directory, checked-upstream and safe-refresh rule](../guidance/windows-operator-commands.md#owner-executable-powershell-command-delivery) and [owner-execution simplification](process-governance.md#owner-execution-simplification). Use one guarded & { ... } statement starting with Set-Location -LiteralPath. Check branch, upstream and clean tree before any authorised git pull --ff-only; stop on uncertainty or dirty state. Keep the [downloaded-script gate](#downloaded-powershell-scripts-and-execution-policy) binding.
 
 ### AWS CLI authentication and identity preflight
 
