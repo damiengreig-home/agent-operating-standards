@@ -22,7 +22,7 @@
 
 ## Completed and verified
 
-- **Owner question quality:** [Canonical gate](core/process-governance.md#owner-question-quality) and linked chat/operator guidance define necessary, material and transparent questions, deterministic acceptance defaults, non-interactive optional overrides, evidence linkage, authority and redacted safe stops. Existing [representative fixtures](tests/test_owner_execution.py) cover these decision paths. Source implementation is distinct from executed fixture results, exact-head CI, independent review and native-client acceptance; inspect revision-bound evidence independently.
+- **Owner question quality:** [Canonical gate](core/process-governance.md#owner-question-quality) and linked chat/operator guidance define necessary, material and transparent questions, deterministic acceptance defaults, non-interactive optional overrides, evidence linkage, authority and redacted safe stops. Existing [representative fixtures](tests/test_owner_execution.py) cover these decision paths. The exact fixture blob `4323d0cf79bf85ae4a977461826ee061a78fce8f` from implementation revision `f83ccec926d0984b857adb1f616a27a5a3bf19a9` was hash-verified and executed offline on Python 3.13.5 (Linux): 17 tests PASS. Full local repository validation was unavailable; the local fixture result is not exact-head CI, independent review or native-client acceptance.
 
 - **Owner-execution simplification:** [Canonical rule](core/process-governance.md#owner-execution-simplification), [operator evidence](guidance/operator-evidence.md#applicable-evidence-reuse-and-targeted-retries) and [Windows delivery](guidance/windows-operator-commands.md#owner-executable-powershell-command-delivery) specify verified inputs, low-friction invocation, applicable receipt reuse, safe stops and redacted diagnostics. Representative [synthetic fixtures](tests/test_owner_execution.py) are selected in existing Windows CI. Actual execution, final-head CI and native/client acceptance require separate evidence; no local owner procedure or private input was executed here.
 
@@ -48,7 +48,7 @@
 
 ## Git, PR and acceptance state
 
-- **Working tree and branch visibility:** Remote GitHub main and affected source were inspected on 2026-11-26; the owner local checkout and live Environment were not inspected. No assertion is made about future live refs.
+- **Working tree and branch visibility:** Remote GitHub main and affected source were inspected on 2026-11-27; the owner local checkout and live Environment were not inspected. No assertion is made about future live refs.
 - **PR / CI / review:** Inspect any future PR and CI at its exact current head, not this historical baseline; no mutable PR state or passing CI is asserted by this checkpoint.
 - **Merge / deployment:** Not authorised in this child scope; no deployment.
 - **Evidence limitations:** The historic 11:28 UTC workflow input matches 21 skills but preceded PR #48's 11:31 UTC merge; it cannot prove current Environment alignment or post-merge idempotence. Source and synthetic CI cannot prove retained checkpoint context, native transfer authority, discovery or guaranteed lifecycle hooks. The pre-fix Codex P1 omission still warrants targeted native rerun.
