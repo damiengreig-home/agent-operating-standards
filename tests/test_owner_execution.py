@@ -31,12 +31,14 @@ class Blocked(Exception):
     """Allowlisted messages only; do not emit candidate values or raw exceptions."""
 
 
-def representative_procedure(state, receipt, validate, compare):
+def representative_procedure(state, receipt, validate, compare, expected_revision="revision-1"):
     """Use verified known inputs, reuse applicable PASS, retry read-only comparison."""
     if not state.authorised:
         raise Blocked("authority: obtain scoped owner authority")
     if state.branch != "feature/example" or not state.clean:
         raise Blocked("checkout: reconcile branch or local changes safely")
+    if state.revision != expected_revision:
+        raise Blocked("revision: reconcile the intended pinned revision")
     if len(state.candidates) != 1:
         raise Blocked("discovery: resolve eligible input selection")
     candidate = state.candidates[0]
@@ -66,11 +68,11 @@ class OwnerExecutionExamples(unittest.TestCase):
         self.compare = Mock(return_value=True)
         self.receipt = Receipt("revision-1", "environment-1", "eligible-sample")
 
-    def run_example(self, state=None, receipt=None):
+    def run_example(self, state=None, receipt=None, expected_revision="revision-1"):
         with patch("builtins.input", side_effect=AssertionError("unexpected owner prompt")):
             return representative_procedure(
                 self.state if state is None else state,
-                receipt, self.validate, self.compare,
+                receipt, self.validate, self.compare, expected_revision,
             )
 
     def test_known_values_execute_without_manual_entry(self):
@@ -92,7 +94,9 @@ class OwnerExecutionExamples(unittest.TestCase):
         ):
             with self.subTest(state=state):
                 self.validate.reset_mock()
-                receipt, result = self.run_example(state, self.receipt)
+                receipt, result = self.run_example(
+                    state, self.receipt, expected_revision=state.revision,
+                )
                 self.assertEqual(result, "PASS")
                 self.assertNotEqual(receipt, self.receipt)
                 self.validate.assert_called_once_with(state.candidates[0])
@@ -113,6 +117,12 @@ class OwnerExecutionExamples(unittest.TestCase):
         ):
             with self.subTest(state=state), self.assertRaisesRegex(Blocked, "^checkout:"):
                 self.run_example(state, self.receipt)
+        self.validate.assert_not_called()
+        self.compare.assert_not_called()
+
+    def test_unexpected_revision_stops_before_checks(self):
+        with self.assertRaisesRegex(Blocked, "^revision:"):
+            self.run_example(replace(self.state, revision="revision-2"), self.receipt)
         self.validate.assert_not_called()
         self.compare.assert_not_called()
 
