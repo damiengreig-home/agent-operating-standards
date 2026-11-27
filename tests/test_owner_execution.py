@@ -14,7 +14,7 @@ class State:
     revision: str = "revision-1"
     environment: str = "environment-1"
     clean: bool = True
-    authorised: bool = True
+    authorised: bool = True  # Existing verified owner decision covers the operation.
     candidates: tuple = ("eligible-sample",)
     default_candidate: str = ""  # Verified configured acceptance default, if any.
     digest: str = "digest-1"
@@ -40,14 +40,18 @@ def representative_procedure(
 ):
     """Use verified known inputs, reuse applicable PASS, retry read-only comparison."""
     if not state.authorised:
-        raise Blocked("authority: is this exact operation authorised? Grant scoped authority or decline; without it no checks proceed.")
+        raise Blocked(
+            "authority: may the read-only comparison and its validation run? "
+            "Scoped permission is missing. Grant authority or decline; "
+            "without it no checks proceed."
+        )
     if state.branch != "feature/example" or not state.clean:
         raise Blocked("checkout: reconcile branch or local changes safely")
     if state.revision != expected_revision:
         raise Blocked("revision: reconcile the intended pinned revision")
     if state.conflicting_evidence:
         raise Blocked(
-            "evidence: which provenance record is authoritative? Resolve the conflict "
+            "evidence: provenance records disagree for the selected input; reconcile "
             "against approved local records or withhold acceptance; no checks proceed."
         )
     if override is not None:
@@ -124,7 +128,7 @@ class OwnerExecutionExamples(unittest.TestCase):
                 self.assertNotEqual(receipt, self.receipt)
                 self.validate.assert_called_once_with(state.candidates[0])
 
-    def test_configured_default_avoids_selection_prompt_and_reuses_receipt(self):
+    def test_configured_default_reuses_authority_and_receipt_without_prompt(self):
         state = replace(
             self.state, candidates=("other-eligible", "eligible-sample"),
             default_candidate="eligible-sample",
@@ -138,8 +142,9 @@ class OwnerExecutionExamples(unittest.TestCase):
             self.state, candidates=("eligible-sample", "other-eligible"),
             default_candidate="eligible-sample",
         )
-        with self.assertRaisesRegex(Blocked, "^discovery: optional override is ineligible"):
+        with self.assertRaisesRegex(Blocked, "^discovery: optional override is ineligible") as error:
             self.run_example(state, self.receipt, override="synthetic-private-value")
+        self.assertNotIn("synthetic-private-value", str(error.exception))
         self.validate.assert_not_called()
         self.compare.assert_not_called()
         receipt, result = self.run_example(state, self.receipt, override="other-eligible")
@@ -160,14 +165,14 @@ class OwnerExecutionExamples(unittest.TestCase):
         self.assertEqual((receipt.digest, result), ("digest-2", "PASS"))
         self.validate.assert_called_once_with("eligible-sample")
 
-    def test_conflict_stops_with_focused_redacted_decision(self):
+    def test_conflict_stops_with_actionable_redacted_diagnostic(self):
         state = replace(
             self.state, conflicting_evidence=True, digest="synthetic-private-digest",
         )
         with self.assertRaisesRegex(Blocked, "^evidence:") as error:
             self.run_example(state, self.receipt)
         message = str(error.exception)
-        self.assertIn("which provenance record is authoritative?", message)
+        self.assertIn("provenance records disagree for the selected input", message)
         self.assertIn("approved local records or withhold acceptance", message)
         self.assertIn("no checks proceed", message)
         self.assertNotIn("synthetic-private-digest", message)
@@ -177,8 +182,9 @@ class OwnerExecutionExamples(unittest.TestCase):
     def test_missing_authority_explains_decision_and_consequence(self):
         with self.assertRaisesRegex(Blocked, "^authority:") as error:
             self.run_example(replace(self.state, authorised=False), self.receipt)
-        self.assertIn("exact operation authorised?", str(error.exception))
-        self.assertIn("Grant scoped authority or decline", str(error.exception))
+        self.assertIn("may the read-only comparison and its validation run?", str(error.exception))
+        self.assertIn("Scoped permission is missing", str(error.exception))
+        self.assertIn("Grant authority or decline", str(error.exception))
         self.assertIn("no checks proceed", str(error.exception))
         self.validate.assert_not_called()
         self.compare.assert_not_called()
