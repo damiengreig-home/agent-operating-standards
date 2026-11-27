@@ -13,14 +13,16 @@
 ## Current execution state
 
 - **Repository:** `damiengreig-home/agent-operating-standards`
-- **Observed at:** 2026-11-27 (Australia/Perth); verified remote baseline for owner-execution simplification.
-- **Branch / observed implementation revision:** Remote `main@44737b6e85f39adbb5e75209e4daa957f8a028f7` verified before AOS-GOV-039; dated baseline, not a permanent HEAD claim. Inspect the carrying change and exact-head CI independently.
-- **Current or last completed work package:** `AOS-GOV-039 | Simplify Owner Execution and Evidence Reuse`.
+- **Observed at:** 2026-11-27 (Australia/Perth); verified remote baseline for owner question quality.
+- **Branch / observed implementation revision:** Remote `main@7393f13f6b9ff2811746be4d946b6af349d515a8` verified before AOS-GOV-040; dated baseline, not a permanent HEAD claim. Inspect the carrying change and exact-head CI independently.
+- **Current or last completed work package:** `AOS-GOV-040 | Strengthen Owner Question Quality`.
 - **Status:** `no-active-work` for the bounded source implementation; exact-head CI and owner integration are separate gates. Prior operational/native-client evidence limitations remain.
 - **Last contributing agent/session:** ChatGPT Web with connected GitHub source access; AOS checkpoint skill consulted manually, not proven natively discovered.
-- **Scope and exclusions:** Canonical process governance, linked agent/development and specialist operator guidance, synthetic tests and existing CI selection, roadmap/decision/change history and checkpoint. No downstream, vendor, shell baseline, provider configuration, local checkout, live Environment or protected integration changes.
+- **Scope and exclusions:** Canonical process governance, linked agent and specialist operator guidance, existing synthetic test module, roadmap/decision/change history and checkpoint. No downstream, vendor, shell baseline, provider configuration, local checkout, live Environment or protected integration changes.
 
 ## Completed and verified
+
+- **Owner question quality:** [Canonical gate](core/process-governance.md#owner-question-quality) and linked chat/operator guidance define necessary, material and transparent questions, deterministic acceptance defaults, non-interactive optional overrides, evidence linkage, authority and redacted safe stops. Existing [representative fixtures](tests/test_owner_execution.py) cover these decision paths. Source implementation is distinct from executed fixture results, exact-head CI, independent review and native-client acceptance; inspect revision-bound evidence independently.
 
 - **Owner-execution simplification:** [Canonical rule](core/process-governance.md#owner-execution-simplification), [operator evidence](guidance/operator-evidence.md#applicable-evidence-reuse-and-targeted-retries) and [Windows delivery](guidance/windows-operator-commands.md#owner-executable-powershell-command-delivery) specify verified inputs, low-friction invocation, applicable receipt reuse, safe stops and redacted diagnostics. Representative [synthetic fixtures](tests/test_owner_execution.py) are selected in existing Windows CI. Actual execution, final-head CI and native/client acceptance require separate evidence; no local owner procedure or private input was executed here.
 

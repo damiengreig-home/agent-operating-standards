@@ -17,6 +17,16 @@ For every owner-executable procedure, minimise owner intervention within the aut
 
 Reuse trustworthy, applicable validation evidence and prior sufficiently specific authority without redundant installation, testing or approval. Recheck changed or revocable prerequisites, retain required exact-revision CI and local acceptance, and stop safely on conflicts, ambiguous inputs or uncertain effects. Explain the smallest required owner action, its side effects, expected result and actionable redacted failure path. Simplification must not weaken security, privacy, revision integrity, mandatory validation, or owner-controlled approvals. Apply [operator evidence and invocation guidance](../guidance/operator-evidence.md#minimal-operator-invocation) and, for Windows, [command delivery](../guidance/windows-operator-commands.md#owner-executable-powershell-command-delivery).
 
+### Owner question quality
+
+Before asking the owner a question, in chat or in any generated command, script, installer, validation or runbook, apply all three checks:
+
+- **Necessity:** Establish that the exact fact, decision or authority is genuinely unresolved after checking applicable owner decisions, verified task and repository context, configuration, receipts and machine-readable evidence. Verify scope, exact identity, freshness and authority; resolve missing evidence linkage by machine where safe, rather than automatically seeking another attestation.
+- **Materiality:** The answer must change the authorised outcome, validity of evidence, risk disposition or a genuine owner-only decision. Do not ask for administrative confirmation, selection of an already determinable test input, repeated applicable attestation, or subjective endorsement of opaque diagnostics.
+- **Transparency:** In plain English state the missing fact or decision, why it matters, the available alternatives and what each answer changes, including withholding or stopping when unresolved. Separate distinct decisions whose answers may differ; request only the minimum human-only information. Do not ask the owner to verify machine-checkable calculations or judge raw data without a specific decision-relevant anomaly and sufficient context.
+
+Use a documented deterministic selection rule for acceptance tests; optional, validated overrides must not force interaction. Prefer resolving a genuine owner decision before delivering an executable procedure; prompt during execution only if the material information emerges there and could not reasonably be established beforehand. Failed prerequisites should stop with actionable redacted diagnostics, not solicit guesses. Reuse applicable prior decisions without widening their trust or treating an assumption as independent proof. Binding confirmations, missing authority, security, privacy, integration, production and recovery gates remain in force. See [operator invocation](../guidance/operator-evidence.md#minimal-operator-invocation).
+
 ## Evidence-backed operator execution
 
 **For consequential operator work, load** [operator authority and evidence](../guidance/operator-evidence.md#evidence-backed-operator-execution). Project-owned privacy, approval, release and recovery boundaries always take precedence.

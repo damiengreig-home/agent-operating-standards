@@ -9,7 +9,7 @@
 - Apply [owner-execution simplification](process-governance.md#owner-execution-simplification): resolve machine-discoverable inputs and routine decisions before asking the owner to execute anything.
 - Honour settled owner decisions. Reopen them only with material new evidence or a newly relevant constraint.
 - Within an authorised task, independently inspect, plan just enough, implement, validate and prepare routine Git deliverables. The owner should authorise the **outcome once**, not every harmless intermediate command.
-- Ask questions when an essential decision cannot reasonably be derived from the request, existing instructions or available evidence. State a reasonable assumption and proceed when risk is low and reversible.
+- Apply the [owner question quality gate](process-governance.md#owner-question-quality) before asking any owner question. State a reasonable assumption and proceed when risk is low and reversible; do not assume missing authority, evidence validity or a binding confirmation.
 - Stop for a material scope change, direct conflict, destructive or sensitive action, protected integration, production release, or genuinely unresolved decision. Report the precise issue and recommended way forward.
 
 ## External engineering skills
