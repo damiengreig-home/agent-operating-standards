@@ -60,6 +60,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-GOV-036` | GOV, governance | Reconcile current 21-skill softaworks operational guidance and continuity with owner-merged snapshot retirement, retaining historical 22-skill evidence and adding a discriminating existing-CI regression against reintroduction |
 | `AOS-QA-037` | QA, integrated assurance | Reconcile post-retirement source, historical 21-skill Environment/sync execution and the outstanding live operational/native-client proof gates, with qualified acceptance and no extra provider authority |
 | `AOS-GOV-038` | GOV, governance | Establish feature-branch-only execution, reject worktree-based skill paths and session prompts, preserve local changes and verify source consistency. |
+| `AOS-GOV-039` | GOV, governance | Simplify owner execution and evidence reuse through verified input discovery, proportionate validation, scoped authority, safe stops and redacted actionable diagnostics. |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. Any future work requires separate allocation and authority.
 
@@ -382,3 +383,11 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 - Outcome: canonical Git rule, entry-point and transfer/skill routing aligned to the owner-approved restriction, with focused source regression coverage.
 - Exit: verify scoped source and existing CI; owner integration remains separate from native-client behavioural verification. No consuming repository changes or worktree operations in this package.
 - References: [Git rule](../core/git-permissions.md#feature-branch-only-execution), [decision register](DECISIONS.md), [change history](CHANGELOG.md).
+
+## AOS-GOV-039 | Simplify Owner Execution and Evidence Reuse
+
+- Introduced: 2026-11-27 (Australia/Perth); owner authorised the bounded feature-branch implementation following the proposed handover assessment.
+- Outcome: one canonical owner-execution rule and linked invocation, evidence and Windows procedures; representative deterministic success and failure fixtures in existing CI. No new runtime, skill or workflow.
+- Dependencies: established AOS authority, revision, safety and operator controls; applicable existing evidence and required current validation.
+- Exit: scoped source review, representative fixture results and exact-head Windows/Linux CI; owner acceptance and integration remain separate. Native-client compliance and real operator acceptance are not established by synthetic tests.
+- Scope: AOS only; no downstream changes, shell baseline changes, new approval authority or vendor changes. [Canonical rule](../core/process-governance.md#owner-execution-simplification).

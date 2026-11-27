@@ -11,6 +11,12 @@
 - Distinguish knowledge confidence and validation evidence from **authority to act**. A strong technical result cannot grant missing permission.
 - Respect genuinely mandatory legal, enterprise, client or repository gates; do not generalise one project's workflow as universal governance.
 
+## Owner-execution simplification
+
+For every owner-executable procedure, minimise owner intervention within the authorised outcome. Resolve established inputs from verified task context, discover and validate machine-readable prerequisites, and automate applicable safeguards rather than requiring the owner to perform them manually. Prefer one self-contained non-interactive invocation or existing maintained entry point. Prepopulate known values; ask only for genuinely unresolved information, consequential decisions, human-only prerequisites or missing authority. Do not require repeated administrative acknowledgements or exact-case confirmation strings unless a binding control or a justified risk requires them.
+
+Reuse trustworthy, applicable validation evidence and prior sufficiently specific authority without redundant installation, testing or approval. Recheck changed or revocable prerequisites, retain required exact-revision CI and local acceptance, and stop safely on conflicts, ambiguous inputs or uncertain effects. Explain the smallest required owner action, its side effects, expected result and actionable redacted failure path. Simplification must not weaken security, privacy, revision integrity, mandatory validation, or owner-controlled approvals. Apply [operator evidence and invocation guidance](../guidance/operator-evidence.md#minimal-operator-invocation) and, for Windows, [command delivery](../guidance/windows-operator-commands.md#owner-executable-powershell-command-delivery).
+
 ## Evidence-backed operator execution
 
 **For consequential operator work, load** [operator authority and evidence](../guidance/operator-evidence.md#evidence-backed-operator-execution). Project-owned privacy, approval, release and recovery boundaries always take precedence.
