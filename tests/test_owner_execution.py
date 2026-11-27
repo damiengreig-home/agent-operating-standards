@@ -14,8 +14,11 @@ class State:
     revision: str = "revision-1"
     environment: str = "environment-1"
     clean: bool = True
-    authorised: bool = True
+    authorised: bool = True  # Existing verified owner decision covers the operation.
     candidates: tuple = ("eligible-sample",)
+    default_candidate: str = ""  # Verified configured acceptance default, if any.
+    digest: str = "digest-1"
+    conflicting_evidence: bool = False
 
 
 @dataclass(frozen=True)
@@ -25,24 +28,48 @@ class Receipt:
     candidate: str
     check: str = "validation"
     passed: bool = True
+    digest: str = "digest-1"
 
 
 class Blocked(Exception):
     """Allowlisted messages only; do not emit candidate values or raw exceptions."""
 
 
-def representative_procedure(state, receipt, validate, compare, expected_revision="revision-1"):
+def representative_procedure(
+    state, receipt, validate, compare, expected_revision="revision-1", override=None,
+):
     """Use verified known inputs, reuse applicable PASS, retry read-only comparison."""
     if not state.authorised:
-        raise Blocked("authority: obtain scoped owner authority")
+        raise Blocked(
+            "authority: may the read-only comparison and its validation run? "
+            "Scoped permission is missing. Grant authority or decline; "
+            "without it no checks proceed."
+        )
     if state.branch != "feature/example" or not state.clean:
         raise Blocked("checkout: reconcile branch or local changes safely")
     if state.revision != expected_revision:
         raise Blocked("revision: reconcile the intended pinned revision")
-    if len(state.candidates) != 1:
-        raise Blocked("discovery: resolve eligible input selection")
-    candidate = state.candidates[0]
-    expected = Receipt(state.revision, state.environment, candidate)
+    if state.conflicting_evidence:
+        raise Blocked(
+            "evidence: provenance records disagree for the selected input; reconcile "
+            "against approved local records or withhold acceptance; no checks proceed."
+        )
+    if override is not None:
+        if override not in state.candidates:
+            raise Blocked("discovery: optional override is ineligible; correct or omit it")
+        candidate = override
+    elif state.default_candidate:
+        if state.default_candidate not in state.candidates:
+            raise Blocked("discovery: configured default is ineligible; correct configuration")
+        candidate = state.default_candidate
+    elif len(state.candidates) == 1:
+        candidate = state.candidates[0]
+    else:
+        raise Blocked(
+            "discovery: no unique eligible input under the selection rule; "
+            "resolve the approved selection or withhold validation"
+        )
+    expected = Receipt(state.revision, state.environment, candidate, digest=state.digest)
     if receipt != expected:
         try:
             passed = validate(candidate)
@@ -68,11 +95,11 @@ class OwnerExecutionExamples(unittest.TestCase):
         self.compare = Mock(return_value=True)
         self.receipt = Receipt("revision-1", "environment-1", "eligible-sample")
 
-    def run_example(self, state=None, receipt=None, expected_revision="revision-1"):
+    def run_example(self, state=None, receipt=None, expected_revision="revision-1", override=None):
         with patch("builtins.input", side_effect=AssertionError("unexpected owner prompt")):
             return representative_procedure(
                 self.state if state is None else state,
-                receipt, self.validate, self.compare, expected_revision,
+                receipt, self.validate, self.compare, expected_revision, override,
             )
 
     def test_known_values_execute_without_manual_entry(self):
@@ -100,6 +127,67 @@ class OwnerExecutionExamples(unittest.TestCase):
                 self.assertEqual(result, "PASS")
                 self.assertNotEqual(receipt, self.receipt)
                 self.validate.assert_called_once_with(state.candidates[0])
+
+    def test_configured_default_reuses_authority_and_receipt_without_prompt(self):
+        state = replace(
+            self.state, candidates=("other-eligible", "eligible-sample"),
+            default_candidate="eligible-sample",
+        )
+        self.assertEqual(self.run_example(state, self.receipt), (self.receipt, "PASS"))
+        self.validate.assert_not_called()
+        self.compare.assert_called_once_with("eligible-sample")
+
+    def test_optional_override_is_explicit_and_checked(self):
+        state = replace(
+            self.state, candidates=("eligible-sample", "other-eligible"),
+            default_candidate="eligible-sample",
+        )
+        with self.assertRaisesRegex(Blocked, "^discovery: optional override is ineligible") as error:
+            self.run_example(state, self.receipt, override="synthetic-private-value")
+        self.assertNotIn("synthetic-private-value", str(error.exception))
+        self.validate.assert_not_called()
+        self.compare.assert_not_called()
+        receipt, result = self.run_example(state, self.receipt, override="other-eligible")
+        self.assertEqual((receipt.candidate, result), ("other-eligible", "PASS"))
+        self.validate.assert_called_once_with("other-eligible")
+
+    def test_invalid_configured_default_stops_without_guessing(self):
+        state = replace(self.state, default_candidate="synthetic-private-value")
+        with self.assertRaisesRegex(Blocked, "^discovery: configured default is ineligible") as error:
+            self.run_example(state, self.receipt)
+        self.assertNotIn("synthetic-private-value", str(error.exception))
+        self.validate.assert_not_called()
+        self.compare.assert_not_called()
+
+    def test_changed_digest_requires_machine_revalidation(self):
+        state = replace(self.state, digest="digest-2")
+        receipt, result = self.run_example(state, self.receipt)
+        self.assertEqual((receipt.digest, result), ("digest-2", "PASS"))
+        self.validate.assert_called_once_with("eligible-sample")
+
+    def test_conflict_stops_with_actionable_redacted_diagnostic(self):
+        state = replace(
+            self.state, conflicting_evidence=True, digest="synthetic-private-digest",
+        )
+        with self.assertRaisesRegex(Blocked, "^evidence:") as error:
+            self.run_example(state, self.receipt)
+        message = str(error.exception)
+        self.assertIn("provenance records disagree for the selected input", message)
+        self.assertIn("approved local records or withhold acceptance", message)
+        self.assertIn("no checks proceed", message)
+        self.assertNotIn("synthetic-private-digest", message)
+        self.validate.assert_not_called()
+        self.compare.assert_not_called()
+
+    def test_missing_authority_explains_decision_and_consequence(self):
+        with self.assertRaisesRegex(Blocked, "^authority:") as error:
+            self.run_example(replace(self.state, authorised=False), self.receipt)
+        self.assertIn("may the read-only comparison and its validation run?", str(error.exception))
+        self.assertIn("Scoped permission is missing", str(error.exception))
+        self.assertIn("Grant authority or decline", str(error.exception))
+        self.assertIn("no checks proceed", str(error.exception))
+        self.validate.assert_not_called()
+        self.compare.assert_not_called()
 
     def test_failed_receipt_or_wrong_check_revalidates(self):
         for receipt in (

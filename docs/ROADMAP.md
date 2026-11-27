@@ -61,6 +61,7 @@ This roadmap is the existing authoritative allocation surface for this repositor
 | `AOS-QA-037` | QA, integrated assurance | Reconcile post-retirement source, historical 21-skill Environment/sync execution and the outstanding live operational/native-client proof gates, with qualified acceptance and no extra provider authority |
 | `AOS-GOV-038` | GOV, governance | Establish feature-branch-only execution, reject worktree-based skill paths and session prompts, preserve local changes and verify source consistency. |
 | `AOS-GOV-039` | GOV, governance | Simplify owner execution and evidence reuse through verified input discovery, proportionate validation, scoped authority, safe stops and redacted actionable diagnostics. |
+| `AOS-GOV-040` | GOV, governance | Require necessary, material and transparent owner questions across chat and operator procedures; extend deterministic owner-execution assurance without weakening authority. |
 
 **Diagnostic skill consideration (AOS-OPS-006):** Defer a shared external-system diagnostic skill pending demonstrated reuse across unrelated systems and evidence that an optional procedure adds value beyond the core. The SEO-specific `seo-crawl-assurance` remains a domain-owned candidate, not an AOS skill. Any future work requires separate allocation and authority.
 
@@ -391,3 +392,10 @@ Initial handoff discovery by repository link, safe reconciliation, selective rea
 - Dependencies: established AOS authority, revision, safety and operator controls; applicable existing evidence and required current validation.
 - Exit: scoped source review, representative fixture results and exact-head Windows/Linux CI; owner acceptance and integration remain separate. Native-client compliance and real operator acceptance are not established by synthetic tests.
 - Scope: AOS only; no downstream changes, shell baseline changes, new approval authority or vendor changes. [Canonical rule](../core/process-governance.md#owner-execution-simplification).
+
+## AOS-GOV-040 | Strengthen Owner Question Quality
+
+- Introduced: 2026-11-27 (Australia/Perth); owner authorised this bounded implementation following AOS-GOV-039.
+- Outcome: a canonical necessity, materiality and transparency gate for owner questions, linked chat/operator guidance, deterministic defaults and optional overrides, with representative receipt, identity, conflict, authority and redaction fixtures.
+- Exit: scoped self-review, existing offline validation and exact-head Windows/Linux CI; independent provider behaviour and owner acceptance are separate evidence. No universal prompt validator, downstream edits, new approval gate or workflow.
+- References: [canonical question gate](../core/process-governance.md#owner-question-quality), [operator guidance](../guidance/operator-evidence.md#minimal-operator-invocation), [decision register](DECISIONS.md).
